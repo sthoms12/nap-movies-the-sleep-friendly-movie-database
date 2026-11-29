@@ -39,6 +39,14 @@ export const guides: GuideDefinition[] = [
       { question: 'Does the highest Nap Index work for everyone?', answer: 'No. The Nap Index is an editorial guide, and your own familiarity with a movie can matter more than its position.' },
       { question: 'Are these sleep recommendations medical advice?', answer: 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.' },
       { question: 'What is the best Harry Potter movie to fall asleep to?', answer: 'Harry Potter (Complete Film Series) sits at number 2 on this list with a Nap Index of 9/10. The familiar wizarding world, gentle scoring, and a story you already know make it one of the strongest comfort rewatches in the archive.' },
+      {
+        question: 'Looking for visually dark or lower-brightness movies to fall asleep to?',
+        answer: 'If bright screen glare keeps you awake, browse our visually dark movies to fall asleep to for dim, muted picks, or see familiar comfort movies for sleep if you prefer cozy rewatches.',
+        links: [
+          { phrase: 'visually dark movies to fall asleep to', to: '/visually-dark-movies-to-fall-asleep-to/' },
+          { phrase: 'familiar comfort movies for sleep', to: '/comfort-movies-for-sleep/' },
+        ],
+      },
     ],
   },
   {
@@ -67,6 +75,14 @@ export const guides: GuideDefinition[] = [
       { question: 'Why can a familiar movie feel easier at bedtime?', answer: 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.' },
       { question: 'What is a comfort pick on NapMovies?', answer: 'It is a community signal that a visitor sees the title as a reassuring rewatch. It does not directly change the official Nap Index.' },
       { question: 'How often do the official rankings change?', answer: 'Community feedback is reviewed weekly. The public ranking changes only when a new snapshot is owner-approved.' },
+      {
+        question: 'What if I want visually dark or quieter movies instead of bright comfort rewatches?',
+        answer: 'For dim lighting and muted palettes that avoid screen glare, see our visually dark movies to fall asleep to. For the main shortlist across all styles, browse movies to fall asleep to.',
+        links: [
+          { phrase: 'visually dark movies to fall asleep to', to: '/visually-dark-movies-to-fall-asleep-to/' },
+          { phrase: 'movies to fall asleep to', to: '/movies-to-fall-asleep-to/' },
+        ],
+      },
     ],
   },
   {
@@ -100,6 +116,14 @@ export const guides: GuideDefinition[] = [
         question: 'What are some good dark movies?',
         answer: 'Catalog tags that match a dark or muted picture include Dark on Prisoners (Nap Index 9/10), Muted Colors and Slow on Tinker Tailor Soldier Spy (9/10), Night on Margin Call (8/10), and Fog on Arrival (8/10). A Ghost Story (8/10) has tags that include Stillness and Slow. Moon (8/10, tags include Isolation and Ambient) and Solaris (2002) (8/10, tags include Space and Dreamlike) are on this page as well. When a familiar story matters more than a dim image, see familiar comfort movies for sleep.',
         links: [{ phrase: 'familiar comfort movies for sleep', to: '/comfort-movies-for-sleep/' }],
+      },
+      {
+        question: 'What makes low light movies with dark lighting easier to fall asleep to?',
+        answer: 'Low light movies with dark lighting avoid sudden white flashes and bright cuts that light up a dark bedroom. Dim palettes, steady framing, and quiet stretches make it easier to keep a screen on at low brightness without harsh glare.',
+      },
+      {
+        question: 'Can I watch these visually dark movies on Netflix or other streaming services?',
+        answer: 'Streaming availability on Netflix, Prime Video, Max, and other services rotates by region and month. NapMovies is an editorial guide and does not host or stream films, so check your current streaming app for titles like Prisoners, Arrival, and A Ghost Story.',
       },
       {
         question: 'Are these sleep recommendations medical advice?',

@@ -42,7 +42,7 @@ const routes = [
   {
     path: '/movies-to-fall-asleep-to/',
     output: path.join(distDir, 'movies-to-fall-asleep-to', 'index.html'),
-    title: 'Best Movies to Fall Asleep To (Ranked Sleep Movies) | NapMovies',
+    title: 'Best Movies to Fall Asleep To | Ranked by NapMovies',
     description: 'Best movies to fall asleep to and bedtime sleep movies, ranked by Nap Index for familiar stories, steady pacing, predictable sound, and quiet-night comfort.',
     h1: 'Movies to fall asleep to',
     answer: 'Movies to nap to are usually familiar rewatches with steady pacing, predictable sound, and a mood you already know.',
@@ -53,6 +53,7 @@ const routes = [
       ['Does the highest Nap Index work for everyone?', 'No. The Nap Index is an editorial guide, and personal familiarity can matter more than position.'],
       ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
       ['What is the best Harry Potter movie to fall asleep to?', 'Harry Potter (Complete Film Series) sits at number 2 on this list with a Nap Index of 9/10. The familiar wizarding world, gentle scoring, and a story you already know make it one of the strongest comfort rewatches in the archive.'],
+      ['Looking for visually dark or lower-brightness movies to fall asleep to?', 'If bright screen glare keeps you awake, browse our visually dark movies to fall asleep to for dim, muted picks, or see familiar comfort movies for sleep if you prefer cozy rewatches.'],
     ],
   },
   {
@@ -81,6 +82,7 @@ const routes = [
       ['Why can a familiar movie feel easier at bedtime?', 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.'],
       ['What is a comfort pick on NapMovies?', 'It is a community signal that does not directly change the official Nap Index.'],
       ['How often do official rankings change?', 'Community feedback is reviewed weekly, and the public ranking changes only when a snapshot receives owner approval.'],
+      ['What if I want visually dark or quieter movies instead of bright comfort rewatches?', 'For dim lighting and muted palettes that avoid screen glare, see our visually dark movies to fall asleep to. For the main shortlist across all styles, browse movies to fall asleep to.'],
     ],
   },
   {
@@ -103,6 +105,8 @@ const routes = [
       ['What is the best movie to fall asleep to?', 'The highest Nap Index in the owner-approved archive is 9/10, shared by many titles. In that archive, sorted by score and then by title, A River Runs Through It is first. Its tags include Water and Nature, so it is a familiar outdoor rewatch, not a visually dark movie. For the broader shortlist, see the owner-approved movies to fall asleep to.'],
       ['What is the best scary movie to fall asleep to?', 'NapMovies does not rank jump-scare horror, and no catalog title is tagged horror or scary. The still, slow option on this page is A Ghost Story. Its tags include Stillness and Slow, and its Nap Index is 8/10. Prisoners is the only title tagged Dark, at Nap Index 9/10, and its tags also include Rain. For lower-key pacing, see quiet movies for bedtime.'],
       ['What are some good dark movies?', 'Catalog tags that match a dark or muted picture include Dark on Prisoners (Nap Index 9/10), Muted Colors and Slow on Tinker Tailor Soldier Spy (9/10), Night on Margin Call (8/10), and Fog on Arrival (8/10). A Ghost Story (8/10) has tags that include Stillness and Slow. Moon (8/10, tags include Isolation and Ambient) and Solaris (2002) (8/10, tags include Space and Dreamlike) are on this page as well. When a familiar story matters more than a dim image, see familiar comfort movies for sleep.'],
+      ['What makes low light movies with dark lighting easier to fall asleep to?', 'Low light movies with dark lighting avoid sudden white flashes and bright cuts that light up a dark bedroom. Dim palettes, steady framing, and quiet stretches make it easier to keep a screen on at low brightness without harsh glare.'],
+      ['Can I watch these visually dark movies on Netflix or other streaming services?', 'Streaming availability on Netflix, Prime Video, Max, and other services rotates by region and month. NapMovies is an editorial guide and does not host or stream films, so check your current streaming app for titles like Prisoners, Arrival, and A Ghost Story.'],
       ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
     ],
   },
