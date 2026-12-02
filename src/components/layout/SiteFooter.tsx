@@ -28,7 +28,10 @@ export function SiteFooter() {
           Copyright {year} NapMovies archive. Owner-approved rankings. Not medical or sleep advice.
         </p>
         <p className="px-3 pb-3 text-center text-xs leading-5 text-retro-text">
-          A free, independent, non-commercial project provided as is.{' '}
+          Affiliate disclosure: Some watch and setup links on NapMovies are affiliate links; we may earn a small commission at no extra cost to you.
+        </p>
+        <p className="px-3 pb-3 text-center text-xs leading-5 text-retro-text">
+          A free, independent project provided as is.{' '}
           <a href="/privacy/" className="text-retro-accent underline underline-offset-4">Privacy</a>{' · '}
           <a href="/terms/" className="text-retro-accent underline underline-offset-4">Terms</a>
         </p>

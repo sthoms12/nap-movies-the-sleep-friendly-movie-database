@@ -1,6 +1,7 @@
 import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
-import { Hash, Info, Clock } from 'lucide-react';
+import { Hash, Info, Clock, Play, ExternalLink, Tv } from 'lucide-react';
+import { getAmazonWatchUrl, getJustWatchUrl } from '@/lib/watch-links';
 import { cn } from '@/lib/utils';
 
 interface MovieCardProps {
@@ -8,6 +9,8 @@ interface MovieCardProps {
   rank: number;
   activeTag?: string | null;
   onTagSelect?: (tag: string) => void;
+  activeService?: string | null;
+  onServiceSelect?: (service: string) => void;
 }
 
 const SCORE_BAR_WIDTH: Record<number, string> = {
@@ -27,7 +30,14 @@ function scoreBarWidth(score: number) {
   return SCORE_BAR_WIDTH[score] ?? 'w-0';
 }
 
-export function MovieCard({ movie, rank, activeTag, onTagSelect }: MovieCardProps) {
+export function MovieCard({
+  movie,
+  rank,
+  activeTag,
+  onTagSelect,
+  activeService,
+  onServiceSelect,
+}: MovieCardProps) {
   const score = movie.napIndex;
   const isOptimalLength = (movie.duration ?? 0) >= 120;
 
@@ -95,6 +105,43 @@ export function MovieCard({ movie, rank, activeTag, onTagSelect }: MovieCardProp
               );
             })}
           </div>
+          {movie.streaming?.length ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-retro-text/75">
+                <Tv className="h-3 w-3 text-primary" /> Streaming:
+              </span>
+              {movie.streaming.map((provider) => {
+                const isSelected = activeService === provider;
+                if (onServiceSelect) {
+                  return (
+                    <button
+                      key={provider}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => onServiceSelect(provider)}
+                      className={cn(
+                        'inline-flex min-h-[32px] items-center border px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-retro-accent',
+                        isSelected
+                          ? 'border-primary bg-primary/20 text-primary'
+                          : 'border-primary/30 bg-primary/5 text-primary/90 hover:border-primary hover:bg-primary/15',
+                      )}
+                    >
+                      {provider}
+                    </button>
+                  );
+                }
+                return (
+                  <Badge
+                    key={provider}
+                    variant="outline"
+                    className="rounded-none border-primary/30 bg-primary/5 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-primary"
+                  >
+                    {provider}
+                  </Badge>
+                );
+              })}
+            </div>
+          ) : null}
           <div className="w-full max-w-sm space-y-3 pt-2">
             <div className="relative h-1.5 w-full overflow-hidden bg-black/40">
               <div
@@ -108,6 +155,24 @@ export function MovieCard({ movie, rank, activeTag, onTagSelect }: MovieCardProp
             <div className="flex items-center justify-end text-[10px] font-bold uppercase tracking-[0.2em] text-retro-text/80">
               <span className="flex items-center gap-1.5"><Info className="h-2.5 w-2.5" /> 10-Point Nap Index</span>
             </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <a
+              href={getAmazonWatchUrl(movie)}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-flex min-h-[38px] items-center gap-1.5 border border-retro-accent/50 bg-retro-accent/10 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-retro-accent transition-colors hover:bg-retro-accent/20 hover:text-white"
+            >
+              <Play className="h-3.5 w-3.5" /> Watch on Prime
+            </a>
+            <a
+              href={getJustWatchUrl(movie)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/20 bg-black/20 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-retro-text transition-colors hover:border-retro-accent/60 hover:text-retro-accent"
+            >
+              <ExternalLink className="h-3.5 w-3.5" /> Where to Watch
+            </a>
           </div>
         </div>
         <div className="flex items-center gap-8 md:border-l md:border-retro-muted/20 md:pl-10">

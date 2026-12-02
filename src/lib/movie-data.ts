@@ -22,7 +22,8 @@ function isMovie(value: unknown): value is Movie {
     && movie.napIndex <= 10
     && Array.isArray(movie.tags)
     && movie.tags.length > 0
-    && movie.tags.every((tag) => typeof tag === 'string' && tag.length > 0);
+    && movie.tags.every((tag) => typeof tag === 'string' && tag.length > 0)
+    && (movie.streaming === undefined || (Array.isArray(movie.streaming) && movie.streaming.every((s) => typeof s === 'string' && s.length > 0)));
 }
 
 export function sortMovies(movies: Movie[]) {
@@ -39,7 +40,12 @@ function sameCatalog(left: Movie[], right: Movie[]) {
   if (left.length !== right.length) return false;
   return left.every((movie, index) => {
     const other = right[index];
-    return other?.id === movie.id && other.napIndex === movie.napIndex && other.title === movie.title;
+    const leftStreaming = movie.streaming?.join(',') ?? '';
+    const rightStreaming = other?.streaming?.join(',') ?? '';
+    return other?.id === movie.id
+      && other.napIndex === movie.napIndex
+      && other.title === movie.title
+      && leftStreaming === rightStreaming;
   });
 }
 

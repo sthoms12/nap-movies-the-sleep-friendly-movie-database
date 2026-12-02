@@ -8,6 +8,7 @@ export interface Movie {
   status: MovieStatus;
   napIndex: number;
   tags: string[];
+  streaming?: string[];
   community?: {
     communityScore: number;
     comfortPicks: number;

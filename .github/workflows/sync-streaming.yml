@@ -1,0 +1,46 @@
+name: Weekly Streaming Provider Sync
+
+on:
+  schedule:
+    # Runs every Sunday at 06:00 UTC
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sync US streaming providers via TMDB
+        run: npm run sync-streaming
+        env:
+          TMDB_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
+      - name: Validate updated movie catalog
+        run: npm run validate-movies
+      - name: Commit changes if catalog updated
+        id: commit
+        run: |
+          if git diff --quiet public/movies.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/movies.json
+          git commit -m "chore: weekly streaming provider sync"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Build and deploy updated catalog
+        if: steps.commit.outputs.changed == 'true'
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VITE_AMAZON_ASSOCIATE_TAG: ${{ secrets.VITE_AMAZON_ASSOCIATE_TAG }}

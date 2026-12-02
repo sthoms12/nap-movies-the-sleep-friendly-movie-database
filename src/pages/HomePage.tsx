@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Award, BarChart3, Database, Tag, X } from 'lucide-react';
+import { Award, BarChart3, Database, ExternalLink, Moon, Tag, Tv, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { MovieCard } from '@/components/MovieCard';
+import { TonightMatcher } from '@/components/TonightMatcher';
 import { readBundledMovies, refreshMovies } from '@/lib/movie-data';
+import { getQuietNightEssentials } from '@/lib/watch-links';
 import type { Movie } from '@shared/types';
 
 const homeFaqs: Array<[string, string]> = [
@@ -46,7 +48,10 @@ export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [activeTag, setActiveTag] = useState<string | null>(() => searchParams.get('tag'));
+  const [activeService, setActiveService] = useState<string | null>(() => searchParams.get('service'));
   const catalogRef = useRef<HTMLElement | null>(null);
+  const initialPickId = searchParams.get('pick');
+  const quietNightEssentials = useMemo(() => getQuietNightEssentials(), []);
 
   useEffect(() => {
     let active = true;
@@ -61,36 +66,68 @@ export function HomePage() {
   useEffect(() => {
     const nextQ = searchParams.get('q') ?? '';
     const nextTag = searchParams.get('tag');
+    const nextService = searchParams.get('service');
     setQuery((prev) => (prev === nextQ ? prev : nextQ));
     setActiveTag((prev) => (prev === nextTag ? prev : nextTag));
+    setActiveService((prev) => (prev === nextService ? prev : nextService));
   }, [searchParams]);
 
   const updateFilters = useCallback(
-    (nextQuery: string, nextTag: string | null, shouldScrollToCatalog = false) => {
+    (
+      nextQuery: string,
+      nextTag: string | null,
+      shouldScrollToCatalog = false,
+      nextService: string | null = activeService,
+    ) => {
       setQuery(nextQuery);
       setActiveTag(nextTag);
+      setActiveService(nextService);
       const nextParams = new URLSearchParams();
       if (nextQuery.trim()) nextParams.set('q', nextQuery.trim());
       if (nextTag) nextParams.set('tag', nextTag);
+      if (nextService) nextParams.set('service', nextService);
+      const currentPick = searchParams.get('pick');
+      if (currentPick) nextParams.set('pick', currentPick);
       setSearchParams(nextParams, { replace: true });
       if (shouldScrollToCatalog && catalogRef.current) {
         catalogRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
-    [setSearchParams],
+    [activeService, searchParams, setSearchParams],
   );
 
   const handleTagToggle = useCallback(
     (tag: string, shouldScrollToCatalog = false) => {
       const nextTag = activeTag === tag ? null : tag;
-      updateFilters(query, nextTag, shouldScrollToCatalog);
+      updateFilters(query, nextTag, shouldScrollToCatalog, activeService);
     },
-    [activeTag, query, updateFilters],
+    [activeService, activeTag, query, updateFilters],
+  );
+
+  const handleServiceToggle = useCallback(
+    (service: string, shouldScrollToCatalog = false) => {
+      const nextService = activeService === service ? null : service;
+      updateFilters(query, activeTag, shouldScrollToCatalog, nextService);
+    },
+    [activeService, activeTag, query, updateFilters],
   );
 
   const handleClearFilters = useCallback(() => {
-    updateFilters('', null, false);
+    updateFilters('', null, false, null);
   }, [updateFilters]);
+
+  const handlePickChange = useCallback(
+    (movieId: string | null) => {
+      const nextParams = new URLSearchParams(searchParams);
+      if (movieId) {
+        nextParams.set('pick', movieId);
+      } else {
+        nextParams.delete('pick');
+      }
+      setSearchParams(nextParams, { replace: true });
+    },
+    [searchParams, setSearchParams],
+  );
 
   const quickPickTags = useMemo(() => {
     const available = new Set<string>();
@@ -104,23 +141,43 @@ export function HomePage() {
     return curated;
   }, [activeTag, movies]);
 
+  const availableServices = useMemo(() => {
+    const counts = new Map<string, number>();
+    movies.forEach((movie) => {
+      movie.streaming?.forEach((provider) => {
+        counts.set(provider, (counts.get(provider) ?? 0) + 1);
+      });
+    });
+    const sorted = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name]) => name);
+    if (activeService && !sorted.includes(activeService)) {
+      return [activeService, ...sorted];
+    }
+    return sorted;
+  }, [activeService, movies]);
+
   const visibleMovies = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return movies.filter((movie) => {
       const matchesTag =
         !activeTag ||
         movie.tags.some((t) => t.toLowerCase() === activeTag.toLowerCase());
+      const matchesService =
+        !activeService ||
+        Boolean(movie.streaming?.some((s) => s.toLowerCase() === activeService.toLowerCase()));
       const matchesQuery =
         !needle ||
         movie.title.toLowerCase().includes(needle) ||
         String(movie.year).includes(needle) ||
-        movie.tags.some((tag) => tag.toLowerCase().includes(needle));
-      return matchesTag && matchesQuery;
+        movie.tags.some((tag) => tag.toLowerCase().includes(needle)) ||
+        Boolean(movie.streaming?.some((provider) => provider.toLowerCase().includes(needle)));
+      return matchesTag && matchesService && matchesQuery;
     });
-  }, [activeTag, movies, query]);
+  }, [activeService, activeTag, movies, query]);
 
   const rankById = useMemo(() => new Map(movies.map((movie, index) => [movie.id, index + 1])), [movies]);
-  const hasActiveFilters = Boolean(query.trim() || activeTag);
+  const hasActiveFilters = Boolean(query.trim() || activeTag || activeService);
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6 lg:px-8">
@@ -227,6 +284,13 @@ export function HomePage() {
           </div>
         </header>
 
+        <TonightMatcher
+          movies={movies}
+          initialPickId={initialPickId}
+          availableServices={availableServices}
+          onPickChange={handlePickChange}
+        />
+
         <section className="mb-12 border-y border-border py-8">
           <div className="mb-6 max-w-2xl space-y-3">
             <h2 className="text-xl font-black uppercase tracking-tight text-white">How to choose a nap movie</h2>
@@ -291,6 +355,7 @@ export function HomePage() {
                 <p role="status" aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-retro-text">
                   {`Showing ${visibleMovies.length} of ${movies.length} movies`}
                   {activeTag ? ` · Tag: ${activeTag}` : ''}
+                  {activeService ? ` · Streaming: ${activeService}` : ''}
                   {query.trim() ? ` · Search: "${query.trim()}"` : ''}
                 </p>
                 {hasActiveFilters && (
@@ -347,6 +412,41 @@ export function HomePage() {
                 ))}
               </div>
             </div>
+
+            {availableServices.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-4" aria-label="Filter movies by streaming service">
+                <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.16em] text-retro-text/80">
+                  <Tv className="h-3.5 w-3.5 text-primary" /> Streaming on:
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={activeService === null}
+                  onClick={() => updateFilters(query, activeTag, false, null)}
+                  className={`inline-flex min-h-[34px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
+                    activeService === null
+                      ? 'border-primary bg-primary/20 text-primary'
+                      : 'border-white/20 text-retro-text hover:border-primary/50'
+                  }`}
+                >
+                  Any
+                </button>
+                {availableServices.map((service) => (
+                  <button
+                    key={service}
+                    type="button"
+                    aria-pressed={activeService === service}
+                    onClick={() => handleServiceToggle(service, false)}
+                    className={`inline-flex min-h-[34px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
+                      activeService === service
+                        ? 'border-primary bg-primary/20 text-primary'
+                        : 'border-white/20 text-retro-text hover:border-primary/50'
+                    }`}
+                  >
+                    {service}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="grid gap-8">
@@ -358,7 +458,7 @@ export function HomePage() {
               <div className="space-y-4 border border-border bg-black/20 p-6">
                 <h3 className="text-lg font-black uppercase tracking-tight text-white">No matching titles</h3>
                 <p className="text-sm leading-6 text-retro-text">
-                  Nothing in the owner-approved archive matches {query.trim() ? `"${query.trim()}"` : ''}{query.trim() && activeTag ? ' with tag ' : ''}{activeTag ? `"${activeTag}"` : 'that filter'}.
+                  Nothing in the owner-approved archive matches {query.trim() ? `"${query.trim()}"` : ''}{query.trim() && activeTag ? ' with tag ' : ''}{activeTag ? `"${activeTag}"` : ''}{activeService ? ` on ${activeService}` : ''}{!query.trim() && !activeTag && !activeService ? 'that filter' : ''}.
                 </p>
                 <button
                   type="button"
@@ -376,9 +476,49 @@ export function HomePage() {
                   rank={rankById.get(movie.id) ?? 0}
                   activeTag={activeTag}
                   onTagSelect={(tag) => handleTagToggle(tag, false)}
+                  activeService={activeService}
+                  onServiceSelect={(service) => handleServiceToggle(service, false)}
                 />
               ))
             )}
+          </div>
+        </section>
+
+        <section aria-labelledby="quiet-night-setup" className="mt-16 border border-border bg-black/20 p-6">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-retro-accent">
+                <Moon className="h-3.5 w-3.5" /> Quiet-Night Setup
+              </div>
+              <h2 id="quiet-night-setup" className="text-lg font-black uppercase tracking-tight text-white">
+                Low-glare essentials for bedtime viewing
+              </h2>
+            </div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-retro-text/70">
+              Affiliate links · No extra cost to you
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {quietNightEssentials.map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="group flex flex-col justify-between gap-3 border border-retro-muted/30 bg-retro-card p-4 transition-colors hover:border-retro-accent/60"
+              >
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">{item.label}</div>
+                  <h3 className="text-sm font-black uppercase tracking-wide text-white group-hover:text-retro-accent">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs leading-5 text-retro-text">{item.description}</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-retro-accent">
+                  View on Amazon <ExternalLink className="h-3 w-3" />
+                </span>
+              </a>
+            ))}
           </div>
         </section>
 
