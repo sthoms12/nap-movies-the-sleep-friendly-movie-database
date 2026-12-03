@@ -1,146 +1,114 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const USER_AGENT = 'NapMoviesConsensusSync/1.0 (+https://napmovies.app)';
-const QUERIES = [
-  { subreddit: 'MovieSuggestions', q: 'movies to fall asleep to', vibe: 'sleep' },
-  { subreddit: 'MovieSuggestions', q: 'comfort movies', vibe: 'comfort' },
-  { subreddit: 'MovieSuggestions', q: 'cozy movies', vibe: 'cozy' },
-  { subreddit: 'MovieSuggestions', q: 'low stimulation movies', vibe: 'low-stimulation' },
-  { subreddit: 'movies', q: 'movies to fall asleep to', vibe: 'sleep' },
-  { subreddit: 'insomnia', q: 'movies to fall asleep to', vibe: 'sleep' },
-];
+const BRAVE_SEARCH_API_KEY = process.env.BRAVE_SEARCH_API_KEY?.trim();
+
+if (!BRAVE_SEARCH_API_KEY) {
+  console.log('BRAVE_SEARCH_API_KEY is not set; skipping weekly consensus sync.');
+  process.exit(0);
+}
+
+// Rotating batch of 10 movies per weekly run (~40 Brave queries/month, well under the 2,000/month free tier).
+const BATCH_SIZE = 10;
+const REQUEST_DELAY_MS = 1150; // Respect Brave Free tier 1 req/sec limit.
 
 const VIBE_PATTERNS = [
   { vibe: 'comfort', regex: /\bcomfort\b/i },
   { vibe: 'cozy', regex: /\bcozy|cosy\b/i },
   { vibe: 'low-stimulation', regex: /\blow[\s-]?stim/i },
-  { vibe: 'quiet', regex: /\bquiet|ambient|stillness\b/i },
-  { vibe: 'relaxing', regex: /\brelaxing|calming|calm\b/i },
+  { vibe: 'quiet', regex: /\bquiet|ambient|stillness|gentle\b/i },
+  { vibe: 'relaxing', regex: /\brelaxing|calming|calm|soothing\b/i },
   { vibe: 'rainy night', regex: /\brainy|rain\b/i },
+  { vibe: 'background', regex: /\bbackground|rewatch\b/i },
 ];
-
-// Titles that are also common English words need extra context to avoid false positives.
-const AMBIGUOUS_TITLES = new Set(['her', 'moon', 'drive', 'arrival', 'prisoners', 'zodiac', 'oblivion', 'columbus', 'paterson']);
 
 function cleanTitle(title) {
   return title.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function buildMatcher(movie) {
-  const cleaned = cleanTitle(movie.title);
-  const lower = cleaned.toLowerCase();
-  const escaped = escapeRegex(cleaned);
-  if (AMBIGUOUS_TITLES.has(lower)) {
-    return new RegExp(`(?:\\b${escaped}\\s*\\(${movie.year}\\)|"${escaped}"|'${escaped}'|\\b${escaped}\\s+movie\\b)`, 'i');
-  }
-  return new RegExp(`\\b${escaped}\\b`, 'i');
-}
-
-async function fetchThreads({ subreddit, q, vibe }) {
-  const url = `https://www.reddit.com/r/${subreddit}/search.json?q=${encodeURIComponent(q)}&restrict_sr=1&sort=relevance&t=year&limit=25`;
+async function searchBrave(movie) {
+  const title = cleanTitle(movie.title);
+  const query = `"${title}" ("fall asleep" OR "comfort movie" OR "cozy movie" OR "low stimulation" OR "relaxing movie") (site:reddit.com OR site:letterboxd.com)`;
+  const url = `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(query)}&count=10&country=US&search_lang=en`;
   const response = await fetch(url, {
     headers: {
-      'User-Agent': USER_AGENT,
       Accept: 'application/json',
+      'X-Subscription-Token': BRAVE_SEARCH_API_KEY,
     },
   });
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status} from r/${subreddit}`);
+    throw new Error(`Brave Search HTTP ${response.status}`);
   }
   const payload = await response.json();
-  const children = payload?.data?.children;
-  if (!Array.isArray(children)) return [];
-  return children
-    .map((entry) => entry?.data)
-    .filter(Boolean)
-    .map((post) => ({
-      id: String(post.id ?? ''),
-      text: `${post.title ?? ''}\n${post.selftext ?? ''}`,
-      defaultVibe: vibe,
-    }));
+  const results = payload?.web?.results;
+  return Array.isArray(results) ? results : [];
 }
 
 const moviesUrl = new URL('../public/movies.json', import.meta.url);
 const raw = await readFile(moviesUrl, 'utf8');
 const movies = JSON.parse(raw);
 
-const seenPostIds = new Set();
-const threads = [];
-
-for (const query of QUERIES) {
-  try {
-    const found = await fetchThreads(query);
-    for (const thread of found) {
-      if (!thread.id || seenPostIds.has(thread.id)) continue;
-      seenPostIds.add(thread.id);
-      threads.push(thread);
-    }
-  } catch (error) {
-    console.warn(`Consensus query skipped (${query.subreddit} "${query.q}"): ${error instanceof Error ? error.message : String(error)}`);
-  }
-  await new Promise((resolve) => setTimeout(resolve, 400));
-}
-
-if (threads.length === 0) {
-  console.log('No public discussion threads fetched; keeping existing consensus data unchanged.');
-  process.exit(0);
-}
+// Pick the 10 movies with missing or oldest consensus.lastSynced so the full catalog rotates every 5 weeks.
+const batch = [...movies]
+  .sort((a, b) => {
+    const aDate = a.consensus?.lastSynced ?? '';
+    const bDate = b.consensus?.lastSynced ?? '';
+    if (aDate !== bDate) return aDate < bDate ? -1 : 1;
+    return a.id.localeCompare(b.id);
+  })
+  .slice(0, BATCH_SIZE);
 
 const today = new Date().toISOString().slice(0, 10);
 let updatedCount = 0;
 
-for (const movie of movies) {
-  const matcher = buildMatcher(movie);
-  let mentions = 0;
-  const vibeCounts = new Map();
+for (const movie of batch) {
+  try {
+    const results = await searchBrave(movie);
+    const mentions = results.length;
+    const vibeCounts = new Map();
 
-  for (const thread of threads) {
-    if (!matcher.test(thread.text)) continue;
-    mentions += 1;
-    const matchedVibes = new Set();
-    for (const { vibe, regex } of VIBE_PATTERNS) {
-      if (regex.test(thread.text)) matchedVibes.add(vibe);
+    for (const item of results) {
+      const text = `${item.title ?? ''}\n${item.description ?? ''}`;
+      for (const { vibe, regex } of VIBE_PATTERNS) {
+        if (regex.test(text)) {
+          vibeCounts.set(vibe, (vibeCounts.get(vibe) ?? 0) + 1);
+        }
+      }
     }
-    if (matchedVibes.size === 0 && thread.defaultVibe !== 'sleep') {
-      matchedVibes.add(thread.defaultVibe);
+
+    const vibes = [...vibeCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 3)
+      .map(([vibe]) => vibe);
+
+    if (mentions > 0) {
+      const prev = movie.consensus;
+      const changed =
+        !prev ||
+        prev.mentions !== mentions ||
+        prev.vibes.join(',') !== vibes.join(',') ||
+        prev.lastSynced !== today;
+
+      if (changed) {
+        movie.consensus = {
+          mentions,
+          vibes,
+          lastSynced: today,
+        };
+        updatedCount += 1;
+      }
     }
-    for (const vibe of matchedVibes) {
-      vibeCounts.set(vibe, (vibeCounts.get(vibe) ?? 0) + 1);
-    }
+  } catch (error) {
+    console.warn(`Skipping consensus sync for "${movie.title}": ${error instanceof Error ? error.message : String(error)}`);
   }
 
-  if (mentions === 0) continue;
-
-  const vibes = [...vibeCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 3)
-    .map(([vibe]) => vibe);
-
-  const prev = movie.consensus;
-  const changed =
-    !prev ||
-    prev.mentions !== mentions ||
-    prev.vibes.join(',') !== vibes.join(',');
-
-  if (changed) {
-    movie.consensus = {
-      mentions,
-      vibes,
-      lastSynced: today,
-    };
-    updatedCount += 1;
-  }
+  await new Promise((resolve) => setTimeout(resolve, REQUEST_DELAY_MS));
 }
 
 if (updatedCount === 0) {
-  console.log(`Scanned ${threads.length} public threads; consensus signals already up to date.`);
+  console.log(`Checked ${batch.length} movies via Brave Search; consensus data already up to date.`);
   process.exit(0);
 }
 
 const serialized = `[\n${movies.map((movie) => `  ${JSON.stringify(movie)}`).join(',\n')}\n]\n`;
 await writeFile(moviesUrl, serialized, 'utf8');
-console.log(`Updated weekly consensus signals for ${updatedCount} movies from ${threads.length} public threads.`);
+console.log(`Updated weekly consensus signals for ${updatedCount} movies via Brave Search.`);
