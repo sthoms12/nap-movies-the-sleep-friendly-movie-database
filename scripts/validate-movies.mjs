@@ -38,9 +38,16 @@ function movieSlug(movie) {
   return base || `movie-${movie.year}`;
 }
 
+const MIN_MOVIES = 50;
+const MAX_MOVIES = 100;
+
 const raw = await readFile(new URL('../public/movies.json', import.meta.url), 'utf8');
 const parsed = JSON.parse(raw);
 const movies = movieListSchema.parse(parsed);
+
+if (movies.length < MIN_MOVIES || movies.length > MAX_MOVIES) {
+  throw new Error(`Movie catalog must contain between ${MIN_MOVIES} and ${MAX_MOVIES} movies (found ${movies.length}).`);
+}
 
 const ids = new Set();
 const slugs = new Set();
