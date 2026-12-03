@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,8 +10,17 @@ const sitemapUrl = "https://napmovies.app/sitemap.xml";
 const batchSize = 10000;
 const here = dirname(fileURLToPath(import.meta.url));
 const keyPath = resolve(here, `../public/${key}.txt`);
+const localSitemapPath = resolve(here, "../dist/sitemap.xml");
+
+function extractLocs(xml: string): string[] {
+  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].trim());
+}
 
 async function collectFromSitemap(url: string, seen = new Set<string>()): Promise<string[]> {
+  if (url === sitemapUrl && existsSync(localSitemapPath)) {
+    const xml = await readFile(localSitemapPath, "utf8");
+    return extractLocs(xml);
+  }
   if (seen.has(url)) return [];
   seen.add(url);
   const response = await fetch(url, {
@@ -19,7 +29,7 @@ async function collectFromSitemap(url: string, seen = new Set<string>()): Promis
   });
   if (!response.ok) throw new Error(`Sitemap fetch failed HTTP ${response.status}: ${url}`);
   const xml = await response.text();
-  const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].trim());
+  const locs = extractLocs(xml);
   const pages: string[] = [];
   for (const loc of locs) {
     if (/sitemap/i.test(loc) && /\.xml(\.gz)?$/i.test(loc)) {
