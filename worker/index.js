@@ -45,17 +45,21 @@ function withDiscoveryHeaders(response, canonicalUrl) {
   });
 }
 
+function resolveMarkdownRoute(pathname) {
+  if (markdownRoutes.has(pathname)) return pathname;
+  if (markdownRoutes.has(`${pathname}/`)) return `${pathname}/`;
+  const movieMatch = pathname.match(/^\/movies\/([a-z0-9-]+)\/?$/);
+  if (movieMatch) return `/movies/${movieMatch[1]}/`;
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     // Normalise a bare slug ("/criteria") to its canonical route
     // ("/criteria/") so both spellings negotiate the same mirror.
-    const route = markdownRoutes.has(url.pathname)
-      ? url.pathname
-      : markdownRoutes.has(`${url.pathname}/`)
-        ? `${url.pathname}/`
-        : null;
+    const route = resolveMarkdownRoute(url.pathname);
     if (!route) return env.ASSETS.fetch(request);
 
     const canonicalUrl = new URL(route, url.origin).toString();

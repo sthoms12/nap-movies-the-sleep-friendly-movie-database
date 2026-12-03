@@ -14,4 +14,9 @@ export interface Movie {
     comfortPicks: number;
     voteCount: number;
   };
+  consensus?: {
+    mentions: number;
+    vibes: string[];
+    lastSynced: string;
+  };
 }

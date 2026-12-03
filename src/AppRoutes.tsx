@@ -6,6 +6,7 @@ export type AppPages = {
   Home: ComponentType;
   Criteria: ComponentType;
   Guide: ComponentType;
+  Movie: ComponentType;
   NotFound: ComponentType;
 };
 
@@ -30,6 +31,8 @@ export function AppRoutes({ pages }: { pages: AppPages }) {
           <Route key={path} path={path} element={<pages.Guide />} />,
           <Route key={`${path}-slash`} path={`${path}/`} element={<pages.Guide />} />,
         ])}
+        <Route path="movies/:slug" element={<pages.Movie />} />
+        <Route path="movies/:slug/" element={<pages.Movie />} />
         <Route path="*" element={<pages.NotFound />} />
       </Route>
     </Routes>

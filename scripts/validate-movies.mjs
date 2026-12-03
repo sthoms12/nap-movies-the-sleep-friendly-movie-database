@@ -17,20 +17,43 @@ const movieSchema = z.object({
       voteCount: z.number().int().nonnegative(),
     })
     .optional(),
+  consensus: z
+    .object({
+      mentions: z.number().int().nonnegative(),
+      vibes: z.array(z.string().min(1)),
+      lastSynced: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    })
+    .optional(),
 });
 
 const movieListSchema = z.array(movieSchema);
+
+function movieSlug(movie) {
+  const base = movie.title
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || `movie-${movie.year}`;
+}
 
 const raw = await readFile(new URL('../public/movies.json', import.meta.url), 'utf8');
 const parsed = JSON.parse(raw);
 const movies = movieListSchema.parse(parsed);
 
 const ids = new Set();
+const slugs = new Set();
 for (const movie of movies) {
   if (ids.has(movie.id)) {
     throw new Error(`Duplicate movie id: ${movie.id}`);
   }
   ids.add(movie.id);
+  const slug = movieSlug(movie);
+  if (slugs.has(slug)) {
+    throw new Error(`Duplicate movie slug: ${slug} (${movie.title})`);
+  }
+  slugs.add(slug);
 }
 
 console.log(`Validated ${movies.length} movies.`);
