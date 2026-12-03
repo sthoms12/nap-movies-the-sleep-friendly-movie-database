@@ -186,6 +186,74 @@ const routes = [
   },
 ];
 
+function movieSlug(movie) {
+  const base = movie.title
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || `movie-${movie.year}`;
+}
+
+function distinctiveTags(movie) {
+  const generic = new Set(['Familiar', 'Comfort Rewatch', 'Low Stress']);
+  const filtered = movie.tags.filter((tag) => !generic.has(tag));
+  return filtered.length ? filtered : movie.tags;
+}
+
+function similarMoviesFor(movie, count = 4) {
+  const targetTags = new Set(distinctiveTags(movie));
+  return movies
+    .filter((other) => other.id !== movie.id)
+    .map((other) => ({
+      other,
+      overlap: distinctiveTags(other).filter((tag) => targetTags.has(tag)).length,
+      scoreDiff: Math.abs(other.napIndex - movie.napIndex),
+    }))
+    .sort((a, b) => b.overlap - a.overlap || a.scoreDiff - b.scoreDiff || b.other.napIndex - a.other.napIndex || a.other.title.localeCompare(b.other.title))
+    .slice(0, count)
+    .map((entry) => entry.other);
+}
+
+const movieRoutes = movies.map((movie) => {
+  const slug = movieSlug(movie);
+  const traits = distinctiveTags(movie).join(', ');
+  const similar = similarMoviesFor(movie, 4);
+  const similarNames = similar.slice(0, 3).map((item) => item.title);
+  const runtimeAnswer = movie.duration
+    ? `${movie.title} (${movie.year}) runs ${movie.duration} minutes${movie.duration >= 120 ? ', which meets NapMovies’ 2h+ runtime benchmark for drifting off without needing to pick a second film' : ''}.`
+    : `Runtime details for ${movie.title} (${movie.year}) vary by edition.`;
+  const streamingAnswer = movie.streaming?.length
+    ? `As of the latest weekly streaming sync, ${movie.title} is listed on ${movie.streaming.join(', ')} in the US. Catalog availability rotates by region and month, so use the watch links above to confirm.`
+    : `Streaming availability for ${movie.title} rotates across Netflix, Prime Video, Max, and other US services. NapMovies does not host or stream films, so check the Prime Video or JustWatch links above for current availability.`;
+  const similarAnswer = similarNames.length
+    ? `Viewers who like ${movie.title} for quiet nights often pair it with ${similarNames.join(', ')}, which share similar pacing and atmosphere in the NapMovies archive.`
+    : 'Browse the full owner-approved NapMovies archive for other familiar, steady-paced films.';
+  const titleBase = `${movie.title} (${movie.year}) | NapMovies`;
+  const title = titleBase.length <= 60 ? titleBase : `${movie.title} | NapMovies`;
+  const description = `${movie.title} (${movie.year}) holds a ${movie.napIndex}/10 Nap Index for ${traits}. See runtime, weekly US streaming availability, and similar quiet-night picks.`;
+
+  return {
+    path: `/movies/${slug}/`,
+    output: path.join(distDir, 'movies', slug, 'index.html'),
+    title,
+    description,
+    h1: `${movie.title} (${movie.year})`,
+    answer: `${movie.title} earns a ${movie.napIndex}/10 Nap Index in the owner-approved NapMovies archive, noted for ${traits} and steady quiet-night rewatchability.`,
+    listSeparator: ' - ',
+    movie,
+    faq: [
+      [`Is ${movie.title} good to fall asleep to?`, `${movie.title} (${movie.year}) holds an owner-approved Nap Index of ${movie.napIndex}/10. Catalog tags highlight ${traits}, making it a steady, low-stress quiet-night rewatch when you already know the story.`],
+      [`How long is ${movie.title}?`, runtimeAnswer],
+      [`Where can I stream ${movie.title} tonight?`, streamingAnswer],
+      [`What movies are similar to ${movie.title} to fall asleep to?`, similarAnswer],
+    ],
+  };
+});
+
+const allRoutes = [...routes, ...movieRoutes];
+
 const notFound = {
   path: '/404',
   output: path.join(distDir, '404.html'),
@@ -226,11 +294,26 @@ function itemListJsonLd(route) {
       item: {
         '@type': 'Movie',
         name: movie.title,
+        ...(route.path === '/' ? {} : { url: canonical(`/movies/${movieSlug(movie)}/`) }),
         duration: movie.duration ? `PT${movie.duration}M` : undefined,
         additionalProperty: [{ '@type': 'PropertyValue', name: 'Nap Index', value: `${movie.napIndex}/10` }],
         keywords: movie.tags.join(', '),
       },
     })),
+  };
+}
+
+function movieJsonLd(route) {
+  const { movie } = route;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Movie',
+    name: movie.title,
+    datePublished: String(movie.year),
+    url: canonical(route.path),
+    duration: movie.duration ? `PT${movie.duration}M` : undefined,
+    additionalProperty: [{ '@type': 'PropertyValue', name: 'Nap Index', value: `${movie.napIndex}/10` }],
+    keywords: movie.tags.join(', '),
   };
 }
 
@@ -285,6 +368,7 @@ function routeJsonLd(route) {
     creator: { '@id': organizationId },
     isPartOf: { '@id': websiteId },
   });
+  if (route.movie) entries.push(movieJsonLd(route));
   if (route.movieIds) entries.push(itemListJsonLd(route));
   if (route.faq) {
     entries.push({
@@ -372,18 +456,19 @@ function templateFor(route) {
     route.path === '/visually-dark-movies-to-fall-asleep-to/' ||
     route.path === '/low-stimulation-movies/' ||
     route.path === '/cozy-movies/' ||
-    route.path === '/relaxing-movies/'
+    route.path === '/relaxing-movies/' ||
+    route.path.startsWith('/movies/')
   ) return templates.guide;
   return templates.home;
 }
 
-for (const route of [...routes, notFound]) writeFile(route.output, renderHtml(route, templateFor(route)));
+for (const route of [...allRoutes, notFound]) writeFile(route.output, renderHtml(route, templateFor(route)));
 fs.rmSync(path.join(distDir, 'criteria.html'), { force: true });
 fs.rmSync(path.join(distDir, 'guide.html'), { force: true });
 
 writeFile(path.join(distDir, 'robots.txt'), `User-agent: *\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`);
-writeFile(path.join(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((route) => `  <url>\n    <loc>${canonical(route.path)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.path === '/' ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${route.path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
-writeFile(path.join(distDir, 'llms.txt'), `# NapMovies\n\nNapMovies is an editorial archive of movies for quiet-night viewing. The official Nap Index ranks familiar rewatches using factors such as pacing, sound consistency, visual stillness, atmosphere, runtime, and personal comfort.\n\n## Canonical pages\n- ${canonical('/')} — complete owner-approved ranked archive\n- ${canonical('/movies-to-fall-asleep-to/')} — primary guide\n- ${canonical('/quiet-movies-for-bedtime/')} — lower-key selections\n- ${canonical('/comfort-movies-for-sleep/')} — familiar comfort rewatches\n- ${canonical('/visually-dark-movies-to-fall-asleep-to/')}: dim, muted pictures for falling asleep\n- ${canonical('/low-stimulation-movies/')} — low stimulation movies for adults\n- ${canonical('/cozy-movies/')} — warm, inviting cozy movies\n- ${canonical('/relaxing-movies/')} — calm, unhurried relaxing movies\n- ${canonical('/criteria/')} — Nap Index methodology\n\n## Ranking governance\nCommunity votes and submissions are advisory signals. Official scores and rankings change only after owner approval. NapMovies provides entertainment recommendations, not medical or sleep advice.\n`);
+writeFile(path.join(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allRoutes.map((route) => `  <url>\n    <loc>${canonical(route.path)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.path === '/' || route.path.startsWith('/movies/') ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${route.path === '/' ? '1.0' : route.path.startsWith('/movies/') ? '0.7' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
+writeFile(path.join(distDir, 'llms.txt'), `# NapMovies\n\nNapMovies is an editorial archive of movies for quiet-night viewing. The official Nap Index ranks familiar rewatches using factors such as pacing, sound consistency, visual stillness, atmosphere, runtime, and personal comfort.\n\n## Canonical pages\n- ${canonical('/')} — complete owner-approved ranked archive\n- ${canonical('/movies-to-fall-asleep-to/')} — primary guide\n- ${canonical('/quiet-movies-for-bedtime/')} — lower-key selections\n- ${canonical('/comfort-movies-for-sleep/')} — familiar comfort rewatches\n- ${canonical('/visually-dark-movies-to-fall-asleep-to/')}: dim, muted pictures for falling asleep\n- ${canonical('/low-stimulation-movies/')} — low stimulation movies for adults\n- ${canonical('/cozy-movies/')} — warm, inviting cozy movies\n- ${canonical('/relaxing-movies/')} — calm, unhurried relaxing movies\n- ${canonical('/criteria/')} — Nap Index methodology\n- Individual movie pages are published under ${canonical('/movies/<slug>/')} for all ${movies.length} archive titles.\n\n## Ranking governance\nCommunity votes and submissions are advisory signals. Official scores and rankings change only after owner approval. NapMovies provides entertainment recommendations, not medical or sleep advice.\n`);
 
 // Markdown mirrors for agent discovery (isitagentready.com): one .md per
 // route, derived verbatim from the same route data (title, description,
@@ -410,6 +495,20 @@ function routeMarkdown(route) {
     '',
   ];
   if (route.introduction) lines.push(route.introduction, '');
+  if (route.movie) {
+    const { movie } = route;
+    const facts = [`Nap Index: ${movie.napIndex}/10`, `Year: ${movie.year}`];
+    if (movie.duration) facts.push(`Runtime: ${movie.duration} min`);
+    if (movie.tags?.length) facts.push(`Tags: ${movie.tags.join(', ')}`);
+    if (movie.streaming?.length) facts.push(`US Streaming (synced weekly): ${movie.streaming.join(', ')}`);
+    if (movie.consensus?.mentions) {
+      const vibeNote = movie.consensus.vibes?.length ? ` (${movie.consensus.vibes.join(', ')})` : '';
+      facts.push(`Community pulse: ${movie.consensus.mentions} recent mentions${vibeNote} as of ${movie.consensus.lastSynced}`);
+    }
+    lines.push('## Movie profile', '');
+    for (const fact of facts) lines.push(`- ${fact}`);
+    lines.push('');
+  }
   if (route.lead?.length) {
     lines.push('## Short list', '');
     for (const item of route.lead) lines.push(`- ${item}`);
@@ -441,7 +540,7 @@ function routeMarkdown(route) {
   return markdown;
 }
 
-for (const route of routes) writeFile(markdownPathFor(route), routeMarkdown(route));
+for (const route of allRoutes) writeFile(markdownPathFor(route), routeMarkdown(route));
 
 writeSecurityHeaders(distDir);
-console.log(`Generated SEO assets for ${routes.length} routes on napmovies.app`);
+console.log(`Generated SEO assets for ${allRoutes.length} routes (${routes.length} core + ${movieRoutes.length} movies) on napmovies.app`);
