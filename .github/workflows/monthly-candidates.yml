@@ -1,0 +1,36 @@
+name: Monthly Movie Candidate Digest
+
+on:
+  schedule:
+    # Runs on the 1st of every month at 07:00 UTC
+    - cron: '0 7 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Discover monthly sleep/comfort movie candidates via Brave Search
+        run: npm run discover-candidates
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          CANDIDATE_REPORT_PATH: candidate-digest.md
+      - name: Open monthly candidate GitHub Issue
+        if: hashFiles('candidate-digest.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MONTH=$(date -u +%Y-%m)
+          gh issue create \
+            --title "Monthly NapMovies Candidate Digest ($MONTH)" \
+            --body-file candidate-digest.md
