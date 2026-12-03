@@ -15,6 +15,9 @@ const markdownRoutes = new Set([
   "/quiet-movies-for-bedtime/",
   "/comfort-movies-for-sleep/",
   "/visually-dark-movies-to-fall-asleep-to/",
+  "/low-stimulation-movies/",
+  "/cozy-movies/",
+  "/relaxing-movies/",
 ]);
 
 function appendVary(headers, value) {

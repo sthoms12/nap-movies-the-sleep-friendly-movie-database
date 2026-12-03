@@ -73,16 +73,18 @@ const routes = [
   {
     path: '/comfort-movies-for-sleep/',
     output: path.join(distDir, 'comfort-movies-for-sleep', 'index.html'),
-    title: 'Comfort Movies for Sleep and Quiet Rewatches | NapMovies',
-    description: 'Find familiar comfort movies for sleep and quiet nights, selected from the owner-approved NapMovies archive for predictable, easygoing rewatches.',
+    title: 'Comfort Movies: Familiar Rewatches for Sleep | NapMovies',
+    description: 'Comfort movies for sleep and quiet nights, ranked by Nap Index for familiar worlds and easy rewatches. Picks include Harry Potter, Moneyball, and WALL-E.',
     h1: 'Comfort movies for sleep',
-    answer: 'Comfort movies for sleep are personal favorites you can follow without concentrating because you already know the characters, turns, and ending.',
+    answer: 'Comfort movies are familiar favorites you can follow without concentrating. Rewatch familiarity, a predictable emotional arc, and a world you enjoy revisiting make them easy to settle into at night.',
+    introduction: 'This owner-approved shortlist of comfort movies leans into recognizable worlds, classic rewatches, and reassuring routines. The selections are not guaranteed to make anyone sleep; they are calm, easygoing choices from the NapMovies archive.',
     movieIds: ['01', '02', '03', '04', '24', '25', '44', '45', '49', '50'],
     faq: [
-      ['Why can a familiar movie feel easier at bedtime?', 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.'],
-      ['What is a comfort pick on NapMovies?', 'It is a community signal that does not directly change the official Nap Index.'],
-      ['How often do official rankings change?', 'Community feedback is reviewed weekly, and the public ranking changes only when a snapshot receives owner approval.'],
-      ['What if I want visually dark or quieter movies instead of bright comfort rewatches?', 'For dim lighting and muted palettes that avoid screen glare, see our visually dark movies to fall asleep to. For the main shortlist across all styles, browse movies to fall asleep to.'],
+      ['What are the best comfort movies to rewatch at night?', 'Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and The Shawshank Redemption each hold a 9/10 Nap Index in this list, alongside easygoing favorites like WALL-E, The Grand Budapest Hotel, and Finding Nemo.'],
+      ['Why can a familiar comfort movie feel easier at bedtime?', 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.'],
+      ['What is a comfort pick on NapMovies?', 'It is a community signal that a visitor sees the title as a reassuring rewatch. It does not directly change the official Nap Index.'],
+      ['How often do the official rankings change?', 'Community feedback is reviewed weekly. The public ranking changes only when a new snapshot is owner-approved.'],
+      ['What if I want cozy, relaxing, or visually dark movies instead?', 'For warm atmosphere and gentle pacing, explore our cozy movies or relaxing movies. For dim lighting that avoids screen glare, see visually dark movies to fall asleep to, or browse low stimulation movies for adults for minimal sensory load.'],
     ],
   },
   {
@@ -107,6 +109,78 @@ const routes = [
       ['What are some good dark movies?', 'Catalog tags that match a dark or muted picture include Dark on Prisoners (Nap Index 9/10), Muted Colors and Slow on Tinker Tailor Soldier Spy (9/10), Night on Margin Call (8/10), and Fog on Arrival (8/10). A Ghost Story (8/10) has tags that include Stillness and Slow. Moon (8/10, tags include Isolation and Ambient) and Solaris (2002) (8/10, tags include Space and Dreamlike) are on this page as well. When a familiar story matters more than a dim image, see familiar comfort movies for sleep.'],
       ['What makes low light movies with dark lighting easier to fall asleep to?', 'Low light movies with dark lighting avoid sudden white flashes and bright cuts that light up a dark bedroom. Dim palettes, steady framing, and quiet stretches make it easier to keep a screen on at low brightness without harsh glare.'],
       ['Can I watch these visually dark movies on Netflix or other streaming services?', 'Streaming availability on Netflix, Prime Video, Max, and other services rotates by region and month. NapMovies is an editorial guide and does not host or stream films, so check your current streaming app for titles like Prisoners, Arrival, and A Ghost Story.'],
+      ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
+    ],
+  },
+  {
+    path: '/low-stimulation-movies/',
+    output: path.join(distDir, 'low-stimulation-movies', 'index.html'),
+    title: 'Low Stimulation Movies for Adults | NapMovies',
+    description: 'Low stimulation movies for adults with slow pacing, still framing, and steady sound for winding down or falling asleep. Owner-approved picks from NapMovies.',
+    h1: 'Low stimulation movies for adults',
+    answer: 'Low stimulation movies for adults use slow pacing, long static shots, soft visuals, and steady sound instead of rapid cuts, loud spikes, or constant plot urgency.',
+    introduction: 'Most lists of low stimulation movies focus on kids or toddlers. This owner-approved shortlist from the NapMovies archive is built for adults winding down after a loud day or looking for calm, low-sensory-load films to fall asleep to.',
+    lead: [
+      'Paterson (2016), Nap Index 8/10. Catalog tags include Poetry and Routine.',
+      'The Straight Story (1999), Nap Index 8/10. Catalog tags include Countryside and Slow.',
+      'Columbus (2017), Nap Index 8/10. Catalog tags include Architecture and Stillness.',
+      'Her (2013), Nap Index 9/10. Catalog tags include Soft Colors and Melancholy.',
+    ],
+    listSeparator: ' - ',
+    movieIds: ['39', '40', '38', '14', '10', '18', '20', '36', '11', '45'],
+    faq: [
+      ['What makes a movie low stimulation for adults?', 'Low stimulation movies for adults rely on unhurried editing, longer takes, predictable audio levels, and softer color palettes. They avoid rapid cutting, harsh flashes, and sudden volume spikes so your attention can settle.'],
+      ['Are low stimulation movies only for toddlers and kids?', 'No. While many online lists focus on low-stimulation kids shows, adults also look for calm, low-sensory movies to decompress at night or drift off to sleep. Every pick on this page is selected from the NapMovies adult-friendly archive.'],
+      ['What is the best low stimulation movie to fall asleep to?', 'Ad Astra, Tinker Tailor Soldier Spy, Her, and A River Runs Through It each score 9/10 on the Nap Index, while Paterson, The Straight Story, and Columbus (8/10) are especially steady in pace and tone. If dim lighting matters most, see our visually dark movies to fall asleep to.'],
+      ['How do low stimulation movies differ from cozy or comfort movies?', 'Low stimulation movies prioritize sensory calm, slower cuts, and quieter sound, while comfort and cozy picks lean more on emotional warmth and nostalgia. For familiar favorites, browse comfort movies for sleep or cozy movies.'],
+      ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
+    ],
+  },
+  {
+    path: '/cozy-movies/',
+    output: path.join(distDir, 'cozy-movies', 'index.html'),
+    title: 'Cozy Movies for Quiet Nights and Bedtime | NapMovies',
+    description: 'Cozy movies for quiet nights, rainy evenings, and winding down, ranked by Nap Index for warm worlds and gentle pacing. Picks include Harry Potter and Paterson.',
+    h1: 'Cozy movies',
+    answer: 'Cozy movies pair inviting worlds, warm or soft palettes, and unhurried storytelling so you can settle in for a quiet evening without feeling on edge.',
+    introduction: 'This owner-approved shortlist from the NapMovies archive gathers warm, atmospheric, and character-driven films suited for rainy evenings, slow weekends, and winding down before bed.',
+    lead: [
+      'Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Catalog tags include Magic and Comfort Rewatch.',
+      'The Grand Budapest Hotel (2014), Nap Index 8/10. Catalog tags include Symmetry and Comforting.',
+      'Paterson (2016), Nap Index 8/10. Catalog tags include Poetry and Routine.',
+      'Her (2013), Nap Index 9/10. Catalog tags include Soft Colors and Melancholy.',
+    ],
+    listSeparator: ' - ',
+    movieIds: ['01', '03', '49', '44', '39', '20', '47', '48', '23', '36'],
+    faq: [
+      ['What makes a movie feel cozy?', 'Cozy movies combine inviting settings, gentle visual warmth, likable characters, and a steady rhythm that lets you relax into the atmosphere instead of bracing for plot twists.'],
+      ['What are the best cozy movies for a quiet or rainy night?', 'Harry Potter (Complete Film Series), The Hobbit (Complete Trilogy), Fantastic Beasts and Where to Find Them, Her, and A River Runs Through It each hold a 9/10 Nap Index. The Grand Budapest Hotel, Paterson, and Before Sunrise (8/10) bring smaller-scale warmth.'],
+      ['How are cozy movies different from comfort movies?', 'Cozy movies focus on warm atmosphere and inviting settings, while comfort movies rely most on personal rewatch familiarity. If you want well-worn favorites you already know by heart, see our comfort movies for sleep.'],
+      ['What if I want something even calmer or less stimulating?', 'For slower pacing and lower sensory load, browse our low stimulation movies for adults or relaxing movies.'],
+      ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
+    ],
+  },
+  {
+    path: '/relaxing-movies/',
+    output: path.join(distDir, 'relaxing-movies', 'index.html'),
+    title: 'Relaxing Movies to Unwind and Fall Asleep To | NapMovies',
+    description: 'Relaxing movies and calming films to unwind at night, ranked by Nap Index for nature, gentle pacing, and steady sound. Picks include A River Runs Through It.',
+    h1: 'Relaxing movies',
+    answer: 'Relaxing movies keep a calm rhythm, soothing soundscapes, and spacious visuals so you can unwind after a long day without frantic editing or sudden tension spikes.',
+    introduction: 'These owner-approved calming movies from the NapMovies archive highlight nature, water, gentle storytelling, and unhurried pacing for quiet-night viewing.',
+    lead: [
+      'A River Runs Through It (1992), Nap Index 9/10. Catalog tags include Water and Nature.',
+      'Out of Africa (1985), Nap Index 9/10. Catalog tags include Nature and Lyrical.',
+      'Dances with Wolves (1990), Nap Index 9/10. Catalog tags include Nature and Quiet.',
+      'The Straight Story (1999), Nap Index 8/10. Catalog tags include Countryside and Slow.',
+    ],
+    listSeparator: ' - ',
+    movieIds: ['36', '35', '31', '32', '50', '40', '38', '39', '19', '26'],
+    faq: [
+      ['What makes a movie relaxing to watch?', 'Relaxing movies maintain an even pace, natural or gentle sound design, and open visual framing. They let you breathe with the story instead of rushing from one loud beat to the next.'],
+      ['What are good calming movies to unwind after a stressful day?', 'A River Runs Through It, Out of Africa, Dances with Wolves, and The Last Samurai (all 9/10 on the Nap Index) pair natural landscapes with lyrical pacing, while Finding Nemo, The Straight Story, and Paterson (8/10) keep the stakes gentle.'],
+      ['Are relaxing movies the same as boring movies to fall asleep to?', 'Not necessarily. A relaxing movie is pleasant to watch while you are awake and easy to drift off to without feeling jarring. If you want minimal sensory input specifically, see our low stimulation movies for adults or quiet movies for bedtime.'],
+      ['How does NapMovies rank relaxing movies?', 'Every title comes from the owner-approved NapMovies archive, scored on the Nap Index for pacing, sound consistency, visual stillness, atmosphere, and rewatch comfort. Read how the Nap Index works for the full methodology.'],
       ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
     ],
   },
@@ -291,7 +365,15 @@ const templates = {
 
 function templateFor(route) {
   if (route.path === '/criteria/') return templates.criteria;
-  if (route.path === '/movies-to-fall-asleep-to/' || route.path === '/quiet-movies-for-bedtime/' || route.path === '/comfort-movies-for-sleep/' || route.path === '/visually-dark-movies-to-fall-asleep-to/') return templates.guide;
+  if (
+    route.path === '/movies-to-fall-asleep-to/' ||
+    route.path === '/quiet-movies-for-bedtime/' ||
+    route.path === '/comfort-movies-for-sleep/' ||
+    route.path === '/visually-dark-movies-to-fall-asleep-to/' ||
+    route.path === '/low-stimulation-movies/' ||
+    route.path === '/cozy-movies/' ||
+    route.path === '/relaxing-movies/'
+  ) return templates.guide;
   return templates.home;
 }
 
@@ -301,7 +383,7 @@ fs.rmSync(path.join(distDir, 'guide.html'), { force: true });
 
 writeFile(path.join(distDir, 'robots.txt'), `User-agent: *\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`);
 writeFile(path.join(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((route) => `  <url>\n    <loc>${canonical(route.path)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.path === '/' ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${route.path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
-writeFile(path.join(distDir, 'llms.txt'), `# NapMovies\n\nNapMovies is an editorial archive of movies for quiet-night viewing. The official Nap Index ranks familiar rewatches using factors such as pacing, sound consistency, visual stillness, atmosphere, runtime, and personal comfort.\n\n## Canonical pages\n- ${canonical('/')} — complete owner-approved ranked archive\n- ${canonical('/movies-to-fall-asleep-to/')} — primary guide\n- ${canonical('/quiet-movies-for-bedtime/')} — lower-key selections\n- ${canonical('/comfort-movies-for-sleep/')} — familiar comfort rewatches\n- ${canonical('/visually-dark-movies-to-fall-asleep-to/')}: dim, muted pictures for falling asleep\n- ${canonical('/criteria/')} — Nap Index methodology\n\n## Ranking governance\nCommunity votes and submissions are advisory signals. Official scores and rankings change only after owner approval. NapMovies provides entertainment recommendations, not medical or sleep advice.\n`);
+writeFile(path.join(distDir, 'llms.txt'), `# NapMovies\n\nNapMovies is an editorial archive of movies for quiet-night viewing. The official Nap Index ranks familiar rewatches using factors such as pacing, sound consistency, visual stillness, atmosphere, runtime, and personal comfort.\n\n## Canonical pages\n- ${canonical('/')} — complete owner-approved ranked archive\n- ${canonical('/movies-to-fall-asleep-to/')} — primary guide\n- ${canonical('/quiet-movies-for-bedtime/')} — lower-key selections\n- ${canonical('/comfort-movies-for-sleep/')} — familiar comfort rewatches\n- ${canonical('/visually-dark-movies-to-fall-asleep-to/')}: dim, muted pictures for falling asleep\n- ${canonical('/low-stimulation-movies/')} — low stimulation movies for adults\n- ${canonical('/cozy-movies/')} — warm, inviting cozy movies\n- ${canonical('/relaxing-movies/')} — calm, unhurried relaxing movies\n- ${canonical('/criteria/')} — Nap Index methodology\n\n## Ranking governance\nCommunity votes and submissions are advisory signals. Official scores and rankings change only after owner approval. NapMovies provides entertainment recommendations, not medical or sleep advice.\n`);
 
 // Markdown mirrors for agent discovery (isitagentready.com): one .md per
 // route, derived verbatim from the same route data (title, description,
