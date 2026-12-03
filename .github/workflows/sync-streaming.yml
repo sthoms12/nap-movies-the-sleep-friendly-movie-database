@@ -1,4 +1,4 @@
-name: Weekly Streaming Provider Sync
+name: Weekly Consensus Sync
 
 on:
   schedule:
@@ -19,10 +19,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Sync US streaming providers via TMDB
-        run: npm run sync-streaming
-        env:
-          TMDB_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
       - name: Sync weekly community consensus signals
         run: npm run sync-consensus
         env:
@@ -39,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/movies.json
-          git commit -m "chore: weekly streaming and consensus sync"
+          git commit -m "chore: weekly community consensus sync"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Build and deploy updated catalog
