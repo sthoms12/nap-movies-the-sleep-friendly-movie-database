@@ -53,9 +53,114 @@ function resolveMarkdownRoute(pathname) {
   return null;
 }
 
+let schemaReady = false;
+
+async function ensureVoteSchema(db) {
+  if (schemaReady) return;
+  await db.batch([
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS movie_votes (movie_id TEXT PRIMARY KEY, worked INTEGER NOT NULL DEFAULT 0, comfort INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL)",
+    ),
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS vote_log (movie_id TEXT NOT NULL, kind TEXT NOT NULL, voter_hash TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (movie_id, kind, voter_hash))",
+    ),
+  ]);
+  schemaReady = true;
+}
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+async function hashVoter(request, movieId, kind) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ua = (request.headers.get("User-Agent") || "").slice(0, 80);
+  const bytes = new TextEncoder().encode(`napmovies-v1:${ip}:${ua}:${movieId}:${kind}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function readVoteCounts(db, movieId) {
+  const row = await db
+    .prepare("SELECT worked, comfort FROM movie_votes WHERE movie_id = ?")
+    .bind(movieId)
+    .first();
+  return {
+    movieId,
+    worked: Number(row?.worked ?? 0),
+    comfort: Number(row?.comfort ?? 0),
+  };
+}
+
+async function handleVotesApi(request, env, url) {
+  if (!env.VOTES_DB) {
+    const movieId = url.searchParams.get("movieId") || "";
+    return jsonResponse({ movieId, worked: 0, comfort: 0, available: false });
+  }
+
+  await ensureVoteSchema(env.VOTES_DB);
+
+  if (request.method === "GET") {
+    const movieId = (url.searchParams.get("movieId") || "").trim();
+    if (!/^\d{2,4}$/.test(movieId)) {
+      return jsonResponse({ error: "Invalid movieId" }, 400);
+    }
+    const counts = await readVoteCounts(env.VOTES_DB, movieId);
+    return jsonResponse({ ...counts, available: true });
+  }
+
+  if (request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ error: "Invalid JSON body" }, 400);
+    }
+    const movieId = typeof body?.movieId === "string" ? body.movieId.trim() : "";
+    const kind = body?.kind;
+    if (!/^\d{2,4}$/.test(movieId) || (kind !== "worked" && kind !== "comfort")) {
+      return jsonResponse({ error: "Invalid movieId or kind" }, 400);
+    }
+
+    const voterHash = await hashVoter(request, movieId, kind);
+    const now = new Date().toISOString();
+    const insertResult = await env.VOTES_DB.prepare(
+      "INSERT OR IGNORE INTO vote_log (movie_id, kind, voter_hash, created_at) VALUES (?, ?, ?, ?)",
+    )
+      .bind(movieId, kind, voterHash, now)
+      .run();
+
+    const recorded = Number(insertResult?.meta?.changes ?? 0) > 0;
+    if (recorded) {
+      const sql =
+        kind === "worked"
+          ? "INSERT INTO movie_votes (movie_id, worked, comfort, updated_at) VALUES (?, 1, 0, ?) ON CONFLICT(movie_id) DO UPDATE SET worked = worked + 1, updated_at = excluded.updated_at"
+          : "INSERT INTO movie_votes (movie_id, worked, comfort, updated_at) VALUES (?, 0, 1, ?) ON CONFLICT(movie_id) DO UPDATE SET comfort = comfort + 1, updated_at = excluded.updated_at";
+      await env.VOTES_DB.prepare(sql).bind(movieId, now).run();
+    }
+
+    const counts = await readVoteCounts(env.VOTES_DB, movieId);
+    return jsonResponse({ ...counts, recorded, available: true });
+  }
+
+  return jsonResponse({ error: "Method not allowed" }, 405);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/votes" || url.pathname === "/api/votes/") {
+      return handleVotesApi(request, env, url);
+    }
 
     // Normalise a bare slug ("/criteria") to its canonical route
     // ("/criteria/") so both spellings negotiate the same mirror.
