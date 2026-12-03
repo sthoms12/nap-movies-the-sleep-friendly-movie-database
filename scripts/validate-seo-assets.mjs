@@ -2,7 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { assertBuildOutputClean } from './security-headers.mjs';
 
-const routes = ['/', '/criteria/', '/movies-to-fall-asleep-to/', '/quiet-movies-for-bedtime/', '/comfort-movies-for-sleep/', '/visually-dark-movies-to-fall-asleep-to/'];
+const routes = [
+  '/',
+  '/criteria/',
+  '/movies-to-fall-asleep-to/',
+  '/quiet-movies-for-bedtime/',
+  '/comfort-movies-for-sleep/',
+  '/visually-dark-movies-to-fall-asleep-to/',
+  '/low-stimulation-movies/',
+  '/cozy-movies/',
+  '/relaxing-movies/',
+];
 const distDir = path.resolve('dist');
 const errors = [];
 // Attribution is the NapMovies Organization only; no personal names or profiles.
@@ -114,6 +124,34 @@ const darkMarkdown = fs.readFileSync(path.join(distDir, 'visually-dark-movies-to
 if (darkMarkdown.includes('—')) errors.push('visually dark markdown mirror contains an em dash');
 if (!darkMarkdown.toLowerCase().includes(darkQuery)) errors.push('visually dark markdown mirror missing the query');
 
+const collectionChecks = [
+  { route: '/low-stimulation-movies/', query: 'low stimulation movies', h1: 'low stimulation movies for adults' },
+  { route: '/cozy-movies/', query: 'cozy movies', h1: 'cozy movies' },
+  { route: '/relaxing-movies/', query: 'relaxing movies', h1: 'relaxing movies' },
+  { route: '/comfort-movies-for-sleep/', query: 'comfort movies', h1: 'comfort movies for sleep' },
+];
+for (const { route, query, h1 } of collectionChecks) {
+  const slug = route.replace(/^\/|\/$/g, '');
+  const html = fs.readFileSync(path.join(distDir, slug, 'index.html'), 'utf8');
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+  const actualH1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? '';
+  if (title.length === 0 || title.length > 60) errors.push(`${route} title must be 1-60 characters (got ${title.length}: ${title})`);
+  if (!title.toLowerCase().includes(query)) errors.push(`${route} title must include "${query}"`);
+  if (actualH1.toLowerCase() !== h1) errors.push(`${route} h1 mismatch (got "${actualH1}")`);
+  if (!description.toLowerCase().includes(query)) errors.push(`${route} description must include "${query}"`);
+  const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? '';
+  const visible = visibleText(main);
+  const faq = jsonLdBlocks(html).find((block) => block['@type'] === 'FAQPage');
+  if (!faq) errors.push(`${route} missing FAQPage schema`);
+  for (const entity of faq?.mainEntity ?? []) {
+    const question = entity?.name ?? '';
+    const answer = entity?.acceptedAnswer?.text ?? '';
+    if (!visible.includes(question)) errors.push(`${route} FAQ question is not visible: ${question}`);
+    if (!visible.includes(answer)) errors.push(`${route} FAQ answer is not visible: ${question}`);
+  }
+}
+
 const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 for (const route of routes) {
   if (!sitemap.includes(`https://napmovies.app${route}`)) errors.push(`sitemap missing ${route}`);
@@ -124,7 +162,7 @@ for (const artifact of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
 const llms = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
 if (!llms.includes('not medical or sleep advice')) errors.push('llms.txt missing editorial disclaimer');
 
-const markdownRoutes = ['/', '/criteria/', '/movies-to-fall-asleep-to/', '/quiet-movies-for-bedtime/', '/comfort-movies-for-sleep/', '/visually-dark-movies-to-fall-asleep-to/'];
+const markdownRoutes = routes;
 for (const route of markdownRoutes) {
   const file = route === '/' ? path.join(distDir, 'index.md') : path.join(distDir, `${route.replace(/^\/|\/$/g, '')}.md`);
   if (!fs.existsSync(file)) {

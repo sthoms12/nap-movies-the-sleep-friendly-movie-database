@@ -23,6 +23,7 @@ function inlineHashes(html) {
   const styles = new Set();
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (/\bsrc\s*=/i.test(match[1])) continue;
+    if (/\btype\s*=\s*["']application\/ld\+json["']/i.test(match[1])) continue;
     scripts.add(sha256Source(match[2]));
   }
   for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {

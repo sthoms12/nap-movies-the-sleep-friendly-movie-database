@@ -12,7 +12,14 @@ const links = [
   {
     to: '/movies-to-fall-asleep-to/',
     label: 'Guides',
-    isActive: (path: string) => path === '/movies-to-fall-asleep-to' || path === '/quiet-movies-for-bedtime' || path === '/comfort-movies-for-sleep',
+    isActive: (path: string) =>
+      path === '/movies-to-fall-asleep-to' ||
+      path === '/quiet-movies-for-bedtime' ||
+      path === '/comfort-movies-for-sleep' ||
+      path === '/visually-dark-movies-to-fall-asleep-to' ||
+      path === '/low-stimulation-movies' ||
+      path === '/cozy-movies' ||
+      path === '/relaxing-movies',
   },
   { to: '/criteria/', label: 'Criteria', isActive: (path: string) => path === '/criteria' },
 ];

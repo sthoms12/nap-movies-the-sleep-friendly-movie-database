@@ -1,4 +1,11 @@
-export type GuideSlug = 'movies-to-fall-asleep-to' | 'quiet-movies-for-bedtime' | 'comfort-movies-for-sleep' | 'visually-dark-movies-to-fall-asleep-to';
+export type GuideSlug =
+  | 'movies-to-fall-asleep-to'
+  | 'quiet-movies-for-bedtime'
+  | 'comfort-movies-for-sleep'
+  | 'visually-dark-movies-to-fall-asleep-to'
+  | 'low-stimulation-movies'
+  | 'cozy-movies'
+  | 'relaxing-movies';
 
 export interface GuideLink {
   phrase: string;
@@ -67,20 +74,23 @@ export const guides: GuideDefinition[] = [
     slug: 'comfort-movies-for-sleep',
     eyebrow: 'Familiar Favorites',
     title: 'Comfort movies for sleep',
-    answer: 'Comfort movies for sleep are personal favorites you can follow without concentrating. Rewatch familiarity, a predictable emotional arc, and a world you enjoy revisiting matter most.',
-    introduction: 'This list leans into recognizable worlds, classic rewatches, and reassuring routines. The selections are not guaranteed to make anyone sleep; they are owner-approved quiet-night choices from the NapMovies archive.',
-    selectionNote: 'Choose the movie you know best, even if it is not number one. The comfort of knowing what happens next is the point of this list.',
+    answer: 'Comfort movies are familiar favorites you can follow without concentrating. Rewatch familiarity, a predictable emotional arc, and a world you enjoy revisiting make them easy to settle into at night.',
+    introduction: 'This owner-approved shortlist of comfort movies leans into recognizable worlds, classic rewatches, and reassuring routines. The selections are not guaranteed to make anyone sleep; they are calm, easygoing choices from the NapMovies archive.',
+    selectionNote: 'Choose the comfort movie you know best, even if it is not number one. The reassurance of knowing what happens next is the point of this list.',
     movieIds: ['01', '02', '03', '04', '24', '25', '44', '45', '49', '50'],
     faq: [
-      { question: 'Why can a familiar movie feel easier at bedtime?', answer: 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.' },
+      { question: 'What are the best comfort movies to rewatch at night?', answer: 'Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and The Shawshank Redemption each hold a 9/10 Nap Index in this list, alongside easygoing favorites like WALL-E, The Grand Budapest Hotel, and Finding Nemo.' },
+      { question: 'Why can a familiar comfort movie feel easier at bedtime?', answer: 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.' },
       { question: 'What is a comfort pick on NapMovies?', answer: 'It is a community signal that a visitor sees the title as a reassuring rewatch. It does not directly change the official Nap Index.' },
       { question: 'How often do the official rankings change?', answer: 'Community feedback is reviewed weekly. The public ranking changes only when a new snapshot is owner-approved.' },
       {
-        question: 'What if I want visually dark or quieter movies instead of bright comfort rewatches?',
-        answer: 'For dim lighting and muted palettes that avoid screen glare, see our visually dark movies to fall asleep to. For the main shortlist across all styles, browse movies to fall asleep to.',
+        question: 'What if I want cozy, relaxing, or visually dark movies instead?',
+        answer: 'For warm atmosphere and gentle pacing, explore our cozy movies or relaxing movies. For dim lighting that avoids screen glare, see visually dark movies to fall asleep to, or browse low stimulation movies for adults for minimal sensory load.',
         links: [
+          { phrase: 'cozy movies', to: '/cozy-movies/' },
+          { phrase: 'relaxing movies', to: '/relaxing-movies/' },
           { phrase: 'visually dark movies to fall asleep to', to: '/visually-dark-movies-to-fall-asleep-to/' },
-          { phrase: 'movies to fall asleep to', to: '/movies-to-fall-asleep-to/' },
+          { phrase: 'low stimulation movies for adults', to: '/low-stimulation-movies/' },
         ],
       },
     ],
@@ -124,6 +134,132 @@ export const guides: GuideDefinition[] = [
       {
         question: 'Can I watch these visually dark movies on Netflix or other streaming services?',
         answer: 'Streaming availability on Netflix, Prime Video, Max, and other services rotates by region and month. NapMovies is an editorial guide and does not host or stream films, so check your current streaming app for titles like Prisoners, Arrival, and A Ghost Story.',
+      },
+      {
+        question: 'Are these sleep recommendations medical advice?',
+        answer: 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.',
+      },
+    ],
+  },
+  {
+    slug: 'low-stimulation-movies',
+    eyebrow: 'Adult & Sleep Picks',
+    title: 'Low stimulation movies for adults',
+    answer: 'Low stimulation movies for adults use slow pacing, long static shots, soft visuals, and steady sound instead of rapid cuts, loud spikes, or constant plot urgency.',
+    introduction: 'Most lists of low stimulation movies focus on kids or toddlers. This owner-approved shortlist from the NapMovies archive is built for adults winding down after a loud day or looking for calm, low-sensory-load films to fall asleep to.',
+    selectionNote: 'Low stimulation refers to editing pace, visual calm, and sound consistency rather than light themes alone. Pick a title whose mood you already feel comfortable with.',
+    lead: [
+      'Paterson (2016), Nap Index 8/10. Catalog tags include Poetry and Routine.',
+      'The Straight Story (1999), Nap Index 8/10. Catalog tags include Countryside and Slow.',
+      'Columbus (2017), Nap Index 8/10. Catalog tags include Architecture and Stillness.',
+      'Her (2013), Nap Index 9/10. Catalog tags include Soft Colors and Melancholy.',
+    ],
+    movieIds: ['39', '40', '38', '14', '10', '18', '20', '36', '11', '45'],
+    faq: [
+      {
+        question: 'What makes a movie low stimulation for adults?',
+        answer: 'Low stimulation movies for adults rely on unhurried editing, longer takes, predictable audio levels, and softer color palettes. They avoid rapid cutting, harsh flashes, and sudden volume spikes so your attention can settle.',
+      },
+      {
+        question: 'Are low stimulation movies only for toddlers and kids?',
+        answer: 'No. While many online lists focus on low-stimulation kids shows, adults also look for calm, low-sensory movies to decompress at night or drift off to sleep. Every pick on this page is selected from the NapMovies adult-friendly archive.',
+      },
+      {
+        question: 'What is the best low stimulation movie to fall asleep to?',
+        answer: 'Ad Astra, Tinker Tailor Soldier Spy, Her, and A River Runs Through It each score 9/10 on the Nap Index, while Paterson, The Straight Story, and Columbus (8/10) are especially steady in pace and tone. If dim lighting matters most, see our visually dark movies to fall asleep to.',
+        links: [{ phrase: 'visually dark movies to fall asleep to', to: '/visually-dark-movies-to-fall-asleep-to/' }],
+      },
+      {
+        question: 'How do low stimulation movies differ from cozy or comfort movies?',
+        answer: 'Low stimulation movies prioritize sensory calm, slower cuts, and quieter sound, while comfort and cozy picks lean more on emotional warmth and nostalgia. For familiar favorites, browse comfort movies for sleep or cozy movies.',
+        links: [
+          { phrase: 'comfort movies for sleep', to: '/comfort-movies-for-sleep/' },
+          { phrase: 'cozy movies', to: '/cozy-movies/' },
+        ],
+      },
+      {
+        question: 'Are these sleep recommendations medical advice?',
+        answer: 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.',
+      },
+    ],
+  },
+  {
+    slug: 'cozy-movies',
+    eyebrow: 'Warm & Inviting Picks',
+    title: 'Cozy movies',
+    answer: 'Cozy movies pair inviting worlds, warm or soft palettes, and unhurried storytelling so you can settle in for a quiet evening without feeling on edge.',
+    introduction: 'This owner-approved shortlist from the NapMovies archive gathers warm, atmospheric, and character-driven films suited for rainy evenings, slow weekends, and winding down before bed.',
+    selectionNote: 'Coziness is personal. Some viewers prefer magical escapism like Harry Potter or The Hobbit, while others prefer everyday warmth like Paterson or Before Sunrise.',
+    lead: [
+      'Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Catalog tags include Magic and Comfort Rewatch.',
+      'The Grand Budapest Hotel (2014), Nap Index 8/10. Catalog tags include Symmetry and Comforting.',
+      'Paterson (2016), Nap Index 8/10. Catalog tags include Poetry and Routine.',
+      'Her (2013), Nap Index 9/10. Catalog tags include Soft Colors and Melancholy.',
+    ],
+    movieIds: ['01', '03', '49', '44', '39', '20', '47', '48', '23', '36'],
+    faq: [
+      {
+        question: 'What makes a movie feel cozy?',
+        answer: 'Cozy movies combine inviting settings, gentle visual warmth, likable characters, and a steady rhythm that lets you relax into the atmosphere instead of bracing for plot twists.',
+      },
+      {
+        question: 'What are the best cozy movies for a quiet or rainy night?',
+        answer: 'Harry Potter (Complete Film Series), The Hobbit (Complete Trilogy), Fantastic Beasts and Where to Find Them, Her, and A River Runs Through It each hold a 9/10 Nap Index. The Grand Budapest Hotel, Paterson, and Before Sunrise (8/10) bring smaller-scale warmth.',
+      },
+      {
+        question: 'How are cozy movies different from comfort movies?',
+        answer: 'Cozy movies focus on warm atmosphere and inviting settings, while comfort movies rely most on personal rewatch familiarity. If you want well-worn favorites you already know by heart, see our comfort movies for sleep.',
+        links: [{ phrase: 'comfort movies for sleep', to: '/comfort-movies-for-sleep/' }],
+      },
+      {
+        question: 'What if I want something even calmer or less stimulating?',
+        answer: 'For slower pacing and lower sensory load, browse our low stimulation movies for adults or relaxing movies.',
+        links: [
+          { phrase: 'low stimulation movies for adults', to: '/low-stimulation-movies/' },
+          { phrase: 'relaxing movies', to: '/relaxing-movies/' },
+        ],
+      },
+      {
+        question: 'Are these sleep recommendations medical advice?',
+        answer: 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.',
+      },
+    ],
+  },
+  {
+    slug: 'relaxing-movies',
+    eyebrow: 'Calm & Unhurried Picks',
+    title: 'Relaxing movies',
+    answer: 'Relaxing movies keep a calm rhythm, soothing soundscapes, and spacious visuals so you can unwind after a long day without frantic editing or sudden tension spikes.',
+    introduction: 'These owner-approved calming movies from the NapMovies archive highlight nature, water, gentle storytelling, and unhurried pacing for quiet-night viewing.',
+    selectionNote: 'Relaxing does not mean uneventful. Some of these films span sweeping landscapes or bittersweet stories, so start with a mood that helps you decompress.',
+    lead: [
+      'A River Runs Through It (1992), Nap Index 9/10. Catalog tags include Water and Nature.',
+      'Out of Africa (1985), Nap Index 9/10. Catalog tags include Nature and Lyrical.',
+      'Dances with Wolves (1990), Nap Index 9/10. Catalog tags include Nature and Quiet.',
+      'The Straight Story (1999), Nap Index 8/10. Catalog tags include Countryside and Slow.',
+    ],
+    movieIds: ['36', '35', '31', '32', '50', '40', '38', '39', '19', '26'],
+    faq: [
+      {
+        question: 'What makes a movie relaxing to watch?',
+        answer: 'Relaxing movies maintain an even pace, natural or gentle sound design, and open visual framing. They let you breathe with the story instead of rushing from one loud beat to the next.',
+      },
+      {
+        question: 'What are good calming movies to unwind after a stressful day?',
+        answer: 'A River Runs Through It, Out of Africa, Dances with Wolves, and The Last Samurai (all 9/10 on the Nap Index) pair natural landscapes with lyrical pacing, while Finding Nemo, The Straight Story, and Paterson (8/10) keep the stakes gentle.',
+      },
+      {
+        question: 'Are relaxing movies the same as boring movies to fall asleep to?',
+        answer: 'Not necessarily. A relaxing movie is pleasant to watch while you are awake and easy to drift off to without feeling jarring. If you want minimal sensory input specifically, see our low stimulation movies for adults or quiet movies for bedtime.',
+        links: [
+          { phrase: 'low stimulation movies for adults', to: '/low-stimulation-movies/' },
+          { phrase: 'quiet movies for bedtime', to: '/quiet-movies-for-bedtime/' },
+        ],
+      },
+      {
+        question: 'How does NapMovies rank relaxing movies?',
+        answer: 'Every title comes from the owner-approved NapMovies archive, scored on the Nap Index for pacing, sound consistency, visual stillness, atmosphere, and rewatch comfort. Read how the Nap Index works for the full methodology.',
+        links: [{ phrase: 'how the Nap Index works', to: '/criteria/' }],
       },
       {
         question: 'Are these sleep recommendations medical advice?',

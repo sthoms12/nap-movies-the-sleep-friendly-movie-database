@@ -14,6 +14,9 @@ const guidePaths = [
   'quiet-movies-for-bedtime',
   'comfort-movies-for-sleep',
   'visually-dark-movies-to-fall-asleep-to',
+  'low-stimulation-movies',
+  'cozy-movies',
+  'relaxing-movies',
 ];
 
 export function AppRoutes({ pages }: { pages: AppPages }) {
