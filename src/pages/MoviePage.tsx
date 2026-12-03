@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, ChevronRight, Clock, ExternalLink, Film, MessageSquare, Moon, Play, ShieldCheck, Tv } from 'lucide-react';
 import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
+import { VoteBar } from '@/components/VoteBar';
 import { guides } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
 import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
@@ -150,6 +151,8 @@ export function MoviePage({ movie }: { movie: Movie }) {
           </a>
         </div>
       </section>
+
+      <VoteBar movieId={movie.id} movieTitle={movie.title} />
 
       {movie.consensus && movie.consensus.mentions > 0 ? (
         <aside aria-label="Community pulse" className="mb-12 border border-retro-accent/20 bg-retro-accent/5 p-5">
