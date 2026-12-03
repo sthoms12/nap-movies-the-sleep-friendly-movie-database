@@ -22,7 +22,7 @@ async function collectFromSitemap(url: string, seen = new Set<string>()): Promis
   const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].trim());
   const pages: string[] = [];
   for (const loc of locs) {
-    if (/sitemap/i.test(loc) && /\.xml(\gz)?$/i.test(loc)) {
+    if (/sitemap/i.test(loc) && /\.xml(\.gz)?$/i.test(loc)) {
       pages.push(...(await collectFromSitemap(loc, seen)));
     } else {
       pages.push(loc);

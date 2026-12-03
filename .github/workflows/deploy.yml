@@ -21,3 +21,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           VITE_AMAZON_ASSOCIATE_TAG: ${{ secrets.VITE_AMAZON_ASSOCIATE_TAG }}
+      - name: Notify IndexNow of updated sitemap
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/submit-indexnow.ts --sitemap

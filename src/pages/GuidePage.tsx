@@ -89,7 +89,7 @@ export function GuidePage({ guide }: { guide: GuideDefinition }) {
             <p className="mt-3 text-sm leading-6 text-retro-text">The guide is still here. The ranked archive will show these titles when the catalog file is available.</p>
           </div>
         ) : (
-          selectedMovies.map((movie, index) => <MovieCard key={movie.id} movie={movie} rank={index + 1} />)
+          selectedMovies.map((movie, index) => <MovieCard key={movie.id} movie={movie} rank={index + 1} linkToDetail />)
         )}
       </section>
       {guide.questionsFirst ? null : <GuideQuestions guide={guide} />}

@@ -4,6 +4,7 @@ import { AppRoutes } from '@/AppRoutes';
 import { CriteriaPage } from '@/pages/CriteriaPage';
 import { GuideRoute } from '@/pages/GuideRoute';
 import { HomePage } from '@/pages/HomePage';
+import { MovieRoute } from '@/pages/MovieRoute';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function render(url: string) {
@@ -14,6 +15,7 @@ export function render(url: string) {
           Home: HomePage,
           Criteria: CriteriaPage,
           Guide: GuideRoute,
+          Movie: MovieRoute,
           NotFound: NotFoundPage,
         }}
       />

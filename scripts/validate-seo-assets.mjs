@@ -175,6 +175,42 @@ for (const route of markdownRoutes) {
   if (markdown.length < 300) errors.push(`markdown mirror for ${route} is too short (${markdown.length} chars)`);
 }
 
+const movies = JSON.parse(fs.readFileSync(path.resolve('public/movies.json'), 'utf8'));
+function movieSlug(movie) {
+  const base = movie.title
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || `movie-${movie.year}`;
+}
+
+for (const movie of movies) {
+  const slug = movieSlug(movie);
+  const route = `/movies/${slug}/`;
+  const htmlPath = path.join(distDir, 'movies', slug, 'index.html');
+  if (!fs.existsSync(htmlPath)) {
+    errors.push(`missing movie page ${route}`);
+    continue;
+  }
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const canonical = `https://napmovies.app${route}`;
+  for (const required of [`<link rel="canonical" href="${canonical}"`, '<meta name="description"', '"@type":"Movie"', '"@type":"FAQPage"', '<h1']) {
+    if (!html.includes(required)) errors.push(`${route} missing ${required}`);
+  }
+  if (!sitemap.includes(canonical)) errors.push(`sitemap missing ${route}`);
+  const mdPath = path.join(distDir, 'movies', `${slug}.md`);
+  if (!fs.existsSync(mdPath)) {
+    errors.push(`missing markdown mirror for ${route}`);
+  } else {
+    const md = fs.readFileSync(mdPath, 'utf8');
+    if (!md.startsWith('# ') || !md.includes(canonical) || md.length < 300) {
+      errors.push(`invalid markdown mirror for ${route}`);
+    }
+  }
+}
+
 if (errors.length) throw new Error(`SEO validation failed:\n${errors.join('\n')}`);
 assertBuildOutputClean(distDir);
-console.log(`Validated SEO assets for ${routes.length} routes.`);
+console.log(`Validated SEO assets for ${routes.length} core routes and ${movies.length} movie pages.`);

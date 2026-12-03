@@ -11,6 +11,7 @@
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
     "validate-movies": "node scripts/validate-movies.mjs",
     "sync-streaming": "node scripts/sync-streaming.mjs",
+    "sync-consensus": "node scripts/sync-consensus.mjs",
     "validate-seo": "node scripts/validate-seo-assets.mjs",
     "deploy": "npm run build && wrangler deploy"
   },

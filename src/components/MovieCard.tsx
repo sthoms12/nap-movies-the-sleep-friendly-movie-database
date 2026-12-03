@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom';
 import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
 import { Hash, Info, Clock, Play, ExternalLink, Tv } from 'lucide-react';
+import { moviePath } from '@/lib/movie-slug';
 import { getAmazonWatchUrl, getJustWatchUrl } from '@/lib/watch-links';
 import { cn } from '@/lib/utils';
 
@@ -11,6 +13,7 @@ interface MovieCardProps {
   onTagSelect?: (tag: string) => void;
   activeService?: string | null;
   onServiceSelect?: (service: string) => void;
+  linkToDetail?: boolean;
 }
 
 const SCORE_BAR_WIDTH: Record<number, string> = {
@@ -37,6 +40,7 @@ export function MovieCard({
   onTagSelect,
   activeService,
   onServiceSelect,
+  linkToDetail = false,
 }: MovieCardProps) {
   const score = movie.napIndex;
   const isOptimalLength = (movie.duration ?? 0) >= 120;
@@ -51,7 +55,13 @@ export function MovieCard({
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-3">
               <h3 className="text-2xl font-black uppercase leading-none tracking-tight text-white md:text-3xl">
-                {movie.title}
+                {linkToDetail ? (
+                  <Link to={moviePath(movie)} className="hover:text-retro-accent hover:underline hover:underline-offset-4">
+                    {movie.title}
+                  </Link>
+                ) : (
+                  movie.title
+                )}
               </h3>
               {isOptimalLength && (
                 <Badge variant="outline" className="h-5 rounded-none border-retro-accent/30 bg-retro-accent/5 px-2 py-0 text-[10px] font-black uppercase tracking-widest text-retro-accent">
