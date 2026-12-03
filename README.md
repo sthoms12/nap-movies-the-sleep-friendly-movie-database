@@ -1,14 +1,28 @@
 # NapMovies
 
-NapMovies is a static Vite + React site for a curated database of sleep-friendly movies. The site renders a ranked catalog from a single JSON data file and is intended to deploy as a plain static build on Cloudflare Pages.
+**Live site:** [https://napmovies.app](https://napmovies.app)
+
+NapMovies is a curated, static Vite + React + Cloudflare Workers archive of sleep-friendly movies ranked by the owner-approved **Nap Index** (familiarity, steady pacing, predictable sound, visual stillness, atmosphere, runtime, and rewatch comfort).
+
+## Live guides & pages
+
+- **Full ranked archive:** [napmovies.app](https://napmovies.app/)
+- **Movies to fall asleep to:** [napmovies.app/movies-to-fall-asleep-to/](https://napmovies.app/movies-to-fall-asleep-to/)
+- **Low stimulation movies for adults:** [napmovies.app/low-stimulation-movies/](https://napmovies.app/low-stimulation-movies/)
+- **Comfort movies for sleep:** [napmovies.app/comfort-movies-for-sleep/](https://napmovies.app/comfort-movies-for-sleep/)
+- **Cozy movies:** [napmovies.app/cozy-movies/](https://napmovies.app/cozy-movies/)
+- **Relaxing movies:** [napmovies.app/relaxing-movies/](https://napmovies.app/relaxing-movies/)
+- **Quiet bedtime movies:** [napmovies.app/quiet-movies-for-bedtime/](https://napmovies.app/quiet-movies-for-bedtime/)
+- **Visually dark movies to fall asleep to:** [napmovies.app/visually-dark-movies-to-fall-asleep-to/](https://napmovies.app/visually-dark-movies-to-fall-asleep-to/)
+- **Nap Index methodology:** [napmovies.app/criteria/](https://napmovies.app/criteria/)
+- **Individual movie pages:** `https://napmovies.app/movies/<slug>/` for every film in the archive
 
 ## Stack
 
-- Vite
-- React
-- TypeScript
-- Tailwind CSS
-- Static data in `public/movies.json`
+- Vite + React + TypeScript + Tailwind CSS
+- Build-time SSR prerendering (`src/entry-server.tsx` + `scripts/generate-seo-assets.mjs`)
+- Cloudflare Workers Static Assets + Markdown content negotiation (`worker/index.js`)
+- Static curated catalog in `public/movies.json` (kept focused between 50 and 100 films)
 
 ## Local development
 
@@ -26,34 +40,23 @@ npm run typecheck
 npm run build
 ```
 
-## Privacy
+`npm run build` runs the client build, SSR bundle, static HTML + JSON-LD + Markdown mirror + `sitemap.xml` + `llms.txt` generation, CSP `_headers` generation, and full SEO/security validation across all routes.
 
-NapMovies uses Cloudflare Web Analytics. It is cookieless and records aggregate page views.
+## Automated workflows (100% free tier)
 
-## Cloudflare deployment
+- **Production deploy (`.github/workflows/deploy.yml`):** Every push to `main` builds, validates, deploys to Cloudflare Workers via Wrangler, and submits `dist/sitemap.xml` to IndexNow.
+- **Weekly Consensus Sync (`.github/workflows/sync-streaming.yml`):** Every Sunday at 06:00 UTC, `scripts/sync-consensus.mjs` queries Brave Search (`BRAVE_SEARCH_API_KEY`) for a rotating batch of 10 movies/week across sleep/comfort/cozy/low-stimulation discussions, updates `consensus` signals in `public/movies.json`, commits, redeploys, and pings IndexNow.
+- **Monthly Candidate Digest (`.github/workflows/monthly-candidates.yml`):** On the 1st of every month at 07:00 UTC, `scripts/discover-candidates.mjs` opens a GitHub Issue with up to 5 top-mentioned candidate movies not yet in `public/movies.json` (and switches to 1-in, 1-out swap suggestions once the catalog reaches 100 titles).
 
-Production is a Cloudflare Worker that serves this static build. There is no custom Worker script. `npm run build` writes the site to `dist` and generates `dist/_headers`. Workers static assets apply that file to every response, which is where Content-Security-Policy, `X-Content-Type-Options`, and `Referrer-Policy` are set. `frame-ancestors` has to be an HTTP header.
+## Privacy & Security
 
-The policy allows this site, Cloudflare Web Analytics (`https://static.cloudflareinsights.com` for the beacon script and `https://cloudflareinsights.com` for its collection calls), and same-origin catalog requests. Inline JSON-LD and the small critical style block are allowed by hash, so script `unsafe-inline` is not used. The build fails if a removed third-party analytics host shows up in `dist`, or if a `_headers` line exceeds the 2,000-character Workers limit.
-
-Production has Cloudflare Bot Fight Mode on. It injects a per-request inline JavaScript Detections script, `/cdn-cgi/challenge-platform/scripts/jsd/main.js`. The strict `script-src` blocks that script on purpose, so expect one Content-Security-Policy error in the console per page view. Bot Fight Mode still works; Cloudflare just loses that detection signal. This is intentional.
-
-`npm run deploy` publishes with Wrangler. Pushes to `main` deploy through GitHub Actions.
-
-- Build command: `npm run build`
-- Output directory: `dist`
-
-## Catalog hosting
-
-The ranked catalog is the static file `public/movies.json`. The production build imports that file and also publishes it at `/movies.json` on Cloudflare. The site does not request an external service for movie content.
-
-If `/movies.json` cannot be refreshed in the browser, the page keeps the copy bundled at build time and shows the archive instead of an error. A quiet notice appears only when that bundled copy is empty.
-
-Voting and title submissions used to post to an external API. That API is not part of this site anymore. Official rankings still change only when `public/movies.json` is edited and the site is rebuilt.
+- NapMovies uses cookieless analytics (self-hosted Dataflare) and sets strict security headers in `dist/_headers` (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- `scripts/security-headers.mjs` hashes executable inline scripts/styles (skipping non-executable `application/ld+json` blocks) and fails the build if `script-src` allows `'unsafe-inline'` or if any `_headers` line exceeds Cloudflare Workers' 2,000-character limit.
+- `worker/index.js` serves build-time Markdown mirrors (`.md`) when clients send `Accept: text/markdown` and advertises them via `Link: rel="alternate"; type="text/markdown"`.
 
 ## Updating the movie catalog
 
-Edit `public/movies.json`.
+Edit `public/movies.json`. Official rankings change only when `public/movies.json` is edited and the site is rebuilt.
 
 Each movie entry uses this shape:
 
@@ -69,26 +72,23 @@ Each movie entry uses this shape:
 }
 ```
 
-Rules:
+Rules enforced by `npm run validate-movies`:
 
-- `id`, `title`, `year`, `status`, `napIndex`, and `tags` are required
-- `duration` is optional
+- Catalog size must stay between **50 and 100 movies**
+- `id`, `title`, `year`, `status`, `napIndex`, and `tags` are required (`id` and generated `/movies/<slug>/` slugs must be unique)
+- `duration`, `streaming`, `community`, and `consensus` are optional
 - `napIndex` must be an integer from `1` to `10`
 - `tags` must contain at least one value
-- Titles are sorted by `napIndex` descending on the homepage
-
-After editing the catalog:
-
-```bash
-npm run validate-movies
-```
 
 ## Project structure
 
 ```text
-public/movies.json   Source catalog
-scripts/             Validation, SEO pages, and security headers
+.github/workflows/   Automated deploy, weekly consensus sync, and monthly candidate digest
+public/movies.json   Source catalog (50–100 owner-approved titles)
+scripts/             Validation, SSR SEO/Markdown generation, Brave Search sync, IndexNow, CSP headers
 shared/types.ts      Shared movie types
-src/pages/           App routes
-src/components/      UI and error boundaries
+src/content/         Collection guide definitions
+src/pages/           App routes (Home, Criteria, Guides, Movie detail pages)
+src/components/      UI components and layout
+worker/index.js      Cloudflare Worker for Markdown content negotiation
 ```
