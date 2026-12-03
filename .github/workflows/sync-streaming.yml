@@ -25,6 +25,8 @@ jobs:
           TMDB_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
       - name: Sync weekly community consensus signals
         run: npm run sync-consensus
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
       - name: Validate updated movie catalog
         run: npm run validate-movies
       - name: Commit changes if catalog updated
