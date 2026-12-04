@@ -234,9 +234,13 @@ export function MoviePage({ movie }: { movie: Movie }) {
         </div>
       </section>
 
-      <section className="grid gap-4 border-t border-border pt-6 md:grid-cols-2">
+      <section aria-label="Explore viewing guides" className="grid gap-4 border-t border-border pt-6 md:grid-cols-2">
         <Link to="/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">View the full ranked archive</Link>
-        <Link to="/low-stimulation-movies/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Low stimulation movies for adults</Link>
+        <Link to="/movies-to-fall-asleep-to/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Movies to fall asleep to</Link>
+        <Link to="/quiet-movies-for-bedtime/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Quiet bedtime movies</Link>
+        <Link to="/comfort-movies-for-sleep/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Comfort movies for sleep</Link>
+        <Link to="/cozy-movies/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Cozy movies</Link>
+        <Link to="/relaxing-movies/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Relaxing movies</Link>
       </section>
 
       <p className="mt-10 text-sm leading-6 text-retro-text">NapMovies provides subjective entertainment recommendations for quiet-night viewing. It is not medical or sleep advice.</p>

@@ -125,6 +125,8 @@ if (darkMarkdown.includes('—')) errors.push('visually dark markdown mirror con
 if (!darkMarkdown.toLowerCase().includes(darkQuery)) errors.push('visually dark markdown mirror missing the query');
 
 const collectionChecks = [
+  { route: '/movies-to-fall-asleep-to/', query: 'movies to fall asleep to', h1: 'movies to fall asleep to' },
+  { route: '/quiet-movies-for-bedtime/', query: 'quiet movies to fall asleep to', h1: 'quiet bedtime movies' },
   { route: '/low-stimulation-movies/', query: 'low stimulation movies', h1: 'low stimulation movies for adults' },
   { route: '/cozy-movies/', query: 'cozy movies', h1: 'cozy movies' },
   { route: '/relaxing-movies/', query: 'relaxing movies', h1: 'relaxing movies' },

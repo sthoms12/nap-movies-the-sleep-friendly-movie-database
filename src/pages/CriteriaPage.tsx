@@ -177,6 +177,19 @@ export function CriteriaPage() {
               ))}
             </div>
           </section>
+          <section aria-labelledby="criteria-guides" className="mb-12 border-t border-border pt-8">
+            <h2 id="criteria-guides" className="mb-4 text-xs font-black uppercase tracking-[0.25em] text-primary">
+              Browse the viewing guides
+            </h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              <Link to="/movies-to-fall-asleep-to/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Movies to fall asleep to</Link>
+              <Link to="/quiet-movies-for-bedtime/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Quiet bedtime movies</Link>
+              <Link to="/comfort-movies-for-sleep/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Comfort movies for sleep</Link>
+              <Link to="/cozy-movies/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Cozy movies</Link>
+              <Link to="/relaxing-movies/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Relaxing movies</Link>
+              <Link to="/visually-dark-movies-to-fall-asleep-to/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">Visually dark movies to fall asleep to</Link>
+            </div>
+          </section>
           <footer className="flex flex-col items-center justify-between gap-6 border-t border-border pt-12 text-retro-text md:flex-row">
             <div className="text-[9px] uppercase tracking-[0.3em] font-black">
               SECURE_ARCHIVE_NODE_04 // REVISION_1.0.1_FINAL
