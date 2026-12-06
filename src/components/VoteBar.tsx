@@ -1,33 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Heart, Moon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-type VoteKind = 'worked' | 'comfort';
-
-interface VoteCounts {
-  worked: number;
-  comfort: number;
-}
-
-function storageKey(movieId: string, kind: VoteKind) {
-  return `napmovies:vote:${movieId}:${kind}`;
-}
-
-function readLocalVote(movieId: string, kind: VoteKind): boolean {
-  try {
-    return window.localStorage.getItem(storageKey(movieId, kind)) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeLocalVote(movieId: string, kind: VoteKind) {
-  try {
-    window.localStorage.setItem(storageKey(movieId, kind), '1');
-  } catch {
-    // Ignore storage errors in private browsing modes.
-  }
-}
+import {
+  fetchMovieVotes,
+  readLocalVote,
+  submitMovieVote,
+  type VoteCounts,
+  type VoteKind,
+} from '@/lib/votes';
 
 export function VoteBar({ movieId, movieTitle }: { movieId: string; movieTitle: string }) {
   const [counts, setCounts] = useState<VoteCounts | null>(null);
@@ -40,15 +20,9 @@ export function VoteBar({ movieId, movieTitle }: { movieId: string; movieTitle: 
       comfort: readLocalVote(movieId, 'comfort'),
     });
     let active = true;
-    fetch(`/api/votes?movieId=${encodeURIComponent(movieId)}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data || typeof data.worked !== 'number' || typeof data.comfort !== 'number') return;
-        setCounts({ worked: data.worked, comfort: data.comfort });
-      })
-      .catch(() => {
-        // Keep UI interactive even if vote fetch fails offline.
-      });
+    void fetchMovieVotes(movieId).then((next) => {
+      if (active && next) setCounts(next);
+    });
     return () => {
       active = false;
     };
@@ -58,21 +32,11 @@ export function VoteBar({ movieId, movieTitle }: { movieId: string; movieTitle: 
     if (voted[kind] || pending) return;
     setPending(kind);
     try {
-      const res = await fetch('/api/votes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ movieId, kind }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (typeof data.worked === 'number' && typeof data.comfort === 'number') {
-          setCounts({ worked: data.worked, comfort: data.comfort });
-        }
-        writeLocalVote(movieId, kind);
+      const next = await submitMovieVote(movieId, kind);
+      if (next) {
+        setCounts(next);
         setVoted((prev) => ({ ...prev, [kind]: true }));
       }
-    } catch {
-      // Ignore transient network errors.
     } finally {
       setPending(null);
     }

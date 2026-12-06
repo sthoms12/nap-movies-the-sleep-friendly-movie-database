@@ -154,9 +154,58 @@ async function handleVotesApi(request, env, url) {
   return jsonResponse({ error: "Method not allowed" }, 405);
 }
 
+async function handleTopVotesApi(request, env) {
+  if (request.method !== "GET") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+
+  if (!env.VOTES_DB) {
+    return jsonResponse({ items: [], weeklyVoteCount: 0, available: false });
+  }
+
+  await ensureVoteSchema(env.VOTES_DB);
+
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const [topRows, weeklyRow] = await Promise.all([
+    env.VOTES_DB.prepare(
+      "SELECT movie_id, worked, comfort FROM movie_votes WHERE (worked + comfort) > 0 ORDER BY (worked + comfort) DESC, worked DESC, updated_at DESC LIMIT 6",
+    ).all(),
+    env.VOTES_DB.prepare(
+      "SELECT COUNT(*) AS count FROM vote_log WHERE created_at >= ?",
+    )
+      .bind(sevenDaysAgo)
+      .first(),
+  ]);
+
+  const items = (topRows?.results ?? []).map((row) => ({
+    movieId: String(row.movie_id),
+    worked: Number(row.worked ?? 0),
+    comfort: Number(row.comfort ?? 0),
+  }));
+
+  return new Response(
+    JSON.stringify({
+      items,
+      weeklyVoteCount: Number(weeklyRow?.count ?? 0),
+      available: true,
+    }),
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60",
+      },
+    },
+  );
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/votes/top" || url.pathname === "/api/votes/top/") {
+      return handleTopVotesApi(request, env);
+    }
 
     if (url.pathname === "/api/votes" || url.pathname === "/api/votes/") {
       return handleVotesApi(request, env, url);

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
 import { Hash, Info, Clock, Play, ExternalLink, Tv } from 'lucide-react';
+import { recordNightlyPick } from '@/lib/last-pick';
 import { moviePath } from '@/lib/movie-slug';
 import { getAmazonWatchUrl, getAppleTvWatchUrl, getJustWatchUrl, hasAppleAffiliateToken } from '@/lib/watch-links';
 import { cn } from '@/lib/utils';
@@ -171,6 +172,7 @@ export function MovieCard({
               href={getAmazonWatchUrl(movie)}
               target="_blank"
               rel="noopener noreferrer sponsored"
+              onClick={() => recordNightlyPick(movie.id)}
               className="inline-flex min-h-[38px] items-center gap-1.5 border border-retro-accent/50 bg-retro-accent/10 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-retro-accent transition-colors hover:bg-retro-accent/20 hover:text-white"
             >
               <Play className="h-3.5 w-3.5" /> Watch on Prime
@@ -180,6 +182,7 @@ export function MovieCard({
                 href={getAppleTvWatchUrl(movie)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
+                onClick={() => recordNightlyPick(movie.id)}
                 className="inline-flex min-h-[38px] items-center gap-1.5 border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-primary transition-colors hover:bg-primary/20 hover:text-white"
               >
                 <Play className="h-3.5 w-3.5" /> Apple TV
@@ -189,6 +192,7 @@ export function MovieCard({
               href={getJustWatchUrl(movie)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => recordNightlyPick(movie.id)}
               className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/20 bg-black/20 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-retro-text transition-colors hover:border-retro-accent/60 hover:text-retro-accent"
             >
               <ExternalLink className="h-3.5 w-3.5" /> Where to Watch

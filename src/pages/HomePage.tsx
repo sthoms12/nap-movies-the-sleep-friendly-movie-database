@@ -2,7 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Award, BarChart3, Database, ExternalLink, Moon, Tag, Tv, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { CommunityPulseSection } from '@/components/CommunityPulseSection';
+import { LastNightCheckIn } from '@/components/LastNightCheckIn';
 import { MovieCard } from '@/components/MovieCard';
+import { TonightFeaturedPick } from '@/components/TonightFeaturedPick';
 import { TonightMatcher } from '@/components/TonightMatcher';
 import { readBundledMovies, refreshMovies } from '@/lib/movie-data';
 import { getQuietNightEssentials } from '@/lib/watch-links';
@@ -116,6 +119,8 @@ export function HomePage() {
     updateFilters('', null, false, null);
   }, [updateFilters]);
 
+  const [pulseRefreshToken, setPulseRefreshToken] = useState(0);
+
   const handlePickChange = useCallback(
     (movieId: string | null) => {
       const nextParams = new URLSearchParams(searchParams);
@@ -127,6 +132,17 @@ export function HomePage() {
       setSearchParams(nextParams, { replace: true });
     },
     [searchParams, setSearchParams],
+  );
+
+  const handleLoadInMatcher = useCallback(
+    (movie: Movie) => {
+      handlePickChange(movie.id);
+      if (typeof document !== 'undefined') {
+        const el = document.getElementById('tonight-matcher');
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [handlePickChange],
   );
 
   const quickPickTags = useMemo(() => {
@@ -182,6 +198,10 @@ export function HomePage() {
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6 lg:px-8">
       <div className="py-8 md:py-10 lg:py-12">
+        <LastNightCheckIn
+          movies={movies}
+          onVoted={() => setPulseRefreshToken((prev) => prev + 1)}
+        />
         <header className="mb-16 space-y-10">
           <div className="space-y-6 text-center">
             <div className="flex justify-center">
@@ -284,11 +304,21 @@ export function HomePage() {
           </div>
         </header>
 
+        <TonightFeaturedPick
+          movies={movies}
+          onLoadInMatcher={handleLoadInMatcher}
+        />
+
         <TonightMatcher
           movies={movies}
           initialPickId={initialPickId}
           availableServices={availableServices}
           onPickChange={handlePickChange}
+        />
+
+        <CommunityPulseSection
+          movies={movies}
+          refreshToken={pulseRefreshToken}
         />
 
         <section className="mb-12 border-y border-border py-8">
@@ -478,6 +508,7 @@ export function HomePage() {
                   onTagSelect={(tag) => handleTagToggle(tag, false)}
                   activeService={activeService}
                   onServiceSelect={(service) => handleServiceToggle(service, false)}
+                  linkToDetail
                 />
               ))
             )}

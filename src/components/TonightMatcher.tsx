@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Clock, ExternalLink, EyeOff, Link2, Moon, Play, RotateCcw, Shuffle, Sparkles, Tv } from 'lucide-react';
 import type { Movie } from '@shared/types';
+import { recordNightlyPick } from '@/lib/last-pick';
+import { moviePath } from '@/lib/movie-slug';
 import { getAmazonWatchUrl, getJustWatchUrl } from '@/lib/watch-links';
 import { cn } from '@/lib/utils';
 
@@ -340,7 +343,12 @@ export function TonightMatcher({
                   Tonight’s Match ({candidates.length} {candidates.length === 1 ? 'option' : 'options'})
                 </div>
                 <h3 className="text-2xl font-black uppercase leading-tight tracking-tight text-white md:text-3xl">
-                  {currentPick.title}
+                  <Link
+                    to={moviePath(currentPick)}
+                    className="hover:text-retro-accent hover:underline hover:underline-offset-4"
+                  >
+                    {currentPick.title}
+                  </Link>
                 </h3>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold uppercase tracking-[0.14em] text-retro-text/80">
                   <span>{currentPick.year}</span>
@@ -404,6 +412,7 @@ export function TonightMatcher({
                 href={getAmazonWatchUrl(currentPick)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
+                onClick={() => recordNightlyPick(currentPick.id)}
                 className="inline-flex min-h-[42px] items-center gap-2 border border-retro-accent bg-retro-accent/20 px-4 py-2 text-xs font-black uppercase tracking-widest text-white hover:bg-retro-accent/30"
               >
                 <Play className="h-3.5 w-3.5" /> Watch / Rent on Prime
@@ -412,6 +421,7 @@ export function TonightMatcher({
                 href={getJustWatchUrl(currentPick)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => recordNightlyPick(currentPick.id)}
                 className="inline-flex min-h-[42px] items-center gap-2 border border-white/25 bg-black/30 px-4 py-2 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/60 hover:text-retro-accent"
               >
                 <ExternalLink className="h-3.5 w-3.5" /> Where to Watch
