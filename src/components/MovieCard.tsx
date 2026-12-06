@@ -3,7 +3,7 @@ import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
 import { Hash, Info, Clock, Play, ExternalLink, Tv } from 'lucide-react';
 import { moviePath } from '@/lib/movie-slug';
-import { getAmazonWatchUrl, getJustWatchUrl } from '@/lib/watch-links';
+import { getAmazonWatchUrl, getAppleTvWatchUrl, getJustWatchUrl, hasAppleAffiliateToken } from '@/lib/watch-links';
 import { cn } from '@/lib/utils';
 
 interface MovieCardProps {
@@ -175,6 +175,16 @@ export function MovieCard({
             >
               <Play className="h-3.5 w-3.5" /> Watch on Prime
             </a>
+            {hasAppleAffiliateToken() ? (
+              <a
+                href={getAppleTvWatchUrl(movie)}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="inline-flex min-h-[38px] items-center gap-1.5 border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-primary transition-colors hover:bg-primary/20 hover:text-white"
+              >
+                <Play className="h-3.5 w-3.5" /> Apple TV
+              </a>
+            ) : null}
             <a
               href={getJustWatchUrl(movie)}
               target="_blank"

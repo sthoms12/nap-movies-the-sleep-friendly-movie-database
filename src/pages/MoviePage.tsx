@@ -1,13 +1,19 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, ChevronRight, Clock, ExternalLink, Film, MessageSquare, Moon, Play, ShieldCheck, Tv } from 'lucide-react';
+import { BookOpen, ChevronRight, Clock, Disc3, ExternalLink, Film, MessageSquare, Moon, Play, ShieldCheck, Tv } from 'lucide-react';
 import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
 import { VoteBar } from '@/components/VoteBar';
 import { guides } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
 import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
-import { getAmazonWatchUrl, getJustWatchUrl } from '@/lib/watch-links';
+import {
+  getAmazonPhysicalUrl,
+  getAmazonPrimeTrialUrl,
+  getAmazonWatchUrl,
+  getAppleTvWatchUrl,
+  getJustWatchUrl,
+} from '@/lib/watch-links';
 
 function buildMovieFaq(movie: Movie, similarMovies: Movie[]) {
   const traits = movieDistinctiveTags(movie).join(', ');
@@ -111,12 +117,17 @@ export function MoviePage({ movie }: { movie: Movie }) {
       </header>
 
       <section aria-labelledby="where-to-watch" className="mb-12 border border-retro-muted/25 bg-retro-card p-6 md:p-8">
-        <h2 id="where-to-watch" className="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
-          <Tv className="h-4 w-4" /> Where to watch tonight
-        </h2>
+        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="where-to-watch" className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
+            <Tv className="h-4 w-4" /> Where to watch tonight
+          </h2>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-retro-text/70">
+            Affiliate links · No extra cost to you
+          </p>
+        </div>
         {movie.streaming?.length ? (
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-retro-text/80">US Streaming (synced weekly):</span>
+            <span className="text-xs font-bold uppercase tracking-[0.15em] text-retro-text/80">US Streaming:</span>
             {movie.streaming.map((provider) => (
               <Badge
                 key={provider}
@@ -129,7 +140,7 @@ export function MoviePage({ movie }: { movie: Movie }) {
           </div>
         ) : (
           <p className="mb-5 text-sm leading-6 text-retro-text">
-            Streaming availability rotates weekly by region. Check Prime Video or JustWatch below for current US options.
+            Stream, rent, or own {movie.title} below, or check JustWatch for current subscription availability in your region.
           </p>
         )}
         <div className="flex flex-wrap items-center gap-3">
@@ -142,6 +153,22 @@ export function MoviePage({ movie }: { movie: Movie }) {
             <Play className="h-3.5 w-3.5" /> Watch on Prime
           </a>
           <a
+            href={getAppleTvWatchUrl(movie)}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-flex min-h-[40px] items-center gap-1.5 border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-primary transition-colors hover:bg-primary/20 hover:text-white"
+          >
+            <Play className="h-3.5 w-3.5" /> Rent on Apple TV
+          </a>
+          <a
+            href={getAmazonPhysicalUrl(movie)}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-flex min-h-[40px] items-center gap-1.5 border border-white/20 bg-black/20 px-4 py-2 text-xs font-black uppercase tracking-wider text-retro-text transition-colors hover:border-retro-accent/60 hover:text-retro-accent"
+          >
+            <Disc3 className="h-3.5 w-3.5" /> Own on Blu-ray / 4K
+          </a>
+          <a
             href={getJustWatchUrl(movie)}
             target="_blank"
             rel="noopener noreferrer"
@@ -150,6 +177,18 @@ export function MoviePage({ movie }: { movie: Movie }) {
             <ExternalLink className="h-3.5 w-3.5" /> Check JustWatch
           </a>
         </div>
+        <p className="mt-4 border-t border-retro-muted/20 pt-3 text-xs leading-5 text-retro-text/80">
+          Don&apos;t have Prime yet?{' '}
+          <a
+            href={getAmazonPrimeTrialUrl()}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="font-bold text-retro-accent underline underline-offset-4 hover:text-white"
+          >
+            Try Amazon Prime free for 30 days
+          </a>{' '}
+          to stream included titles and ad-free add-on channels.
+        </p>
       </section>
 
       <VoteBar movieId={movie.id} movieTitle={movie.title} />
