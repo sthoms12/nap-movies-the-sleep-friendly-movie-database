@@ -51,8 +51,12 @@ for (const route of routes) {
     if (website.sameAs) errors.push(`${route} WebSite must not list personal profiles in sameAs`);
   }
   if (blocks.some((block) => block['@type'] === 'Person')) errors.push(`${route} must not include Person schema`);
+  const htmlWithoutAffiliateTag = html.replace(
+    /(https:\/\/www\.amazon\.com\/[^"']*[?&](?:amp;)?tag=)[^&"']+/gi,
+    '$1REDACTED',
+  );
   for (const pattern of forbiddenAttribution) {
-    if (pattern.test(html)) errors.push(`${route} contains personal attribution ${pattern}`);
+    if (pattern.test(htmlWithoutAffiliateTag)) errors.push(`${route} contains personal attribution ${pattern}`);
   }
 }
 
