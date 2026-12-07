@@ -134,7 +134,7 @@ const collectionChecks = [
   { route: '/low-stimulation-movies/', query: 'low stimulation movies', h1: 'low stimulation movies for adults' },
   { route: '/cozy-movies/', query: 'cozy movies', h1: 'cozy movies' },
   { route: '/relaxing-movies/', query: 'relaxing movies', h1: 'relaxing movies' },
-  { route: '/comfort-movies-for-sleep/', query: 'comfort movies', h1: 'comfort movies for sleep' },
+  { route: '/comfort-movies-for-sleep/', query: 'comfort movies', h1: 'comfort movies' },
 ];
 for (const { route, query, h1 } of collectionChecks) {
   const slug = route.replace(/^\/|\/$/g, '');
@@ -147,6 +147,9 @@ for (const { route, query, h1 } of collectionChecks) {
   if (actualH1.toLowerCase() !== h1) errors.push(`${route} h1 mismatch (got "${actualH1}")`);
   if (!description.toLowerCase().includes(query)) errors.push(`${route} description must include "${query}"`);
   const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? '';
+  if (!main.includes('<table')) errors.push(`${route} missing Quick-Pick comparison table`);
+  const md = fs.readFileSync(path.join(distDir, `${slug}.md`), 'utf8');
+  if (!md.includes('| Rank | Movie |')) errors.push(`${route} markdown mirror missing Quick-Pick comparison table`);
   const visible = visibleText(main);
   const faq = jsonLdBlocks(html).find((block) => block['@type'] === 'FAQPage');
   if (!faq) errors.push(`${route} missing FAQPage schema`);

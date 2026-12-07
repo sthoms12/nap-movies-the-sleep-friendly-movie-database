@@ -4,6 +4,7 @@ import { BookOpen, ChevronRight, Moon, ShieldCheck } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { guides, type GuideDefinition, type GuideLink } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
+import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
 import type { Movie } from '@shared/types';
 
 function LinkedText({ text, links }: { text: string; links?: GuideLink[] }) {
@@ -89,7 +90,40 @@ export function GuidePage({ guide }: { guide: GuideDefinition }) {
             <p className="mt-3 text-sm leading-6 text-retro-text">The guide is still here. The ranked archive will show these titles when the catalog file is available.</p>
           </div>
         ) : (
-          selectedMovies.map((movie, index) => <MovieCard key={movie.id} movie={movie} rank={index + 1} linkToDetail />)
+          <>
+            <div className="overflow-x-auto border border-border">
+              <table className="w-full min-w-[36rem] border-collapse text-left text-sm text-retro-text">
+                <caption className="sr-only">Quick comparison of {guide.title} picks by runtime, sleep vibe, and Nap Index</caption>
+                <thead className="text-xs uppercase tracking-widest text-white">
+                  <tr>
+                    <th scope="col" className="px-3 py-3">Rank</th>
+                    <th scope="col" className="px-3 py-3">Movie</th>
+                    <th scope="col" className="px-3 py-3">Year</th>
+                    <th scope="col" className="px-3 py-3">Runtime</th>
+                    <th scope="col" className="px-3 py-3">Sleep vibe</th>
+                    <th scope="col" className="px-3 py-3">Nap Index</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {selectedMovies.map((movie, index) => (
+                    <tr key={movie.id} className="border-t border-border">
+                      <td className="px-3 py-3 tabular-nums">{index + 1}</td>
+                      <td className="px-3 py-3">
+                        <Link to={moviePath(movie)} className="font-bold text-white underline decoration-retro-accent/40 underline-offset-4 hover:text-retro-accent">
+                          {movie.title}
+                        </Link>
+                      </td>
+                      <td className="px-3 py-3 tabular-nums">{movie.year}</td>
+                      <td className="px-3 py-3 tabular-nums">{movie.duration ? `${movie.duration} min` : '-'}</td>
+                      <td className="px-3 py-3">{movieDistinctiveTags(movie).join(', ')}</td>
+                      <td className="px-3 py-3 font-bold tabular-nums text-retro-accent">{movie.napIndex}/10</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {selectedMovies.map((movie, index) => <MovieCard key={movie.id} movie={movie} rank={index + 1} linkToDetail />)}
+          </>
         )}
       </section>
       {guide.questionsFirst ? null : <GuideQuestions guide={guide} />}

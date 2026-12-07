@@ -59,6 +59,7 @@ const routes = [
       ['Does the highest Nap Index work for everyone?', 'No. The Nap Index is an editorial guide, and your own familiarity with a movie can matter more than its position.'],
       ['Are these sleep recommendations medical advice?', 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.'],
       ['What is the best Harry Potter movie to fall asleep to?', 'Harry Potter (Complete Film Series) sits at number 2 on this list with a Nap Index of 9/10. The familiar wizarding world, gentle scoring, and a story you already know make it one of the strongest comfort rewatches in the archive.'],
+      ['What is a good movie to fall asleep to when your brain is tired?', 'Start with a familiar rewatch that needs zero mental effort: Harry Potter (Complete Film Series), Moneyball, or The Shawshank Redemption (all 9/10 on the Nap Index) keep dialogue and pacing steady so you can drift off mid-scene.'],
       ['What are the best quiet movies to fall asleep to if I want minimal dialogue?', 'For slower scenes, hushed soundscapes, and restrained dialogue, browse our quiet movies for bedtime — including Dances with Wolves, The Tree of Life, Arrival, and Paterson.'],
       ['Should I pick a comfort, cozy, or relaxing movie to fall asleep to?', 'Choose comfort movies for sleep when rewatch familiarity matters most, cozy movies for warm and inviting worlds, or relaxing movies for calm nature and unhurried pacing.'],
       ['Looking for visually dark or lower-brightness movies to fall asleep to?', 'If bright screen glare keeps you awake, browse our visually dark movies to fall asleep to for dim, muted picks, or see familiar comfort movies for sleep if you prefer cozy rewatches.'],
@@ -93,7 +94,7 @@ const routes = [
     output: path.join(distDir, 'comfort-movies-for-sleep', 'index.html'),
     title: 'Comfort Movies to Rewatch and Fall Asleep To | NapMovies',
     description: 'Comfort movies for sleep and quiet nights, ranked by Nap Index for familiar worlds and easy rewatches. Picks include Harry Potter, Moneyball, and WALL-E.',
-    h1: 'Comfort movies for sleep',
+    h1: 'Comfort movies',
     answer: 'Comfort movies are familiar favorites you can follow without concentrating. Rewatch familiarity, a predictable emotional arc, and a world you enjoy revisiting make them easy to settle into at night.',
     introduction: 'This owner-approved shortlist of comfort movies leans into recognizable worlds, classic rewatches, and reassuring routines. The selections are not guaranteed to make anyone sleep; they are calm, easygoing choices from the NapMovies archive.',
     lead: [
@@ -105,6 +106,7 @@ const routes = [
     movieIds: ['01', '02', '03', '04', '24', '25', '44', '45', '49', '50'],
     faq: [
       ['What are the best comfort movies to rewatch at night?', 'Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and The Shawshank Redemption each hold a 9/10 Nap Index in this list, alongside easygoing favorites like WALL-E, The Grand Budapest Hotel, and Finding Nemo.'],
+      ['What are the best comfort movies when you are tired or jet-lagged?', 'Familiar rewatches you already know by heart work best when you are overtired or jet-lagged. Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and WALL-E let you tune in without tracking a new plot.'],
       ['Why can a familiar comfort movie feel easier at bedtime?', 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.'],
       ['What is a comfort pick on NapMovies?', 'It is a community signal that a visitor sees the title as a reassuring rewatch. It does not directly change the official Nap Index.'],
       ['How often do the official rankings change?', 'Community feedback is reviewed weekly. The public ranking changes only when a new snapshot is owner-approved.'],
@@ -542,6 +544,16 @@ function routeMarkdown(route) {
   const itemSep = route.listSeparator ?? ' — ';
   if (selected.length) {
     lines.push(`## ${route.itemListName ?? route.h1}`, '');
+    if (route.path !== '/') {
+      lines.push('| Rank | Movie | Year | Runtime | Sleep vibe | Nap Index |');
+      lines.push('| --- | --- | --- | --- | --- | --- |');
+      selected.forEach((movie, index) => {
+        const runtime = movie.duration ? `${movie.duration} min` : '-';
+        const vibe = distinctiveTags(movie).join(', ');
+        lines.push(`| ${index + 1} | [${movie.title}](${canonical(`/movies/${movieSlug(movie)}/`)}) | ${movie.year} | ${runtime} | ${vibe} | ${movie.napIndex}/10 |`);
+      });
+      lines.push('');
+    }
     selected.forEach((movie, index) => {
       const details = [`Nap Index ${movie.napIndex}/10`, String(movie.year)];
       if (movie.duration) details.push(`${movie.duration} min`);

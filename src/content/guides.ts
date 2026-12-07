@@ -52,6 +52,7 @@ export const guides: GuideDefinition[] = [
       { question: 'Does the highest Nap Index work for everyone?', answer: 'No. The Nap Index is an editorial guide, and your own familiarity with a movie can matter more than its position.' },
       { question: 'Are these sleep recommendations medical advice?', answer: 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.' },
       { question: 'What is the best Harry Potter movie to fall asleep to?', answer: 'Harry Potter (Complete Film Series) sits at number 2 on this list with a Nap Index of 9/10. The familiar wizarding world, gentle scoring, and a story you already know make it one of the strongest comfort rewatches in the archive.' },
+      { question: 'What is a good movie to fall asleep to when your brain is tired?', answer: 'Start with a familiar rewatch that needs zero mental effort: Harry Potter (Complete Film Series), Moneyball, or The Shawshank Redemption (all 9/10 on the Nap Index) keep dialogue and pacing steady so you can drift off mid-scene.' },
       {
         question: 'What are the best quiet movies to fall asleep to if I want minimal dialogue?',
         answer: 'For slower scenes, hushed soundscapes, and restrained dialogue, browse our quiet movies for bedtime — including Dances with Wolves, The Tree of Life, Arrival, and Paterson.',
@@ -121,7 +122,7 @@ export const guides: GuideDefinition[] = [
   {
     slug: 'comfort-movies-for-sleep',
     eyebrow: 'Familiar Favorites',
-    title: 'Comfort movies for sleep',
+    title: 'Comfort movies',
     answer: 'Comfort movies are familiar favorites you can follow without concentrating. Rewatch familiarity, a predictable emotional arc, and a world you enjoy revisiting make them easy to settle into at night.',
     introduction: 'This owner-approved shortlist of comfort movies leans into recognizable worlds, classic rewatches, and reassuring routines. The selections are not guaranteed to make anyone sleep; they are calm, easygoing choices from the NapMovies archive.',
     selectionNote: 'Choose the comfort movie you know best, even if it is not number one. The reassurance of knowing what happens next is the point of this list.',
@@ -134,6 +135,7 @@ export const guides: GuideDefinition[] = [
     movieIds: ['01', '02', '03', '04', '24', '25', '44', '45', '49', '50'],
     faq: [
       { question: 'What are the best comfort movies to rewatch at night?', answer: 'Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and The Shawshank Redemption each hold a 9/10 Nap Index in this list, alongside easygoing favorites like WALL-E, The Grand Budapest Hotel, and Finding Nemo.' },
+      { question: 'What are the best comfort movies when you are tired or jet-lagged?', answer: 'Familiar rewatches you already know by heart work best when you are overtired or jet-lagged. Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and WALL-E let you tune in without tracking a new plot.' },
       { question: 'Why can a familiar comfort movie feel easier at bedtime?', answer: 'A familiar rewatch asks less of your attention because you already know the characters, turns, and ending.' },
       { question: 'What is a comfort pick on NapMovies?', answer: 'It is a community signal that a visitor sees the title as a reassuring rewatch. It does not directly change the official Nap Index.' },
       { question: 'How often do the official rankings change?', answer: 'Community feedback is reviewed weekly. The public ranking changes only when a new snapshot is owner-approved.' },
