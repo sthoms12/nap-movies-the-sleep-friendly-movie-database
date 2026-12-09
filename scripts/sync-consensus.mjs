@@ -7,8 +7,11 @@ if (!BRAVE_SEARCH_API_KEY) {
   process.exit(0);
 }
 
-// Rotating batch of 10 movies per weekly run (~40 Brave queries/month, well under the 2,000/month free tier).
+// Rotating batch of 10 movies per weekly run, up to 3 pages of 20 results each
+// (max 30 Brave queries/week, ~120-130/month, well under the 2,000/month free tier).
 const BATCH_SIZE = 10;
+const PAGE_SIZE = 20;
+const MAX_PAGES = 3;
 const REQUEST_DELAY_MS = 1150; // Respect Brave Free tier 1 req/sec limit.
 
 const VIBE_PATTERNS = [
@@ -28,19 +31,38 @@ function cleanTitle(title) {
 async function searchBrave(movie) {
   const title = cleanTitle(movie.title);
   const query = `"${title}" ("fall asleep" OR "comfort movie" OR "cozy movie" OR "low stimulation" OR "relaxing movie") (site:reddit.com OR site:letterboxd.com)`;
-  const url = `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(query)}&count=10&country=US&search_lang=en`;
-  const response = await fetch(url, {
-    headers: {
-      Accept: 'application/json',
-      'X-Subscription-Token': BRAVE_SEARCH_API_KEY,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`Brave Search HTTP ${response.status}`);
+  const seenUrls = new Set();
+  const collected = [];
+
+  for (let offset = 0; offset < MAX_PAGES; offset += 1) {
+    if (offset > 0) {
+      await new Promise((resolve) => setTimeout(resolve, REQUEST_DELAY_MS));
+    }
+    const url = `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(query)}&count=${PAGE_SIZE}&offset=${offset}&country=US&search_lang=en`;
+    const response = await fetch(url, {
+      headers: {
+        Accept: 'application/json',
+        'X-Subscription-Token': BRAVE_SEARCH_API_KEY,
+      },
+    });
+    if (!response.ok) {
+      throw new Error(`Brave Search HTTP ${response.status}`);
+    }
+    const payload = await response.json();
+    const results = Array.isArray(payload?.web?.results) ? payload.web.results : [];
+    for (const item of results) {
+      const key = item?.url ?? `${item?.title ?? ''}|${item?.description ?? ''}`;
+      if (!seenUrls.has(key)) {
+        seenUrls.add(key);
+        collected.push(item);
+      }
+    }
+    if (results.length < PAGE_SIZE || payload?.query?.more_results_available === false) {
+      break;
+    }
   }
-  const payload = await response.json();
-  const results = payload?.web?.results;
-  return Array.isArray(results) ? results : [];
+
+  return collected;
 }
 
 const moviesUrl = new URL('../public/movies.json', import.meta.url);
