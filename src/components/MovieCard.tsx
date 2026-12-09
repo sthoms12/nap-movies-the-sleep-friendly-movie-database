@@ -164,7 +164,7 @@ export function MovieCard({
               />
             </div>
             <div className="flex items-center justify-end text-[10px] font-bold uppercase tracking-[0.2em] text-retro-text/80">
-              <span className="flex items-center gap-1.5"><Info className="h-2.5 w-2.5" /> 10-Point Nap Index</span>
+              <span className="flex items-center gap-1.5"><Info className="h-2.5 w-2.5" /> Nap Index (out of 10)</span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
