@@ -283,7 +283,31 @@ if (remainingSlots === 0) {
   }
 }
 
-lines.push('', '_Generated automatically on the 1st of the month. Catalog changes remain 100% owner-approved._', '');
+lines.push(
+  '',
+  '### Owner Qualification Checklist (required before adding to `public/movies.json`)',
+  '',
+  '**Hard disqualifiers (must pass all 4):**',
+  '- [ ] No sudden jump scares or horror-style audio stingers',
+  '- [ ] No frequent jarring volume spikes (explosions, screaming)',
+  '- [ ] No strobing, rapid flashing, or high-glare visual sequences',
+  '- [ ] No unrelenting high-anxiety tension without steady rhythm',
+  '',
+  '**10-Point Nap Index scorecard (must score ≥ 8/10 for active archive):**',
+  '- [ ] 1. Familiar Rewatch (easy to follow casually)',
+  '- [ ] 2. Calm Audio Profile (steady, predictable volume)',
+  '- [ ] 3. Low Dialogue Density (no rapid-fire exposition required)',
+  '- [ ] 4. Rhythmic Pacing (measured transitions, consistent scene length)',
+  '- [ ] 5. Atmospheric Mood (rain, snow, space, night, or warm setting)',
+  '- [ ] 6. Visual Stillness (restrained camera movement / long takes)',
+  '- [ ] 7. Known Intensity (predictable emotional curve)',
+  '- [ ] 8. Taxonomic Comfort (fits ≥ 1 distinctive mood tag beyond baseline)',
+  '- [ ] 9. Ambient Scoring (sustained instrumental/synth/minimal score)',
+  '- [ ] 10. Extended Runtime (2h+ preferred; 60+ min required)',
+  '',
+  '_Generated automatically on the 1st of the month. Catalog changes remain 100% owner-approved._',
+  '',
+);
 
 const report = lines.join('\n');
 const outPath = process.env.CANDIDATE_REPORT_PATH;

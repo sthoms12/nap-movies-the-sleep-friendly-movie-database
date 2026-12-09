@@ -1,11 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
 
+const BASELINE_TAGS = new Set(['Familiar', 'Comfort Rewatch', 'Low Stress']);
+const MIN_ACTIVE_NAP_INDEX = 8;
+
 const movieSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  year: z.number().int(),
-  duration: z.number().int().positive().optional(),
+  year: z.number().int().min(1920).max(2100),
+  duration: z.number().int().min(60),
   status: z.union([z.literal('active'), z.literal('archived')]),
   napIndex: z.number().int().min(1).max(10),
   tags: z.array(z.string().min(1)).min(1),
@@ -61,6 +64,19 @@ for (const movie of movies) {
     throw new Error(`Duplicate movie slug: ${slug} (${movie.title})`);
   }
   slugs.add(slug);
+
+  if (movie.status === 'active' && movie.napIndex < MIN_ACTIVE_NAP_INDEX) {
+    throw new Error(
+      `Active movie "${movie.title}" has napIndex ${movie.napIndex}; active archive entries must score at least ${MIN_ACTIVE_NAP_INDEX}/10.`,
+    );
+  }
+
+  const distinctiveTags = movie.tags.filter((tag) => !BASELINE_TAGS.has(tag));
+  if (distinctiveTags.length === 0) {
+    throw new Error(
+      `Movie "${movie.title}" must include at least 1 distinctive mood tag beyond baseline tags (${[...BASELINE_TAGS].join(', ')}).`,
+    );
+  }
 }
 
 console.log(`Validated ${movies.length} movies.`);
