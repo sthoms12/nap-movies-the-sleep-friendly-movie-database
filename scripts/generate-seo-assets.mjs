@@ -528,8 +528,13 @@ function routeMarkdown(route) {
     if (movie.tags?.length) facts.push(`Tags: ${movie.tags.join(', ')}`);
     if (movie.streaming?.length) facts.push(`US Streaming (synced weekly): ${movie.streaming.join(', ')}`);
     if (movie.consensus?.mentions) {
+      const mentionsLabel = movie.consensus.mentions >= 60
+        ? '60+'
+        : movie.consensus.mentions === 10 && (!movie.consensus.lastSynced || movie.consensus.lastSynced <= '2026-12-09')
+          ? '10+'
+          : String(movie.consensus.mentions);
       const vibeNote = movie.consensus.vibes?.length ? ` (${movie.consensus.vibes.join(', ')})` : '';
-      facts.push(`Community pulse: ${movie.consensus.mentions} recent mentions${vibeNote} as of ${movie.consensus.lastSynced}`);
+      facts.push(`Community pulse: ${mentionsLabel} recent mentions${vibeNote} as of ${movie.consensus.lastSynced}`);
     }
     lines.push('## Movie profile', '');
     for (const fact of facts) lines.push(`- ${fact}`);

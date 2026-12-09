@@ -7,6 +7,7 @@ import { VoteBar } from '@/components/VoteBar';
 import { guides } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
 import { trackWatchLinkClick } from '@/lib/analytics';
+import { formatConsensusMentions } from '@/lib/consensus';
 import { recordNightlyPick } from '@/lib/last-pick';
 import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
 import {
@@ -212,7 +213,7 @@ export function MoviePage({ movie }: { movie: Movie }) {
             <MessageSquare className="h-4 w-4" /> Weekly community pulse
           </div>
           <p className="text-sm leading-6 text-retro-text">
-            Mentioned in {movie.consensus.mentions} recent online sleep and comfort movie {movie.consensus.mentions === 1 ? 'discussion' : 'discussions'}
+            Mentioned in {formatConsensusMentions(movie.consensus.mentions, movie.consensus.lastSynced)} recent online sleep and comfort movie {movie.consensus.mentions === 1 ? 'discussion' : 'discussions'}
             {movie.consensus.vibes.length ? `, most often grouped with ${movie.consensus.vibes.join(', ')} picks` : ''}.
             {' '}Updated {movie.consensus.lastSynced}.
           </p>

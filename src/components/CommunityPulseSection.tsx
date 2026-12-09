@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, MessageSquare, Moon, TrendingUp } from 'lucide-react';
 import type { Movie } from '@shared/types';
 import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
+import { formatConsensusMentions } from '@/lib/consensus';
 import { fetchTopVotes, type TopVoteItem } from '@/lib/votes';
 
 interface CommunityPulseSectionProps {
@@ -126,7 +127,7 @@ export function CommunityPulseSection({ movies, refreshToken = 0 }: CommunityPul
                 </span>
               </div>
               <p className="text-xs leading-5 text-retro-text/80">
-                Mentioned in {movie.consensus?.mentions} recent sleep &amp; comfort discussions
+                Mentioned in {formatConsensusMentions(movie.consensus?.mentions ?? 0, movie.consensus?.lastSynced)} recent sleep &amp; comfort discussions
                 {movie.consensus?.vibes.length ? ` (${movie.consensus.vibes.join(', ')})` : ''}.
               </p>
             </Link>
