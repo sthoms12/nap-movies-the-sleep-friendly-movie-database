@@ -1,3 +1,17 @@
+import bundledMovies from '../../public/movies.json';
+
+const movieDurationById = new Map(bundledMovies.map((movie) => [movie.id, movie.duration]));
+
+function formatCollectionRuntime(id: string): string {
+  const minutes = movieDurationById.get(id);
+  if (!minutes) return 'multi-hour';
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return mins > 0
+    ? `${minutes.toLocaleString('en-US')}-minute (${hours}h ${mins}m)`
+    : `${minutes.toLocaleString('en-US')}-minute (${hours}h)`;
+}
+
 export type GuideSlug =
   | 'movies-to-fall-asleep-to'
   | 'quiet-movies-for-bedtime'
@@ -41,8 +55,8 @@ export const guides: GuideDefinition[] = [
     introduction: 'This owner-approved shortlist from the NapMovies catalog favors movies you can rejoin after drifting off. Familiar stories, longer runtimes, and consistent atmosphere carry more weight than conventional movie quality.',
     selectionNote: 'Start with something you already know. Familiarity is personal, so a lower-ranked favorite may work better for your quiet night than the highest-scoring unfamiliar title.',
     lead: [
-      'Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, gentle scoring, and 152+ minute runtimes make it an easy rewatch to drift off to.',
-      'The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. Long 208-minute runtime, warm Shire openings, and a story you already know by heart.',
+      `Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, gentle scoring, and a ${formatCollectionRuntime('01')} total runtime across eight films make it an easy rewatch to drift off to.`,
+      `The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. A ${formatCollectionRuntime('02')} total runtime across the extended trilogy, warm Shire openings, and a story you already know by heart.`,
       'Moneyball (2011), Nap Index 9/10. Steady conversational rhythm, low-key office and ballpark routine, and no jarring action spikes.',
       'A River Runs Through It (1992), Nap Index 9/10. Soft narration, flowing water, and unhurried nature pacing from start to finish.',
     ],
@@ -90,7 +104,7 @@ export const guides: GuideDefinition[] = [
       'Paterson (2016), Nap Index 8/10. Gentle daily routine, soft spoken poetry, and calm, predictable conversations.',
       'Arrival (2016), Nap Index 8/10. Foggy landscapes, restrained dialogue, and sustained ambient sound design.',
     ],
-    movieIds: ['07', '09', '11', '12', '14', '16', '19', '21', '22', '27', '28', '30', '31', '38', '39', '40', '41', '42', '46'],
+    movieIds: ['07', '11', '12', '14', '19', '21', '30', '31', '38', '39', '40', '46'],
     faq: [
       {
         question: 'What are the best quiet movies to fall asleep to?',
@@ -128,7 +142,7 @@ export const guides: GuideDefinition[] = [
     selectionNote: 'Choose the comfort movie you know best, even if it is not number one. The reassurance of knowing what happens next is the point of this list.',
     lead: [
       'Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, warm nostalgia, and easy-to-rejoin chapters.',
-      'The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. Reassuring fellowship journey and an extended 208-minute runtime.',
+      `The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. Reassuring fellowship journey and a ${formatCollectionRuntime('02')} total runtime across the extended trilogy.`,
       'Moneyball (2011), Nap Index 9/10. Low-stakes dialogue rhythm and predictable, comforting routine.',
       'The Shawshank Redemption (1994), Nap Index 9/10. Warm narration, steady pacing, and a classic ending you already know.',
     ],

@@ -11,6 +11,18 @@ const websiteId = `${siteOrigin}/#website`;
 const logoFile = 'og-napmovies.png';
 const logoUrl = fs.existsSync(path.resolve('public', logoFile)) ? `${siteOrigin}/${logoFile}` : undefined;
 
+const movieDurationById = new Map(movies.map((movie) => [movie.id, movie.duration]));
+
+function formatCollectionRuntime(id) {
+  const minutes = movieDurationById.get(id);
+  if (!minutes) return 'multi-hour';
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return mins > 0
+    ? `${minutes.toLocaleString('en-US')}-minute (${hours}h ${mins}m)`
+    : `${minutes.toLocaleString('en-US')}-minute (${hours}h)`;
+}
+
 const routes = [
   {
     path: '/',
@@ -48,8 +60,8 @@ const routes = [
     answer: 'Movies to nap to are usually familiar rewatches with steady pacing, predictable sound, and a mood you already know.',
     introduction: 'This owner-approved shortlist from the NapMovies catalog favors movies you can rejoin after drifting off. Familiar stories, longer runtimes, and consistent atmosphere carry more weight than conventional movie quality.',
     lead: [
-      'Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, gentle scoring, and 152+ minute runtimes make it an easy rewatch to drift off to.',
-      'The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. Long 208-minute runtime, warm Shire openings, and a story you already know by heart.',
+      `Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, gentle scoring, and a ${formatCollectionRuntime('01')} total runtime across eight films make it an easy rewatch to drift off to.`,
+      `The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. A ${formatCollectionRuntime('02')} total runtime across the extended trilogy, warm Shire openings, and a story you already know by heart.`,
       'Moneyball (2011), Nap Index 9/10. Steady conversational rhythm, low-key office and ballpark routine, and no jarring action spikes.',
       'A River Runs Through It (1992), Nap Index 9/10. Soft narration, flowing water, and unhurried nature pacing from start to finish.',
     ],
@@ -79,7 +91,7 @@ const routes = [
       'Paterson (2016), Nap Index 8/10. Gentle daily routine, soft spoken poetry, and calm, predictable conversations.',
       'Arrival (2016), Nap Index 8/10. Foggy landscapes, restrained dialogue, and sustained ambient sound design.',
     ],
-    movieIds: ['07', '09', '11', '12', '14', '16', '19', '21', '22', '27', '28', '30', '31', '38', '39', '40', '41', '42', '46'],
+    movieIds: ['07', '11', '12', '14', '19', '21', '30', '31', '38', '39', '40', '46'],
     faq: [
       ['What are the best quiet movies to fall asleep to?', 'Dances with Wolves (9/10) and The Tree of Life (9/10) lead this list for hushed soundscapes and long runtimes, while Paterson, Arrival, and A Ghost Story (8/10) keep dialogue and camera movement restrained. For broader familiar favorites, see our main guide to movies to fall asleep to.'],
       ['Which quiet films have little or no dialogue?', 'All Is Lost is nearly wordless at sea, A Ghost Story relies on long still frames, and Moon and Columbus space out sparse conversations with ambient quiet.'],
@@ -99,7 +111,7 @@ const routes = [
     introduction: 'This owner-approved shortlist of comfort movies leans into recognizable worlds, classic rewatches, and reassuring routines. The selections are not guaranteed to make anyone sleep; they are calm, easygoing choices from the NapMovies archive.',
     lead: [
       'Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, warm nostalgia, and easy-to-rejoin chapters.',
-      'The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. Reassuring fellowship journey and an extended 208-minute runtime.',
+      `The Lord of the Rings (Extended Editions Trilogy) (2001), Nap Index 9/10. Reassuring fellowship journey and a ${formatCollectionRuntime('02')} total runtime across the extended trilogy.`,
       'Moneyball (2011), Nap Index 9/10. Low-stakes dialogue rhythm and predictable, comforting routine.',
       'The Shawshank Redemption (1994), Nap Index 9/10. Warm narration, steady pacing, and a classic ending you already know.',
     ],
