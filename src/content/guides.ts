@@ -116,7 +116,7 @@ export const guides: GuideDefinition[] = [
           { phrase: 'comfort movies for sleep', to: '/comfort-movies-for-sleep/' },
         ],
       },
-      { question: 'Can community votes change this list?', answer: 'Community votes inform the weekly review, but published scores and rankings change only after owner approval.' },
+      { question: 'Can community votes change this list?', answer: 'Community votes will help refine scores, but published scores and rankings change only after owner approval.' },
     ],
   },
   {
