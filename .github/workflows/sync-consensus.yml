@@ -1,0 +1,51 @@
+name: Weekly Consensus Sync
+
+on:
+  schedule:
+    # Runs every Sunday at 06:00 UTC
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sync weekly community consensus signals
+        run: npm run sync-consensus
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      - name: Validate updated movie catalog
+        run: npm run validate-movies
+      - name: Commit changes if catalog updated
+        id: commit
+        run: |
+          if git diff --quiet public/movies.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/movies.json
+          git commit -m "chore: weekly community consensus sync"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Build and deploy updated catalog
+        if: steps.commit.outputs.changed == 'true'
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VITE_AMAZON_ASSOCIATE_TAG: ${{ secrets.VITE_AMAZON_ASSOCIATE_TAG }}
+          VITE_APPLE_AFFILIATE_TOKEN: ${{ secrets.VITE_APPLE_AFFILIATE_TOKEN }}
+      - name: Notify IndexNow of updated sitemap
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/submit-indexnow.ts --sitemap

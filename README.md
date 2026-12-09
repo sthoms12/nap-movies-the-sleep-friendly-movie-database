@@ -45,7 +45,8 @@ npm run build
 ## Automated workflows (100% free tier)
 
 - **Production deploy (`.github/workflows/deploy.yml`):** Every push to `main` builds, validates, deploys to Cloudflare Workers via Wrangler, and submits `dist/sitemap.xml` to IndexNow.
-- **Weekly Consensus Sync (`.github/workflows/sync-streaming.yml`):** Every Sunday at 06:00 UTC, `scripts/sync-consensus.mjs` queries Brave Search (`BRAVE_SEARCH_API_KEY`) for a rotating batch of 10 movies/week across sleep/comfort/cozy/low-stimulation discussions, updates `consensus` signals in `public/movies.json`, commits, redeploys, and pings IndexNow.
+- **Weekly Consensus Sync (`.github/workflows/sync-consensus.yml`):** Every Sunday at 06:00 UTC, `scripts/sync-consensus.mjs` queries Brave Search (`BRAVE_SEARCH_API_KEY`) for a rotating batch of 10 movies/week across sleep/comfort/cozy/low-stimulation discussions, updates `consensus` signals in `public/movies.json`, commits, redeploys, and pings IndexNow.
+- **Weekly Streaming Sync (`.github/workflows/sync-streaming.yml`):** Every Sunday at 07:00 UTC (or on manual `workflow_dispatch`), `scripts/sync-streaming.mjs` queries TMDB (`TMDB_API_TOKEN` repository secret — TMDB API Read Access Token) for US flatrate/free/ad-supported watch providers, updates `streaming[]` in `public/movies.json`, validates, commits, redeploys, and pings IndexNow. Skips cleanly if `TMDB_API_TOKEN` is not configured.
 - **Monthly Candidate Digest (`.github/workflows/monthly-candidates.yml`):** On the 1st of every month at 07:00 UTC, `scripts/discover-candidates.mjs` opens a GitHub Issue with up to 5 top-mentioned candidate movies not yet in `public/movies.json` (and switches to 1-in, 1-out swap suggestions once the catalog reaches 100 titles).
 
 ## Privacy & Security
