@@ -53,7 +53,7 @@ const routes = [
       'Moneyball (2011), Nap Index 9/10. Steady conversational rhythm, low-key office and ballpark routine, and no jarring action spikes.',
       'A River Runs Through It (1992), Nap Index 9/10. Soft narration, flowing water, and unhurried nature pacing from start to finish.',
     ],
-    movieIds: ['01', '02', '03', '08', '24', '25', '26', '36'],
+    movieIds: ['01', '02', '05', '06', '08', '15', '24', '25', '26', '33', '34', '36', '37'],
     faq: [
       ['What makes a movie good to fall asleep to?', 'NapMovies looks for familiar stories, steady pacing, manageable sound changes, visual calm, and enough runtime to avoid choosing another title quickly.'],
       ['Does the highest Nap Index work for everyone?', 'No. The Nap Index is an editorial guide, and your own familiarity with a movie can matter more than its position.'],
@@ -79,7 +79,7 @@ const routes = [
       'Paterson (2016), Nap Index 8/10. Gentle daily routine, soft spoken poetry, and calm, predictable conversations.',
       'Arrival (2016), Nap Index 8/10. Foggy landscapes, restrained dialogue, and sustained ambient sound design.',
     ],
-    movieIds: ['07', '11', '12', '14', '19', '31', '38', '39', '40', '46'],
+    movieIds: ['07', '09', '11', '12', '14', '16', '19', '21', '22', '27', '28', '30', '31', '38', '39', '40', '41', '42', '46'],
     faq: [
       ['What are the best quiet movies to fall asleep to?', 'Dances with Wolves (9/10) and The Tree of Life (9/10) lead this list for hushed soundscapes and long runtimes, while Paterson, Arrival, and A Ghost Story (8/10) keep dialogue and camera movement restrained. For broader familiar favorites, see our main guide to movies to fall asleep to.'],
       ['Which quiet films have little or no dialogue?', 'All Is Lost is nearly wordless at sea, A Ghost Story relies on long still frames, and Moon and Columbus space out sparse conversations with ambient quiet.'],
@@ -103,7 +103,7 @@ const routes = [
       'Moneyball (2011), Nap Index 9/10. Low-stakes dialogue rhythm and predictable, comforting routine.',
       'The Shawshank Redemption (1994), Nap Index 9/10. Warm narration, steady pacing, and a classic ending you already know.',
     ],
-    movieIds: ['01', '02', '03', '04', '24', '25', '44', '45', '49', '50'],
+    movieIds: ['01', '02', '03', '04', '24', '25', '43', '44', '45', '49', '50'],
     faq: [
       ['What are the best comfort movies to rewatch at night?', 'Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and The Shawshank Redemption each hold a 9/10 Nap Index in this list, alongside easygoing favorites like WALL-E, The Grand Budapest Hotel, and Finding Nemo.'],
       ['What are the best comfort movies when you are tired or jet-lagged?', 'Familiar rewatches you already know by heart work best when you are overtired or jet-lagged. Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and WALL-E let you tune in without tracking a new plot.'],
@@ -153,7 +153,7 @@ const routes = [
       'Her (2013), Nap Index 9/10. Catalog tags include Soft Colors and Melancholy.',
     ],
     listSeparator: ' - ',
-    movieIds: ['39', '40', '38', '14', '10', '18', '20', '36', '11', '45'],
+    movieIds: ['39', '40', '38', '14', '10', '13', '18', '20', '36', '11', '45'],
     faq: [
       ['What makes a movie low stimulation for adults?', 'Low stimulation movies for adults rely on unhurried editing, longer takes, predictable audio levels, and softer color palettes. They avoid rapid cutting, harsh flashes, and sudden volume spikes so your attention can settle.'],
       ['Are low stimulation movies only for toddlers and kids?', 'No. While many online lists focus on low-stimulation kids shows, adults also look for calm, low-sensory movies to decompress at night or drift off to sleep. Every pick on this page is selected from the NapMovies adult-friendly archive.'],
@@ -201,7 +201,7 @@ const routes = [
       'The Straight Story (1999), Nap Index 8/10. Slow Midwest countryside travel, warm conversations, and zero rushed cuts.',
     ],
     listSeparator: ' - ',
-    movieIds: ['36', '35', '31', '32', '50', '40', '38', '39', '19', '26'],
+    movieIds: ['36', '35', '31', '32', '15', '34', '37', '50', '40', '38', '39', '19', '26'],
     faq: [
       ['What makes a movie relaxing to watch?', 'Relaxing movies maintain an even pace, natural or gentle sound design, and open visual framing. They let you breathe with the story instead of rushing from one loud beat to the next.'],
       ['What are good calming movies to unwind after a stressful day?', 'A River Runs Through It, Out of Africa, Dances with Wolves, and The Last Samurai (all 9/10 on the Nap Index) pair natural landscapes with lyrical pacing, while Finding Nemo, The Straight Story, and Paterson (8/10) keep the stakes gentle.'],

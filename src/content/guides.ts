@@ -46,7 +46,7 @@ export const guides: GuideDefinition[] = [
       'Moneyball (2011), Nap Index 9/10. Steady conversational rhythm, low-key office and ballpark routine, and no jarring action spikes.',
       'A River Runs Through It (1992), Nap Index 9/10. Soft narration, flowing water, and unhurried nature pacing from start to finish.',
     ],
-    movieIds: ['01', '02', '03', '08', '24', '25', '26', '36'],
+    movieIds: ['01', '02', '05', '06', '08', '15', '24', '25', '26', '33', '34', '36', '37'],
     faq: [
       { question: 'What makes a movie good to fall asleep to?', answer: 'NapMovies looks for familiar stories, steady pacing, manageable sound changes, visual calm, and enough runtime to avoid choosing another title quickly.' },
       { question: 'Does the highest Nap Index work for everyone?', answer: 'No. The Nap Index is an editorial guide, and your own familiarity with a movie can matter more than its position.' },
@@ -90,7 +90,7 @@ export const guides: GuideDefinition[] = [
       'Paterson (2016), Nap Index 8/10. Gentle daily routine, soft spoken poetry, and calm, predictable conversations.',
       'Arrival (2016), Nap Index 8/10. Foggy landscapes, restrained dialogue, and sustained ambient sound design.',
     ],
-    movieIds: ['07', '11', '12', '14', '19', '31', '38', '39', '40', '46'],
+    movieIds: ['07', '09', '11', '12', '14', '16', '19', '21', '22', '27', '28', '30', '31', '38', '39', '40', '41', '42', '46'],
     faq: [
       {
         question: 'What are the best quiet movies to fall asleep to?',
@@ -132,7 +132,7 @@ export const guides: GuideDefinition[] = [
       'Moneyball (2011), Nap Index 9/10. Low-stakes dialogue rhythm and predictable, comforting routine.',
       'The Shawshank Redemption (1994), Nap Index 9/10. Warm narration, steady pacing, and a classic ending you already know.',
     ],
-    movieIds: ['01', '02', '03', '04', '24', '25', '44', '45', '49', '50'],
+    movieIds: ['01', '02', '03', '04', '24', '25', '43', '44', '45', '49', '50'],
     faq: [
       { question: 'What are the best comfort movies to rewatch at night?', answer: 'Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and The Shawshank Redemption each hold a 9/10 Nap Index in this list, alongside easygoing favorites like WALL-E, The Grand Budapest Hotel, and Finding Nemo.' },
       { question: 'What are the best comfort movies when you are tired or jet-lagged?', answer: 'Familiar rewatches you already know by heart work best when you are overtired or jet-lagged. Harry Potter (Complete Film Series), The Lord of the Rings (Extended Editions Trilogy), Moneyball, and WALL-E let you tune in without tracking a new plot.' },
@@ -211,7 +211,7 @@ export const guides: GuideDefinition[] = [
       'Columbus (2017), Nap Index 8/10. Catalog tags include Architecture and Stillness.',
       'Her (2013), Nap Index 9/10. Catalog tags include Soft Colors and Melancholy.',
     ],
-    movieIds: ['39', '40', '38', '14', '10', '18', '20', '36', '11', '45'],
+    movieIds: ['39', '40', '38', '14', '10', '13', '18', '20', '36', '11', '45'],
     faq: [
       {
         question: 'What makes a movie low stimulation for adults?',
@@ -296,7 +296,7 @@ export const guides: GuideDefinition[] = [
       'Dances with Wolves (1990), Nap Index 9/10. Quiet open plains, natural soundscapes, and a patient 181-minute rhythm.',
       'The Straight Story (1999), Nap Index 8/10. Slow Midwest countryside travel, warm conversations, and zero rushed cuts.',
     ],
-    movieIds: ['36', '35', '31', '32', '50', '40', '38', '39', '19', '26'],
+    movieIds: ['36', '35', '31', '32', '15', '34', '37', '50', '40', '38', '39', '19', '26'],
     faq: [
       {
         question: 'What makes a movie relaxing to watch?',
