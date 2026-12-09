@@ -13,6 +13,7 @@ const movieSchema = z.object({
   napIndex: z.number().int().min(1).max(10),
   tags: z.array(z.string().min(1)).min(1),
   streaming: z.array(z.string().min(1)).optional(),
+  appleTvId: z.string().min(1).optional(),
   community: z
     .object({
       communityScore: z.number(),
