@@ -9,12 +9,23 @@ if (!BRAVE_SEARCH_API_KEY) {
 
 const MAX_CATALOG = 100;
 const REQUEST_DELAY_MS = 1150;
+const CURRENT_YEAR = new Date().getUTCFullYear();
+const PREV_YEAR = CURRENT_YEAR - 1;
+const NEW_RELEASE_MIN_YEAR = 2024;
 
 const QUERIES = [
   { label: 'Sleep / nap movies', q: '"movies to fall asleep to" (site:reddit.com OR site:letterboxd.com)' },
   { label: 'Comfort movies', q: '"best comfort movies" (site:reddit.com OR site:letterboxd.com)' },
   { label: 'Cozy movies', q: '"cozy movies" night (site:reddit.com OR site:letterboxd.com)' },
   { label: 'Low-stimulation (adults)', q: '"low stimulation movies" adults (site:reddit.com OR site:letterboxd.com)' },
+  {
+    label: `New comfort releases (${PREV_YEAR}–${CURRENT_YEAR})`,
+    q: `("cozy movie" OR "comfort movie" OR "movies to fall asleep to") (${PREV_YEAR} OR ${CURRENT_YEAR}) (site:reddit.com OR site:letterboxd.com)`,
+  },
+  {
+    label: `Recent Letterboxd films (${PREV_YEAR}–${CURRENT_YEAR})`,
+    q: `("fall asleep" OR "comfort movie" OR "cozy" OR "low stimulation") (${PREV_YEAR} OR ${CURRENT_YEAR}) site:letterboxd.com/film/`,
+  },
 ];
 
 // Curated pool of well-known sleep/comfort/cozy/low-stimulation films outside the initial 50
@@ -133,6 +144,88 @@ for (const candidate of CANDIDATE_POOL) {
   }
 }
 
+const NOISE_TITLE_PATTERNS = [
+  /^(the\s+)?best\b/i,
+  /^top\s+\d+/i,
+  /\b(movies?|films?|lists?|reddit|letterboxd|thread|megathread|recommendations?|suggestions?|comfort|cozy|sleep|nap)\b/i,
+];
+
+function isPlausibleMovieTitle(title) {
+  const trimmed = title.trim();
+  if (trimmed.length < 2 || trimmed.length > 60) return false;
+  const words = trimmed.split(/\s+/);
+  if (words.length > 8) return false;
+  if (NOISE_TITLE_PATTERNS.some((pattern) => pattern.test(trimmed))) return false;
+  return /[A-Za-z]/.test(trimmed);
+}
+
+function extractLetterboxdFilm(item) {
+  if (!item.url || !/https?:\/\/(?:www\.)?letterboxd\.com\/film\/([a-z0-9-]+)\/?/i.test(item.url)) {
+    return null;
+  }
+  const titleMatch = item.title.match(/^(.+?)\s*\((\d{4})\)/);
+  if (!titleMatch) return null;
+  const title = titleMatch[1].replace(/^['"“”]+|['"“”]+$/g, '').trim();
+  const year = Number(titleMatch[2]);
+  if (!Number.isInteger(year) || year < NEW_RELEASE_MIN_YEAR || year > CURRENT_YEAR + 1) return null;
+  if (!isPlausibleMovieTitle(title)) return null;
+  return { title, year };
+}
+
+function extractInlineTitleYears(text) {
+  const found = [];
+  const pattern = /(?:^|[\s,;:(\-"“‘])([A-Z0-9][A-Za-z0-9'’:&\-]+(?:\s+(?:[A-Z0-9][A-Za-z0-9'’:&\-]*|of|the|and|in|on|at|to|for|a|an|by|with|from|into|is|are)){0,6})\s*\((202[4-9]|203\d)\)/g;
+  let match;
+  while ((match = pattern.exec(text)) !== null) {
+    const title = match[1].replace(/^['"“”\-:]+|['"“”\-:]+$/g, '').trim();
+    const year = Number(match[2]);
+    if (year >= NEW_RELEASE_MIN_YEAR && year <= CURRENT_YEAR + 1 && isPlausibleMovieTitle(title)) {
+      found.push({ title, year });
+    }
+  }
+  return found;
+}
+
+const poolNormalized = new Set(CANDIDATE_POOL.map((c) => normalize(c.title)));
+const dynamicScores = new Map();
+
+function recordDynamicCandidate(title, year, item) {
+  const key = normalize(title);
+  if (!key || existingNormalized.has(key) || poolNormalized.has(key)) return;
+  const existing = dynamicScores.get(key) ?? {
+    title,
+    year,
+    hits: 0,
+    labels: new Set(),
+    sources: [],
+  };
+  existing.hits += 1;
+  existing.labels.add(item.label);
+  if (item.url && !existing.sources.includes(item.url) && existing.sources.length < 2) {
+    existing.sources.push(item.url);
+  }
+  dynamicScores.set(key, existing);
+}
+
+for (const item of results) {
+  const lb = extractLetterboxdFilm(item);
+  if (lb) {
+    recordDynamicCandidate(lb.title, lb.year, item);
+  }
+  const seenInItem = new Set(lb ? [normalize(lb.title)] : []);
+  const text = `${item.title}\n${item.description}`;
+  for (const extracted of extractInlineTitleYears(text)) {
+    const key = normalize(extracted.title);
+    if (seenInItem.has(key)) continue;
+    seenInItem.add(key);
+    recordDynamicCandidate(extracted.title, extracted.year, item);
+  }
+}
+
+const topDynamic = [...dynamicScores.values()]
+  .sort((a, b) => b.hits - a.hits || b.year - a.year || a.title.localeCompare(b.title))
+  .slice(0, 5);
+
 const top = [...scores.values()]
   .sort((a, b) => b.hits - a.hits || a.candidate.title.localeCompare(b.candidate.title))
   .slice(0, 5);
@@ -152,9 +245,9 @@ const lines = [
 ];
 
 if (top.length === 0) {
-  lines.push('No new high-signal candidates surfaced this month beyond titles already in `public/movies.json`.');
+  lines.push('No curated-pool candidates surfaced this month beyond titles already in `public/movies.json`.');
 } else {
-  lines.push('### Top candidate additions', '');
+  lines.push('### Top curated-pool candidate additions', '');
   top.forEach((entry, idx) => {
     const { candidate, hits, labels, sources } = entry;
     lines.push(
@@ -162,6 +255,20 @@ if (top.length === 0) {
     );
     if (sources.length) {
       lines.push(`   - Sources: ${sources.join(' · ')}`);
+    }
+  });
+}
+
+lines.push('', `### Emerging / new release candidates (${NEW_RELEASE_MIN_YEAR}+)`, '');
+if (topDynamic.length === 0) {
+  lines.push(`No brand-new (${NEW_RELEASE_MIN_YEAR}+) titles surfaced in this month's threads.`);
+} else {
+  topDynamic.forEach((entry, idx) => {
+    lines.push(
+      `${idx + 1}. **${entry.title} (${entry.year})** — ${entry.hits} recent ${entry.hits === 1 ? 'mention' : 'mentions'} (${[...entry.labels].join(', ')})`,
+    );
+    if (entry.sources.length) {
+      lines.push(`   - Sources: ${entry.sources.join(' · ')}`);
     }
   });
 }
