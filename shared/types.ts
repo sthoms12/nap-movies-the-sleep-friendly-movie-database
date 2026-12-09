@@ -9,6 +9,7 @@ export interface Movie {
   napIndex: number;
   tags: string[];
   streaming?: string[];
+  appleTvId?: string;
   community?: {
     communityScore: number;
     comfortPicks: number;

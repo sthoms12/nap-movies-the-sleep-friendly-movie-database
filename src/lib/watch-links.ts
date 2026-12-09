@@ -57,10 +57,19 @@ export function getAmazonPrimeTrialUrl(): string {
 }
 
 export function getAppleTvWatchUrl(movie: Movie): string {
-  const params = new URLSearchParams({
-    term: cleanSearchTitle(movie.title),
-  });
   const token = readAppleAffiliateToken();
+  if (movie.appleTvId) {
+    const params = new URLSearchParams();
+    if (token) {
+      params.set('at', token);
+    }
+    const query = params.toString();
+    const base = `https://tv.apple.com/us/movie/${encodeURIComponent(movie.appleTvId)}`;
+    return query ? `${base}?${query}` : base;
+  }
+  const params = new URLSearchParams({
+    term: `${cleanSearchTitle(movie.title)} ${movie.year}`,
+  });
   if (token) {
     params.set('at', token);
   }

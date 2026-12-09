@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { VoteBar } from '@/components/VoteBar';
 import { guides } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
+import { trackWatchLinkClick } from '@/lib/analytics';
 import { recordNightlyPick } from '@/lib/last-pick';
 import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
 import {
@@ -149,7 +150,10 @@ export function MoviePage({ movie }: { movie: Movie }) {
             href={getAmazonWatchUrl(movie)}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            onClick={() => recordNightlyPick(movie.id)}
+            onClick={() => {
+              recordNightlyPick(movie.id);
+              trackWatchLinkClick(movie.id, 'prime');
+            }}
             className="inline-flex min-h-[40px] items-center gap-1.5 border border-retro-accent/50 bg-retro-accent/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-retro-accent transition-colors hover:bg-retro-accent/20 hover:text-white"
           >
             <Play className="h-3.5 w-3.5" /> Watch on Prime
@@ -158,7 +162,10 @@ export function MoviePage({ movie }: { movie: Movie }) {
             href={getAppleTvWatchUrl(movie)}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            onClick={() => recordNightlyPick(movie.id)}
+            onClick={() => {
+              recordNightlyPick(movie.id);
+              trackWatchLinkClick(movie.id, 'apple_tv');
+            }}
             className="inline-flex min-h-[40px] items-center gap-1.5 border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-primary transition-colors hover:bg-primary/20 hover:text-white"
           >
             <Play className="h-3.5 w-3.5" /> Rent on Apple TV
@@ -167,6 +174,7 @@ export function MoviePage({ movie }: { movie: Movie }) {
             href={getAmazonPhysicalUrl(movie)}
             target="_blank"
             rel="noopener noreferrer sponsored"
+            onClick={() => trackWatchLinkClick(movie.id, 'bluray')}
             className="inline-flex min-h-[40px] items-center gap-1.5 border border-white/20 bg-black/20 px-4 py-2 text-xs font-black uppercase tracking-wider text-retro-text transition-colors hover:border-retro-accent/60 hover:text-retro-accent"
           >
             <Disc3 className="h-3.5 w-3.5" /> Own on Blu-ray / 4K
@@ -187,6 +195,7 @@ export function MoviePage({ movie }: { movie: Movie }) {
             href={getAmazonPrimeTrialUrl()}
             target="_blank"
             rel="noopener noreferrer sponsored"
+            onClick={() => trackWatchLinkClick(movie.id, 'prime_trial')}
             className="font-bold text-retro-accent underline underline-offset-4 hover:text-white"
           >
             Try Amazon Prime free for 30 days
