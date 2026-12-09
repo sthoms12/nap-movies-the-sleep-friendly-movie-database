@@ -1,9 +1,9 @@
-name: Weekly Consensus Sync
+name: Weekly Streaming Sync
 
 on:
   schedule:
-    # Runs every Sunday at 06:00 UTC
-    - cron: '0 6 * * 0'
+    # Runs every Sunday at 07:00 UTC (1 hour after Weekly Consensus Sync)
+    - cron: '0 7 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -19,10 +19,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Sync weekly community consensus signals
-        run: npm run sync-consensus
+      - name: Sync US streaming providers via TMDB
+        run: npm run sync-streaming
         env:
-          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          TMDB_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
       - name: Validate updated movie catalog
         run: npm run validate-movies
       - name: Commit changes if catalog updated
@@ -35,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/movies.json
-          git commit -m "chore: weekly community consensus sync"
+          git commit -m "chore: weekly US streaming provider sync"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Build and deploy updated catalog
