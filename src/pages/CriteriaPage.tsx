@@ -109,7 +109,7 @@ export function CriteriaPage() {
                 &ldquo;A practical framework for choosing a familiar quiet-night rewatch.&rdquo;
               </p>
               <p className="text-muted-foreground text-xs leading-relaxed max-w-xl italic">
-                Every film in the active archive must pass all four hard disqualifiers and score at least 8 out of 10 across the ten quiet-night criteria below.
+                Every film in the active archive receives a single overall Nap Index score of 8 or higher, weighing familiarity, pacing, sound, visual stillness, atmosphere, runtime, and rewatch comfort.
               </p>
             </div>
           </header>
@@ -118,17 +118,20 @@ export function CriteriaPage() {
             <div className="bg-card/30 border border-border p-6 md:p-8 mb-10 space-y-6">
               <div className="flex items-center gap-3 text-primary">
                 <Calculator className="w-6 h-6" />
-                <h2 className="text-xl font-black uppercase tracking-[0.2em]">Qualification Gate &amp; Scoring Rubric</h2>
+                <h2 className="text-xl font-black uppercase tracking-[0.2em]">Editorial Guidance &amp; Score Tiers</h2>
               </div>
               <p className="text-sm leading-6 text-retro-text">
-                Community votes, comfort picks, and monthly candidate digests will help refine scores and inform editorial review, but published rankings change only after owner approval against this checklist. NapMovies provides entertainment recommendations, not medical or sleep advice.
+                Each title receives a single overall editorial score rather than separate sub-scores. Community votes, comfort picks, and monthly candidate digests will help refine scores and inform editorial review, but published rankings change only after owner approval. NapMovies provides entertainment recommendations, not medical or sleep advice.
               </p>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="border border-retro-danger/30 bg-black/40 p-5 space-y-2">
                   <div className="text-xs font-black uppercase tracking-widest text-retro-danger">
-                    Hard Disqualifiers (Automatic Reject)
+                    What We Generally Avoid (Soft Guidance)
                   </div>
+                  <p className="text-xs leading-5 text-retro-text/85">
+                    We favor films with steady sound and few sudden scenes, though individual archive titles can still include brief intense moments:
+                  </p>
                   <ul className="space-y-1.5 text-xs leading-5 text-retro-text">
                     <li>• Sudden jump scares or horror-style audio stingers</li>
                     <li>• Frequent jarring volume spikes (explosions, screaming)</li>
@@ -142,9 +145,9 @@ export function CriteriaPage() {
                     Score Tiers (Active Archive: 8–10)
                   </div>
                   <ul className="space-y-1.5 text-xs leading-5 text-retro-text">
-                    <li><span className="font-black text-white">8/10 — Qualified Comfort Pick:</span> Passes all disqualifiers and hits 8 of 10 criteria (usually shorter runtime or slightly higher dialogue/energy).</li>
-                    <li><span className="font-black text-white">9/10 — Benchmark Nap Movie:</span> Meets 9 of 10 criteria, typically 2h+ runtime with sustained atmosphere, steady pacing, and high rewatch familiarity.</li>
-                    <li><span className="font-black text-white">10/10 — Reserved:</span> Unanimous near-zero stimulation across every scene (currently unassigned).</li>
+                    <li><span className="font-black text-white">8/10 — Strong Comfort Pick:</span> Single overall editorial score for steady quiet-night rewatches (often shorter runtime or slightly higher dialogue/energy).</li>
+                    <li><span className="font-black text-white">9/10 — Benchmark Nap Movie:</span> Single overall editorial score for standout comfort rewatches, typically with longer runtime, sustained atmosphere, steady pacing, and high rewatch familiarity.</li>
+                    <li><span className="font-black text-white">10/10 — Reserved:</span> Reserved for a rare unanimous benchmark pick (currently unassigned).</li>
                   </ul>
                 </div>
               </div>
