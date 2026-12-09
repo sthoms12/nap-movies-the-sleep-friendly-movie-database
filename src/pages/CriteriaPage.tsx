@@ -121,7 +121,7 @@ export function CriteriaPage() {
                 <h2 className="text-xl font-black uppercase tracking-[0.2em]">Qualification Gate &amp; Scoring Rubric</h2>
               </div>
               <p className="text-sm leading-6 text-retro-text">
-                Community votes, comfort picks, and monthly candidate digests inform editorial review, but published rankings change only after owner approval against this checklist. NapMovies provides entertainment recommendations, not medical or sleep advice.
+                Community votes, comfort picks, and monthly candidate digests will help refine scores and inform editorial review, but published rankings change only after owner approval against this checklist. NapMovies provides entertainment recommendations, not medical or sleep advice.
               </p>
 
               <div className="grid gap-4 md:grid-cols-2">
