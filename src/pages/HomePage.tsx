@@ -240,7 +240,7 @@ export function HomePage() {
                   type="search"
                   value={query}
                   onChange={(event) => updateFilters(event.target.value, activeTag, false)}
-                  placeholder="Search title, year, or vibe"
+                  placeholder="Search title, year, vibe"
                   className="h-11 w-full border border-retro-muted/40 bg-retro-bg px-3 text-sm text-retro-text outline-none placeholder:text-retro-text/60 focus:border-retro-accent focus-visible:ring-2 focus-visible:ring-retro-accent sm:flex-1"
                 />
                 <button

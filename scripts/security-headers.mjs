@@ -65,7 +65,7 @@ export function writeSecurityHeaders(distDir) {
   const policy = contentSecurityPolicy([...scriptHashes].sort(), [...styleHashes].sort());
   const lines = [
     '/*',
-    `  Content-Security-Policy-Report-Only: ${policy}`,
+    `  Content-Security-Policy: ${policy}`,
     '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
@@ -96,7 +96,7 @@ export function assertBuildOutputClean(distDir) {
   if (!fs.existsSync(headersPath)) throw new Error('dist/_headers is missing');
   const headers = fs.readFileSync(headersPath, 'utf8');
   const required = [
-    'Content-Security-Policy-Report-Only:',
+    'Content-Security-Policy:',
     'Strict-Transport-Security: max-age=31536000; includeSubDomains',
     "frame-ancestors 'none'",
     "object-src 'none'",
