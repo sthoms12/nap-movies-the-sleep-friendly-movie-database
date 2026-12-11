@@ -32,8 +32,8 @@ export function SiteFooter() {
         </p>
         <p className="px-3 pb-3 text-center text-xs leading-5 text-retro-text">
           A free, independent project provided as is.{' '}
-          <a href="/privacy/" className="text-retro-accent underline underline-offset-4">Privacy</a>{' · '}
-          <a href="/terms/" className="text-retro-accent underline underline-offset-4">Terms</a>
+          <a href="/privacy/" className="inline-flex min-h-[24px] items-center py-1 text-retro-accent underline underline-offset-4">Privacy</a>{' · '}
+          <a href="/terms/" className="inline-flex min-h-[24px] items-center py-1 text-retro-accent underline underline-offset-4">Terms</a>
         </p>
       </div>
     </footer>

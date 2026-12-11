@@ -13,6 +13,7 @@
     "run_worker_first": [
       "/",
       "/api/*",
+      "/_a/*",
       "/criteria/*",
       "/movies-to-fall-asleep-to/*",
       "/quiet-movies-for-bedtime/*",
@@ -24,6 +25,12 @@
       "/movies/*"
     ]
   },
+  "services": [
+    {
+      "binding": "ANALYTICS",
+      "service": "glass-portfolio"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "VOTES_DB",

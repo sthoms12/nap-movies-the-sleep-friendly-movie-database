@@ -232,7 +232,7 @@ export function HomePage() {
                     catalogRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }
                 }}
-                className="flex gap-2 pt-1"
+                className="flex flex-col gap-2 pt-1 sm:flex-row"
               >
                 <label htmlFor="hero-search" className="sr-only">Search movies by title, year, or sleep vibe</label>
                 <input
@@ -240,12 +240,12 @@ export function HomePage() {
                   type="search"
                   value={query}
                   onChange={(event) => updateFilters(event.target.value, activeTag, false)}
-                  placeholder="Search title, year, or vibe (e.g. Quiet, Rain)..."
-                  className="h-11 flex-1 border border-retro-muted/40 bg-retro-bg px-3 text-sm text-retro-text outline-none placeholder:text-retro-text/60 focus:border-retro-accent focus-visible:ring-2 focus-visible:ring-retro-accent"
+                  placeholder="Search title, year, or vibe"
+                  className="h-11 w-full border border-retro-muted/40 bg-retro-bg px-3 text-sm text-retro-text outline-none placeholder:text-retro-text/60 focus:border-retro-accent focus-visible:ring-2 focus-visible:ring-retro-accent sm:flex-1"
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-11 items-center border border-retro-accent/40 bg-retro-accent/10 px-3 text-xs font-black uppercase tracking-wider text-retro-accent hover:bg-retro-accent/20"
+                  className="inline-flex h-11 items-center justify-center border border-retro-accent/40 bg-retro-accent/10 px-3 text-xs font-black uppercase tracking-wider text-retro-accent hover:bg-retro-accent/20"
                 >
                   View ({visibleMovies.length})
                 </button>
@@ -273,7 +273,7 @@ export function HomePage() {
                   onClick={() => updateFilters(query, null, true)}
                   className={`inline-flex min-h-[36px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
                     activeTag === null
-                      ? 'border-retro-accent bg-retro-accent/15 text-retro-accent'
+                      ? 'border-retro-accent bg-retro-accent/15 text-blue-300'
                       : 'border-white/20 text-retro-text hover:border-retro-accent/50'
                   }`}
                 >
@@ -291,7 +291,7 @@ export function HomePage() {
                       variant="outline"
                       className={`h-8 rounded-none px-2.5 py-0 text-xs uppercase transition-colors ${
                         activeTag === tag
-                          ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                          ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                           : 'border-white/20 text-retro-text hover:border-retro-accent/60'
                       }`}
                     >
@@ -419,7 +419,7 @@ export function HomePage() {
                   onClick={() => updateFilters(query, null, false)}
                   className={`inline-flex min-h-[36px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
                     activeTag === null
-                      ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                      ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                       : 'border-white/20 text-retro-text hover:border-retro-accent/50'
                   }`}
                 >
@@ -433,7 +433,7 @@ export function HomePage() {
                     onClick={() => handleTagToggle(tag, false)}
                     className={`inline-flex min-h-[36px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
                       activeTag === tag
-                        ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                        ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                         : 'border-white/20 text-retro-text hover:border-retro-accent/50'
                     }`}
                   >
@@ -454,7 +454,7 @@ export function HomePage() {
                   onClick={() => updateFilters(query, activeTag, false, null)}
                   className={`inline-flex min-h-[34px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
                     activeService === null
-                      ? 'border-primary bg-primary/20 text-primary'
+                      ? 'border-primary bg-primary/20 text-blue-300'
                       : 'border-white/20 text-retro-text hover:border-primary/50'
                   }`}
                 >
@@ -468,7 +468,7 @@ export function HomePage() {
                     onClick={() => handleServiceToggle(service, false)}
                     className={`inline-flex min-h-[34px] items-center border px-2.5 py-1 text-xs font-black uppercase tracking-wider transition-colors ${
                       activeService === service
-                        ? 'border-primary bg-primary/20 text-primary'
+                        ? 'border-primary bg-primary/20 text-blue-300'
                         : 'border-white/20 text-retro-text hover:border-primary/50'
                     }`}
                   >

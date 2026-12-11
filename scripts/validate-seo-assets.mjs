@@ -162,7 +162,7 @@ for (const { route, query, h1 } of collectionChecks) {
 }
 
 const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
-for (const route of routes) {
+for (const route of [...routes, '/privacy/', '/terms/']) {
   if (!sitemap.includes(`https://napmovies.app${route}`)) errors.push(`sitemap missing ${route}`);
 }
 for (const artifact of ['robots.txt', 'sitemap.xml', 'llms.txt']) {

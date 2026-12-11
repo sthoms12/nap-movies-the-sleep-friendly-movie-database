@@ -33,7 +33,7 @@ function inlineHashes(html) {
 }
 
 export function contentSecurityPolicy(scriptHashes, styleHashes) {
-  const scriptSrc = ["'self'", 'https://static.cloudflareinsights.com', ...scriptHashes, 'https://glass-portfolio.sthoms105.workers.dev'].join(' ');
+  const scriptSrc = ["'self'", 'https://static.cloudflareinsights.com', ...scriptHashes].join(' ');
   const styleSrc = ["'self'", ...styleHashes].join(' ');
   return [
     "default-src 'self'",
@@ -43,7 +43,7 @@ export function contentSecurityPolicy(scriptHashes, styleHashes) {
     "style-src-attr 'none'",
     "img-src 'self'",
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com https://glass-portfolio.sthoms105.workers.dev",
+    "connect-src 'self' https://cloudflareinsights.com",
     "object-src 'none'",
     "base-uri 'self'",
     "frame-ancestors 'none'",
@@ -65,7 +65,7 @@ export function writeSecurityHeaders(distDir) {
   const policy = contentSecurityPolicy([...scriptHashes].sort(), [...styleHashes].sort());
   const lines = [
     '/*',
-    `  Content-Security-Policy: ${policy}`,
+    `  Content-Security-Policy-Report-Only: ${policy}`,
     '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
@@ -82,7 +82,7 @@ export function writeSecurityHeaders(distDir) {
 }
 
 export function assertBuildOutputClean(distDir) {
-  const blocked = [`zo${'computer'}`, `zo${'wa'}`];
+  const blocked = [`zo${'computer'}`, `zo${'wa'}`, 'workers.dev'];
   const hits = [];
   for (const file of walk(distDir, () => true)) {
     const lower = fs.readFileSync(file).toString('latin1').toLowerCase();
@@ -96,7 +96,7 @@ export function assertBuildOutputClean(distDir) {
   if (!fs.existsSync(headersPath)) throw new Error('dist/_headers is missing');
   const headers = fs.readFileSync(headersPath, 'utf8');
   const required = [
-    'Content-Security-Policy:',
+    'Content-Security-Policy-Report-Only:',
     'Strict-Transport-Security: max-age=31536000; includeSubDomains',
     "frame-ancestors 'none'",
     "object-src 'none'",

@@ -199,9 +199,22 @@ async function handleTopVotesApi(request, env) {
   );
 }
 
+async function handleAnalyticsProxy(request, env, url) {
+  if (!env.ANALYTICS) {
+    return new Response(null, { status: 204 });
+  }
+  const upstreamPath = url.pathname.slice(3) || "/";
+  const upstreamUrl = new URL(upstreamPath + url.search, url.origin);
+  return env.ANALYTICS.fetch(new Request(upstreamUrl, request));
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/_a/")) {
+      return handleAnalyticsProxy(request, env, url);
+    }
 
     if (url.pathname === "/api/votes/top" || url.pathname === "/api/votes/top/") {
       return handleTopVotesApi(request, env);

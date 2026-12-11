@@ -231,7 +231,7 @@ export function TonightMatcher({
             className={cn(
               'inline-flex min-h-[36px] items-center gap-1.5 border px-3 py-1 text-xs font-black uppercase tracking-wider transition-colors',
               hideSeen
-                ? 'border-retro-accent bg-retro-accent/15 text-retro-accent'
+                ? 'border-retro-accent bg-retro-accent/15 text-blue-300'
                 : 'border-white/20 text-retro-text hover:border-retro-accent/50',
             )}
           >
@@ -263,7 +263,7 @@ export function TonightMatcher({
                 className={cn(
                   'inline-flex min-h-[38px] items-center border px-3 py-1.5 text-xs font-black uppercase tracking-wider transition-colors',
                   vibeId === option.id
-                    ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                    ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                     : 'border-white/20 bg-black/20 text-retro-text hover:border-retro-accent/60 hover:text-white',
                 )}
               >
@@ -285,7 +285,7 @@ export function TonightMatcher({
                 className={cn(
                   'inline-flex min-h-[38px] items-center border px-3 py-1.5 text-xs font-black uppercase tracking-wider transition-colors',
                   runtimeId === option.id
-                    ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                    ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                     : 'border-white/20 bg-black/20 text-retro-text hover:border-retro-accent/60 hover:text-white',
                 )}
               >
@@ -306,7 +306,7 @@ export function TonightMatcher({
                 className={cn(
                   'inline-flex min-h-[38px] items-center border px-3 py-1.5 text-xs font-black uppercase tracking-wider transition-colors',
                   service === null
-                    ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                    ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                     : 'border-white/20 bg-black/20 text-retro-text hover:border-retro-accent/60 hover:text-white',
                 )}
               >
@@ -321,7 +321,7 @@ export function TonightMatcher({
                   className={cn(
                     'inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-black uppercase tracking-wider transition-colors',
                     service === item
-                      ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                      ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                       : 'border-white/20 bg-black/20 text-retro-text hover:border-retro-accent/60 hover:text-white',
                   )}
                 >

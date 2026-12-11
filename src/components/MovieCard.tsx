@@ -97,7 +97,7 @@ export function MovieCard({
                     className={cn(
                       'inline-flex min-h-[36px] items-center border px-3 py-1 text-xs font-black uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-retro-accent',
                       isSelected
-                        ? 'border-retro-accent bg-retro-accent/20 text-retro-accent'
+                        ? 'border-retro-accent bg-retro-accent/20 text-blue-300'
                         : 'border-retro-muted/40 bg-black/20 text-retro-text/90 hover:border-retro-accent/60 hover:text-retro-accent',
                     )}
                   >
@@ -133,7 +133,7 @@ export function MovieCard({
                       className={cn(
                         'inline-flex min-h-[32px] items-center border px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-retro-accent',
                         isSelected
-                          ? 'border-primary bg-primary/20 text-primary'
+                          ? 'border-primary bg-primary/20 text-blue-300'
                           : 'border-primary/30 bg-primary/5 text-primary/90 hover:border-primary hover:bg-primary/15',
                       )}
                     >
