@@ -15,6 +15,25 @@ const routes = [
 ];
 const distDir = path.resolve('dist');
 const errors = [];
+const isCi = process.env.CI === 'true';
+const associateTag = (process.env.VITE_AMAZON_ASSOCIATE_TAG ?? '').trim();
+if (isCi && !associateTag) {
+  throw new Error(
+    'CI build requires VITE_AMAZON_ASSOCIATE_TAG to be set and non-blank. Set the VITE_AMAZON_ASSOCIATE_TAG Actions secret before deploying.',
+  );
+}
+const requireAmazonTag = isCi || associateTag.length > 0;
+
+function checkAmazonAffiliateTags(route, html) {
+  if (!requireAmazonTag) return;
+  for (const match of html.matchAll(/href="(https:\/\/www\.amazon\.com\/[^"]+)"/gi)) {
+    const href = match[1];
+    if (!/[?&](?:amp;)?tag=[^&"']+/.test(href)) {
+      errors.push(`${route} has Amazon link missing affiliate tag: ${href}`);
+    }
+  }
+}
+
 // Attribution is the NapMovies Organization only; no personal names or profiles.
 const forbiddenAttribution = [/steve[\s-]thoms/i, /thomstech12/i];
 
@@ -25,6 +44,7 @@ function jsonLdBlocks(html) {
 for (const route of routes) {
   const file = route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, route, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
+  checkAmazonAffiliateTags(route, html);
   const canonical = `https://napmovies.app${route}`;
   for (const required of [`<link rel="canonical" href="${canonical}"`, '<meta name="description"', 'application/ld+json', '<h1']) {
     if (!html.includes(required)) errors.push(`${route} missing ${required}`);
@@ -204,6 +224,7 @@ for (const movie of movies) {
     continue;
   }
   const html = fs.readFileSync(htmlPath, 'utf8');
+  checkAmazonAffiliateTags(route, html);
   const canonical = `https://napmovies.app${route}`;
   for (const required of [`<link rel="canonical" href="${canonical}"`, '<meta name="description"', '"@type":"Movie"', '"@type":"FAQPage"', '<h1']) {
     if (!html.includes(required)) errors.push(`${route} missing ${required}`);
