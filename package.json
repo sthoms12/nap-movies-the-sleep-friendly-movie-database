@@ -17,6 +17,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
+    "@submitator/badges": "^1.0.0",
     "lucide-react": "^0.525.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -39,9 +40,9 @@
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "typescript": "5.8",
-    "zod": "^4.0.5",
     "typescript-eslint": "^8.26.1",
     "vite": "^6.3.1",
-    "wrangler": "^4.107.0"
+    "wrangler": "^4.107.0",
+    "zod": "^4.0.5"
   }
 }

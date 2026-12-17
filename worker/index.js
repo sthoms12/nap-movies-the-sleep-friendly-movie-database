@@ -8,6 +8,10 @@
 // on HTML responses. All other paths pass straight through to the
 // static assets. Pattern follows Root Cause Casebook / SolveStack.
 
+import { fetchWall, wallToHtml } from "@submitator/badges";
+
+const SUBMITATOR_PROJECT_ID = "c6c4bbbd-955f-4cee-8b4d-2a8e624564fe";
+
 const markdownRoutes = new Set([
   "/",
   "/criteria/",
@@ -250,6 +254,40 @@ export default {
         );
         return new Response(markdownResponse.body, { status: 200, headers });
       }
+    }
+
+    if (route === "/") {
+      const assetRequest =
+        request.method === "GET" || request.method === "HEAD"
+          ? new Request(url.toString(), { method: request.method })
+          : request;
+      const htmlResponse = await env.ASSETS.fetch(assetRequest);
+      if (htmlResponse.status !== 200) return htmlResponse;
+
+      const withDiscovery = withDiscoveryHeaders(htmlResponse, canonicalUrl);
+      const headers = new Headers(withDiscovery.headers);
+      headers.set("Cache-Control", "public, max-age=0, s-maxage=60, must-revalidate");
+      headers.delete("ETag");
+
+      const baseResponse = new Response(withDiscovery.body, {
+        status: withDiscovery.status,
+        statusText: withDiscovery.statusText,
+        headers,
+      });
+
+      if (request.method === "HEAD") return baseResponse;
+
+      const wall = await fetchWall({ project: SUBMITATOR_PROJECT_ID });
+      const badgesHtml = wallToHtml(wall);
+      if (!badgesHtml) return baseResponse;
+
+      return new HTMLRewriter()
+        .on("#submitator-badges-slot", {
+          element(element) {
+            element.setInnerContent(badgesHtml, { html: true });
+          },
+        })
+        .transform(baseResponse);
     }
 
     const htmlResponse = await env.ASSETS.fetch(request);

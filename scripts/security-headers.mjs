@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { CSS as SUBMITATOR_CSS } from '@submitator/badges';
 
 const MAX_HEADER_LINE = 2000;
 
@@ -40,8 +41,8 @@ export function contentSecurityPolicy(scriptHashes, styleHashes) {
     `script-src ${scriptSrc}`,
     "script-src-attr 'none'",
     `style-src ${styleSrc}`,
-    "style-src-attr 'none'",
-    "img-src 'self'",
+    "style-src-attr 'unsafe-inline'",
+    "img-src 'self' https:",
     "font-src 'self'",
     "connect-src 'self' https://cloudflareinsights.com",
     "object-src 'none'",
@@ -55,7 +56,7 @@ export function contentSecurityPolicy(scriptHashes, styleHashes) {
 
 export function writeSecurityHeaders(distDir) {
   const scriptHashes = new Set();
-  const styleHashes = new Set();
+  const styleHashes = new Set([sha256Source(SUBMITATOR_CSS)]);
   for (const file of walk(distDir, (filePath) => filePath.endsWith('.html'))) {
     const html = fs.readFileSync(file, 'utf8');
     const found = inlineHashes(html);

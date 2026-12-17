@@ -70,6 +70,9 @@
     display: none;
     animation: none;
   }
+  #submitator-badges-slot .sbm-wall-row .sbm-wall-list {
+    justify-content: center;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

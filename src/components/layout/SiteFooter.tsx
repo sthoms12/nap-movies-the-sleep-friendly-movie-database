@@ -8,8 +8,19 @@ const siteLinks = [
   { to: '/criteria/', label: 'Methodology' },
 ];
 
+let cachedBadgesHtml: string | null = null;
+
+function getInitialBadgesHtml(): string {
+  if (typeof document === 'undefined') return '';
+  if (cachedBadgesHtml === null) {
+    cachedBadgesHtml = document.getElementById('submitator-badges-slot')?.innerHTML ?? '';
+  }
+  return cachedBadgesHtml;
+}
+
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const initialBadgesHtml = getInitialBadgesHtml();
 
   return (
     <footer className="mt-16 border-t border-border bg-card/30">
@@ -35,6 +46,12 @@ export function SiteFooter() {
           <a href="/privacy/" className="inline-flex min-h-[24px] items-center py-1 text-retro-accent underline underline-offset-4">Privacy</a>{' · '}
           <a href="/terms/" className="inline-flex min-h-[24px] items-center py-1 text-retro-accent underline underline-offset-4">Terms</a>
         </p>
+        <div
+          id="submitator-badges-slot"
+          className="pt-2 pb-1 empty:hidden"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: initialBadgesHtml }}
+        />
       </div>
     </footer>
   );
