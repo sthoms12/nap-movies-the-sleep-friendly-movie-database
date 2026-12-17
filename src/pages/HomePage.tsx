@@ -214,6 +214,22 @@ export function HomePage() {
             <p className="mx-auto max-w-2xl text-sm font-bold leading-relaxed text-retro-text md:text-base">
               NapMovies is a ranked archive of nap movies — familiar rewatches, steady pacing, and quiet-night comfort picks.
             </p>
+            <div className="flex justify-center">
+              <a
+                href="https://twelve.tools"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center rounded border border-border/70 bg-black/20 px-2.5 py-1 transition-colors hover:border-retro-accent/50"
+              >
+                <img
+                  src="https://twelve.tools/badge0-white.svg"
+                  alt="Featured on Twelve Tools"
+                  width={144}
+                  height={38}
+                  className="h-7 w-auto"
+                />
+              </a>
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-3 border border-border bg-black/20 p-5">
