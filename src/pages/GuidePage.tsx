@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ChevronRight, Moon, ShieldCheck } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
+import { QuietNightEssentials } from '@/components/QuietNightEssentials';
 import { guides, type GuideDefinition, type GuideLink } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
 import { movieDistinctiveTags, moviePath } from '@/lib/movie-slug';
@@ -126,6 +127,7 @@ export function GuidePage({ guide }: { guide: GuideDefinition }) {
           </>
         )}
       </section>
+      {guide.hideEssentials ? null : <QuietNightEssentials className="mb-16" />}
       {guide.questionsFirst ? null : <GuideQuestions guide={guide} />}
       <section className="grid gap-4 border-t border-border pt-6 md:grid-cols-2">
         <Link to="/" className="tap-target justify-start border border-border bg-black/20 text-xs font-black uppercase tracking-widest text-retro-text hover:border-retro-accent/40 hover:text-retro-accent">View the full ranked archive</Link>
