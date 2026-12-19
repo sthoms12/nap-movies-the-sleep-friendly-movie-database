@@ -278,8 +278,9 @@ export default {
       if (request.method === "HEAD") return baseResponse;
 
       const wall = await fetchWall({ project: SUBMITATOR_PROJECT_ID });
-      const badgesHtml = wallToHtml(wall);
-      if (!badgesHtml) return baseResponse;
+      const rawBadgesHtml = wallToHtml(wall);
+      if (!rawBadgesHtml) return baseResponse;
+      const badgesHtml = rawBadgesHtml.replace(/\bsrc=(["'])http:\/\//gi, "src=$1https://");
 
       return new HTMLRewriter()
         .on("#submitator-badges-slot", {

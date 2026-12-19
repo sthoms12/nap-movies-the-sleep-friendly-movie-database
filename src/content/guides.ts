@@ -38,6 +38,7 @@ export interface GuideDefinition {
   title: string;
   answer: string;
   introduction: string;
+  quickAnswer?: string;
   selectionNote: string;
   selectionLinks?: GuideLink[];
   lead?: string[];
@@ -54,6 +55,7 @@ export const guides: GuideDefinition[] = [
     title: 'Movies to fall asleep to',
     answer: 'Movies to nap to are usually familiar rewatches with steady pacing, predictable sound, and a mood you already know.',
     introduction: 'This owner-approved shortlist from the NapMovies catalog favors movies you can rejoin after drifting off. Familiar stories, longer runtimes, and consistent atmosphere carry more weight than conventional movie quality.',
+    quickAnswer: 'The best movies to fall asleep to are familiar rewatches with steady pacing and even sound, so nothing jolts you awake. The top Nap Index picks are Harry Potter (complete series), The Lord of the Rings extended trilogy, The Hobbit trilogy, Interstellar and Moneyball, each rated 9/10. Long runtimes help: you can drift off and pick up the story again tomorrow.',
     selectionNote: 'Start with something you already know. Familiarity is personal, so a lower-ranked favorite may work better for your quiet night than the highest-scoring unfamiliar title.',
     lead: [
       `Harry Potter (Complete Film Series) (2001), Nap Index 9/10. Familiar wizarding world, gentle scoring, and a ${formatCollectionRuntime('01')} total runtime across eight films make it an easy rewatch to drift off to.`,
@@ -63,6 +65,17 @@ export const guides: GuideDefinition[] = [
     ],
     movieIds: ['01', '02', '05', '06', '08', '15', '24', '25', '26', '33', '34', '36', '37'],
     faq: [
+      { question: 'What should I watch while I fall asleep?', answer: 'A movie you have already seen, with a calm soundtrack and no sudden loud scenes. Rewatches work because your brain does not need to follow the plot. Start with the Nap Index top picks above.' },
+      { question: 'What are some good sleeper movies?', answer: 'Sleeper movies are slow, low-stakes films with soft sound. On NapMovies the highest rated are the Harry Potter series, The Lord of the Rings extended trilogy and A River Runs Through It.' },
+      {
+        question: 'What are good movies to watch before bed?',
+        answer: 'Pick something familiar and visually calm, with dialogue at an even volume. See the quiet bedtime and visually dark lists for lower-key choices.',
+        links: [
+          { phrase: 'quiet bedtime', to: '/quiet-movies-for-bedtime/' },
+          { phrase: 'visually dark', to: '/visually-dark-movies-to-fall-asleep-to/' },
+        ],
+      },
+      { question: 'Are sleepy movies the same as boring movies?', answer: 'No. A good sleepy movie is one you like but know well, so it is calming rather than dull.' },
       { question: 'What makes a movie good to fall asleep to?', answer: 'NapMovies looks for familiar stories, steady pacing, manageable sound changes, visual calm, and enough runtime to avoid choosing another title quickly.' },
       { question: 'Does the highest Nap Index work for everyone?', answer: 'No. The Nap Index is an editorial guide, and your own familiarity with a movie can matter more than its position.' },
       { question: 'Are these sleep recommendations medical advice?', answer: 'No. NapMovies offers entertainment recommendations for quiet-night viewing, not medical or sleep advice.' },
@@ -95,8 +108,8 @@ export const guides: GuideDefinition[] = [
   {
     slug: 'quiet-movies-for-bedtime',
     eyebrow: 'Lower-Key Picks',
-    title: 'Quiet bedtime movies',
-    answer: 'Quiet bedtime movies tend to use still compositions, long scenes, restrained dialogue, or sustained ambient sound instead of constant cuts and abrupt shifts.',
+    title: 'Quiet movies for bedtime',
+    answer: 'Quiet movies for bedtime are films with still shots, soft dialogue and steady ambient sound, so they wind you down instead of waking you up. The top Nap Index quiet picks are Arrival, Moon, Solaris (2002), A Ghost Story and The Tree of Life. Each scores 8/10 or higher on the Nap Index and has long, calm stretches.',
     introduction: 'These official-catalog bedtime movies emphasize stillness, atmosphere, routine, and quieter stretches. Some contain serious themes, so the best choice is a title whose story and sound profile you already know.',
     selectionNote: '“Quiet” describes the overall viewing texture, not a promise that every scene is soft. Check the title first if sudden or intense moments are a concern.',
     lead: [
@@ -107,6 +120,10 @@ export const guides: GuideDefinition[] = [
     ],
     movieIds: ['07', '11', '12', '14', '19', '21', '30', '31', '38', '39', '40', '46'],
     faq: [
+      {
+        question: 'What are good bedtime movies for adults?',
+        answer: 'Quiet, slower films you can half-watch: Arrival, Paterson, Columbus and The Straight Story all score 8/10 on the Nap Index for stillness and calm sound.',
+      },
       {
         question: 'What are the best quiet movies to fall asleep to?',
         answer: 'Dances with Wolves (9/10) and The Tree of Life (9/10) lead this list for hushed soundscapes and long runtimes, while Paterson, Arrival, and A Ghost Story (8/10) keep dialogue and camera movement restrained. For broader familiar favorites, see our main guide to movies to fall asleep to.',

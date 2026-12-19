@@ -85,6 +85,11 @@ export function GuidePage({ guide }: { guide: GuideDefinition }) {
         <h2 id="ranked-picks" className="flex items-center gap-3 border-b border-border pb-4 text-xs font-black uppercase tracking-[0.3em] text-primary">
           <BookOpen className="h-4 w-4" /> Official catalog picks
         </h2>
+        {guide.quickAnswer ? (
+          <p className="border-l-2 border-primary/50 bg-primary/5 px-5 py-4 text-sm leading-7 text-retro-text">
+            <strong className="text-white">Quick answer:</strong> {guide.quickAnswer}
+          </p>
+        ) : null}
         {selectedMovies.length === 0 ? (
           <div className="border border-border bg-black/20 p-6">
             <h3 className="text-lg font-black uppercase tracking-tight text-white">These picks aren’t in this copy</h3>

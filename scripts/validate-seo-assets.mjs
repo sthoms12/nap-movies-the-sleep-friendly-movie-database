@@ -146,7 +146,7 @@ if (!darkMarkdown.toLowerCase().includes(darkQuery)) errors.push('visually dark 
 
 const collectionChecks = [
   { route: '/movies-to-fall-asleep-to/', query: 'movies to fall asleep to', h1: 'movies to fall asleep to' },
-  { route: '/quiet-movies-for-bedtime/', query: 'quiet movies to fall asleep to', h1: 'quiet bedtime movies' },
+  { route: '/quiet-movies-for-bedtime/', query: 'quiet movies for bedtime', h1: 'quiet movies for bedtime' },
   { route: '/low-stimulation-movies/', query: 'low stimulation movies', h1: 'low stimulation movies for adults' },
   { route: '/cozy-movies/', query: 'cozy movies', h1: 'cozy movies' },
   { route: '/relaxing-movies/', query: 'relaxing movies', h1: 'relaxing movies' },
@@ -180,6 +180,12 @@ for (const { route, query, h1 } of collectionChecks) {
 const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 for (const route of [...routes, '/privacy/', '/terms/']) {
   if (!sitemap.includes(`https://napmovies.app${route}`)) errors.push(`sitemap missing ${route}`);
+}
+for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const loc = match[1];
+  if (!loc.startsWith('https://napmovies.app/') || !loc.endsWith('/')) {
+    errors.push(`sitemap loc must be canonical https with trailing slash: ${loc}`);
+  }
 }
 for (const artifact of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
   if (!fs.existsSync(path.join(distDir, artifact))) errors.push(`missing ${artifact}`);

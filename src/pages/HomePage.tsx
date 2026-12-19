@@ -212,7 +212,7 @@ export function HomePage() {
               <span className="text-white">Nap</span><span className="text-primary">Movies</span>
             </h1>
             <p className="mx-auto max-w-2xl text-sm font-bold leading-relaxed text-retro-text md:text-base">
-              NapMovies is a ranked archive of nap movies — familiar rewatches, steady pacing, and quiet-night comfort picks.
+              NapMovies is a free sleepy movie site: a ranked archive of 50 nap movies, familiar rewatches with steady pacing and quiet-night comfort. It does not stream movies; each pick links to where you can watch it.
             </p>
             <div className="flex justify-center">
               <a
