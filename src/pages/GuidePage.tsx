@@ -74,6 +74,11 @@ export function GuidePage({ guide }: { guide: GuideDefinition }) {
           </ul>
         ) : null}
       </header>
+      {guide.questionsFirst && guide.quickAnswer ? (
+        <p className="mb-12 border-l-2 border-primary/50 bg-primary/5 px-5 py-4 text-sm leading-7 text-retro-text">
+          <strong className="text-white">Quick answer:</strong> {guide.quickAnswer}
+        </p>
+      ) : null}
       {guide.questionsFirst ? <GuideQuestions guide={guide} /> : null}
       <aside className="mb-14 border border-retro-accent/20 bg-retro-accent/5 p-5">
         <div className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-retro-accent"><ShieldCheck className="h-4 w-4" /> Selection note</div>
@@ -85,7 +90,7 @@ export function GuidePage({ guide }: { guide: GuideDefinition }) {
         <h2 id="ranked-picks" className="flex items-center gap-3 border-b border-border pb-4 text-xs font-black uppercase tracking-[0.3em] text-primary">
           <BookOpen className="h-4 w-4" /> Official catalog picks
         </h2>
-        {guide.quickAnswer ? (
+        {!guide.questionsFirst && guide.quickAnswer ? (
           <p className="border-l-2 border-primary/50 bg-primary/5 px-5 py-4 text-sm leading-7 text-retro-text">
             <strong className="text-white">Quick answer:</strong> {guide.quickAnswer}
           </p>
