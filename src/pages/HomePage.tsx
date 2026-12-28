@@ -16,7 +16,7 @@ const homeFaqs: Array<[string, string]> = [
   ['How does the Nap Index work?', 'The Nap Index weighs familiarity, pacing, sound, visual stillness, atmosphere, runtime, and rewatch comfort.'],
   ['Can community votes change the official ranking?', 'Community votes will help refine scores, but the public ranking changes only after owner approval.'],
   ['What are nap movies?', 'Nap movies are films people rewatch at night because steady pacing, predictable sound, and familiar stories make them easy movies to nap to. NapMovies ranks these titles with the owner-approved Nap Index, which weighs familiarity, pacing, sound, visual stillness, atmosphere, runtime, and rewatch comfort.'],
-  ['How many movies are in the NapMovies archive?', 'The archive currently ranks 50 owner-approved movies. Community votes will help refine scores, but the public ranking changes only after owner approval.'],
+  ['How many movies are in the NapMovies archive?', 'The archive currently ranks 55 owner-approved movies. Community votes will help refine scores, but the public ranking changes only after owner approval.'],
   ['Does NapMovies stream movies?', 'No. NapMovies is a ranked guide for quiet-night viewing; it does not host or stream any films.'],
   ['What range does the Nap Index use?', 'Scores are shown on a 0–10 scale. Every movie currently in the archive scores 8 or 9, reflecting that only vetted comfort rewatches make the cut.'],
 ];
@@ -212,7 +212,7 @@ export function HomePage() {
               <span className="text-white">Nap</span><span className="text-primary">Movies</span>
             </h1>
             <p className="mx-auto max-w-2xl text-sm font-bold leading-relaxed text-retro-text md:text-base">
-              NapMovies is a free sleepy movie site: a ranked archive of 50 nap movies, familiar rewatches with steady pacing and quiet-night comfort. It does not stream movies; each pick links to where you can watch it.
+              NapMovies is a free sleepy movie site: a ranked archive of 55 nap movies, familiar rewatches with steady pacing and quiet-night comfort. It does not stream movies; each pick links to where you can watch it.
             </p>
             <div className="flex justify-center">
               <a

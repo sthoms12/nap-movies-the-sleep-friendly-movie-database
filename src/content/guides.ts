@@ -188,7 +188,7 @@ export const guides: GuideDefinition[] = [
     slug: 'visually-dark-movies-to-fall-asleep-to',
     eyebrow: 'Dim & Muted Picks',
     title: 'Visually dark movies to fall asleep to',
-    answer: 'Visually dark movies to fall asleep to are pictures with low brightness, a muted palette, and calm pacing. The short list below uses owner-approved NapMovies titles tagged Dark, Muted Colors, Fog, Stillness, or Slow.',
+    answer: 'Visually dark movies to fall asleep to are pictures with low brightness, a muted palette, and calm pacing. The short list below uses owner-approved NapMovies titles tagged Night, Candlelit, Dim Light, Muted Colors, Fog, Stillness, or Slow.',
     introduction: 'Start with these owner-approved catalog titles for quiet-night viewing, not as medical or sleep advice.',
     selectionNote: 'Dark describes the picture, not the mood. Some of these stories are serious, so pick a title you already know. Read what visual stillness means in the Nap Index to see one editorial factor behind the score.',
     selectionLinks: [{ phrase: 'what visual stillness means in the Nap Index', to: '/criteria/' }],
@@ -208,12 +208,12 @@ export const guides: GuideDefinition[] = [
       },
       {
         question: 'What is the best scary movie to fall asleep to?',
-        answer: 'NapMovies does not rank jump-scare horror, and no catalog title is tagged horror or scary. The still, slow option on this page is A Ghost Story. Its tags include Stillness and Slow, and its Nap Index is 8/10. Prisoners is the only title tagged Dark, at Nap Index 9/10, and its tags also include Rain. For lower-key pacing, see quiet movies for bedtime.',
+        answer: 'NapMovies does not rank jump-scare horror, and no catalog title is tagged horror or scary. The still, slow option on this page is A Ghost Story. Its tags include Stillness and Slow, and its Nap Index is 8/10. For a quiet nocturnal mood, Only Lovers Left Alive (Nap Index 8/10) carries tags including Night and Candlelit. For lower-key pacing, see quiet movies for bedtime.',
         links: [{ phrase: 'quiet movies for bedtime', to: '/quiet-movies-for-bedtime/' }],
       },
       {
         question: 'What are some good dark movies?',
-        answer: 'Catalog tags that match a dark or muted picture include Dark on Prisoners (Nap Index 9/10), Muted Colors and Slow on Tinker Tailor Soldier Spy (9/10), Night on Margin Call (8/10), and Fog on Arrival (8/10). A Ghost Story (8/10) has tags that include Stillness and Slow. Moon (8/10, tags include Isolation and Ambient) and Solaris (2002) (8/10, tags include Space and Dreamlike) are on this page as well. When a familiar story matters more than a dim image, see familiar comfort movies for sleep.',
+        answer: 'Catalog tags that match a dark or muted picture include Muted Colors and Slow on Tinker Tailor Soldier Spy (Nap Index 9/10), Rain and Visuals on Blade Runner 2049 (9/10), Night and Candlelit on Only Lovers Left Alive (8/10), Candlelit on Barry Lyndon (8/10), Dim Light and Rain on In the Mood for Love (8/10), Night on Margin Call (8/10), and Fog on Arrival (8/10). A Ghost Story (8/10, Stillness and Slow), Moon (8/10, Isolation and Ambient), Solaris (2002) (8/10, Space and Dreamlike), and Blade Runner (Final Cut) (8/10, Atmospheric) are on this page as well. When a familiar story matters more than a dim image, see familiar comfort movies for sleep.',
         links: [{ phrase: 'familiar comfort movies for sleep', to: '/comfort-movies-for-sleep/' }],
       },
       {
@@ -222,7 +222,7 @@ export const guides: GuideDefinition[] = [
       },
       {
         question: 'Can I watch these visually dark movies on Netflix or other streaming services?',
-        answer: 'Streaming availability on Netflix, Prime Video, Max, and other services rotates by region and month. NapMovies is an editorial guide and does not host or stream films, so check your current streaming app for titles like Prisoners, Arrival, and A Ghost Story.',
+        answer: 'Streaming availability on Netflix, Prime Video, Max, and other services rotates by region and month. NapMovies is an editorial guide and does not host or stream films, so check your current streaming app for titles like Blade Runner 2049, Arrival, and A Ghost Story.',
       },
       {
         question: 'Are these sleep recommendations medical advice?',
@@ -336,7 +336,7 @@ export const guides: GuideDefinition[] = [
       },
       {
         question: 'What are good calming movies to unwind after a stressful day?',
-        answer: 'A River Runs Through It, Out of Africa, Dances with Wolves, and The Last Samurai (all 9/10 on the Nap Index) pair natural landscapes with lyrical pacing, while Finding Nemo, The Straight Story, and Paterson (8/10) keep the stakes gentle.',
+        answer: 'A River Runs Through It, Out of Africa, Dances with Wolves, and The Last Samurai (all 9/10 on the Nap Index) pair natural landscapes with lyrical pacing, while Finding Nemo, The Straight Story, My Neighbor Totoro, and Pride & Prejudice (2005) (all 8/10) keep the stakes gentle.',
       },
       {
         question: 'Are relaxing movies the same as boring movies to fall asleep to?',
