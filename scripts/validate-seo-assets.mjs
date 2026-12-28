@@ -14,6 +14,7 @@ const routes = [
   '/relaxing-movies/',
 ];
 const distDir = path.resolve('dist');
+const movies = JSON.parse(fs.readFileSync(path.resolve('public/movies.json'), 'utf8'));
 const errors = [];
 const isCi = process.env.CI === 'true';
 const associateTag = (process.env.VITE_AMAZON_ASSOCIATE_TAG ?? '').trim();
@@ -88,7 +89,7 @@ if (homeHtml.includes('High_Frequency_Tags') || homeHtml.includes('NAP_OPTIMAL_L
 for (const sleepTag of ['Quiet', 'Familiar', 'Low Stress', 'Dark', 'Slow Burn']) {
   if (!homeHtml.includes(sleepTag)) errors.push(`home prerender missing sleep-intent tag ${sleepTag}`);
 }
-if (!homeHtml.includes('Showing 50 of 50 movies')) errors.push('home prerender missing live result count above catalog');
+if (!homeHtml.includes(`Showing ${movies.length} of ${movies.length} movies`)) errors.push('home prerender missing live result count above catalog');
 
 const napGuide = fs.readFileSync(path.join(distDir, 'movies-to-fall-asleep-to', 'index.html'), 'utf8');
 const napAnswer = 'Movies to nap to are usually familiar rewatches with steady pacing, predictable sound, and a mood you already know.';
@@ -206,7 +207,6 @@ for (const route of markdownRoutes) {
   if (markdown.length < 300) errors.push(`markdown mirror for ${route} is too short (${markdown.length} chars)`);
 }
 
-const movies = JSON.parse(fs.readFileSync(path.resolve('public/movies.json'), 'utf8'));
 function movieSlug(movie) {
   const base = movie.title
     .toLowerCase()
