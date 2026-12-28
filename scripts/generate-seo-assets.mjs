@@ -140,13 +140,13 @@ const routes = [
     answer: 'Visually dark movies to fall asleep to are pictures with low brightness, a muted palette, and calm pacing. The short list below uses owner-approved NapMovies titles tagged Dark, Muted Colors, Fog, Stillness, or Slow.',
     introduction: 'Start with these owner-approved catalog titles for quiet-night viewing, not as medical or sleep advice.',
     lead: [
-      'Prisoners (2013), Nap Index 9/10. Catalog tags include Dark and Rain.',
+      'Only Lovers Left Alive (2013), Nap Index 8/10. Catalog tags include Night and Candlelit.',
       'Tinker Tailor Soldier Spy (2011), Nap Index 9/10. Catalog tags include Muted Colors and Slow.',
       'Arrival (2016), Nap Index 8/10. Catalog tags include Quiet and Fog.',
       'A Ghost Story (2017), Nap Index 8/10. Catalog tags include Stillness and Slow.',
     ],
     listSeparator: ' - ',
-    movieIds: ['29', '18', '17', '07', '11', '12', '14'],
+    movieIds: ['18', '17', '07', '11', '12', '14', '05', '06', '51', '53', '55'],
     faq: [
       ['What is the best movie to fall asleep to?', 'The highest Nap Index in the owner-approved archive is 9/10, shared by many titles. In that archive, sorted by score and then by title, A River Runs Through It is first. Its tags include Water and Nature, so it is a familiar outdoor rewatch, not a visually dark movie. For the broader shortlist, see the owner-approved movies to fall asleep to.'],
       ['What is the best scary movie to fall asleep to?', 'NapMovies does not rank jump-scare horror, and no catalog title is tagged horror or scary. The still, slow option on this page is A Ghost Story. Its tags include Stillness and Slow, and its Nap Index is 8/10. Prisoners is the only title tagged Dark, at Nap Index 9/10, and its tags also include Rain. For lower-key pacing, see quiet movies for bedtime.'],
@@ -219,7 +219,7 @@ const routes = [
       'The Straight Story (1999), Nap Index 8/10. Slow Midwest countryside travel, warm conversations, and zero rushed cuts.',
     ],
     listSeparator: ' - ',
-    movieIds: ['36', '35', '31', '32', '15', '34', '37', '50', '40', '38', '39', '19', '26'],
+    movieIds: ['36', '35', '31', '32', '15', '34', '37', '50', '40', '26', '52', '54'],
     faq: [
       ['What makes a movie relaxing to watch?', 'Relaxing movies maintain an even pace, natural or gentle sound design, and open visual framing. They let you breathe with the story instead of rushing from one loud beat to the next.'],
       ['What are good calming movies to unwind after a stressful day?', 'A River Runs Through It, Out of Africa, Dances with Wolves, and The Last Samurai (all 9/10 on the Nap Index) pair natural landscapes with lyrical pacing, while Finding Nemo, The Straight Story, and Paterson (8/10) keep the stakes gentle.'],

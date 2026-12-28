@@ -193,14 +193,13 @@ export const guides: GuideDefinition[] = [
     selectionNote: 'Dark describes the picture, not the mood. Some of these stories are serious, so pick a title you already know. Read what visual stillness means in the Nap Index to see one editorial factor behind the score.',
     selectionLinks: [{ phrase: 'what visual stillness means in the Nap Index', to: '/criteria/' }],
     lead: [
-      'Prisoners (2013), Nap Index 9/10. Catalog tags include Dark and Rain.',
+      'Only Lovers Left Alive (2013), Nap Index 8/10. Catalog tags include Night and Candlelit.',
       'Tinker Tailor Soldier Spy (2011), Nap Index 9/10. Catalog tags include Muted Colors and Slow.',
       'Arrival (2016), Nap Index 8/10. Catalog tags include Quiet and Fog.',
       'A Ghost Story (2017), Nap Index 8/10. Catalog tags include Stillness and Slow.',
     ],
     questionsFirst: true,
-    hideEssentials: true,
-    movieIds: ['29', '18', '17', '07', '11', '12', '14'],
+    movieIds: ['18', '17', '07', '11', '12', '14', '05', '06', '51', '53', '55'],
     faq: [
       {
         question: 'What is the best movie to fall asleep to?',
@@ -329,7 +328,7 @@ export const guides: GuideDefinition[] = [
       'Dances with Wolves (1990), Nap Index 9/10. Quiet open plains, natural soundscapes, and a patient 181-minute rhythm.',
       'The Straight Story (1999), Nap Index 8/10. Slow Midwest countryside travel, warm conversations, and zero rushed cuts.',
     ],
-    movieIds: ['36', '35', '31', '32', '15', '34', '37', '50', '40', '38', '39', '19', '26'],
+    movieIds: ['36', '35', '31', '32', '15', '34', '37', '50', '40', '26', '52', '54'],
     faq: [
       {
         question: 'What makes a movie relaxing to watch?',
