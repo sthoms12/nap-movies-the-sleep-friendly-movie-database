@@ -38,3 +38,9 @@ export function trackWatchLinkClick(movieId: string, provider: WatchLinkProvider
     provider,
   });
 }
+
+export function trackEssentialClick(itemId: string): void {
+  captureAnalyticsEvent('essential_link_clicked', {
+    item_id: itemId,
+  });
+}

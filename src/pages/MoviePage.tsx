@@ -4,6 +4,7 @@ import { BookOpen, ChevronRight, Clock, Disc3, ExternalLink, Film, MessageSquare
 import type { Movie } from '@shared/types';
 import { Badge } from '@/components/ui/badge';
 import { VoteBar } from '@/components/VoteBar';
+import { QuietNightEssentials } from '@/components/QuietNightEssentials';
 import { guides } from '@/content/guides';
 import { readBundledMovies } from '@/lib/movie-data';
 import { trackWatchLinkClick } from '@/lib/analytics';
@@ -274,6 +275,8 @@ export function MoviePage({ movie }: { movie: Movie }) {
           ))}
         </div>
       </section>
+
+      <QuietNightEssentials className="mb-14" />
 
       <section aria-labelledby="questions" className="mb-14">
         <h2 id="questions" className="mb-6 text-2xl font-black uppercase tracking-tight text-white">Common questions</h2>

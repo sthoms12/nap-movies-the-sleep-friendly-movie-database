@@ -199,7 +199,6 @@ export const guides: GuideDefinition[] = [
       'A Ghost Story (2017), Nap Index 8/10. Catalog tags include Stillness and Slow.',
     ],
     questionsFirst: true,
-    hideEssentials: true,
     movieIds: ['29', '18', '17', '07', '11', '12', '14'],
     faq: [
       {

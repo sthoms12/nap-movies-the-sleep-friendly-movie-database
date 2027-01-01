@@ -83,45 +83,68 @@ export function getJustWatchUrl(movie: Movie): string {
   return `https://www.justwatch.com/us/search?${params.toString()}`;
 }
 
+export function getAmazonAudibleTrialUrl(): string {
+  const params = new URLSearchParams();
+  const tag = readAssociateTag();
+  if (tag) {
+    params.set('tag', tag);
+  }
+  const query = params.toString();
+  return query ? `https://www.amazon.com/hz/audible/mlp?${query}` : 'https://www.amazon.com/hz/audible/mlp';
+}
+
 export interface QuietNightEssential {
   id: string;
   label: string;
   title: string;
   description: string;
+  ctaLabel: string;
   url: string;
 }
 
-function buildAmazonSearchUrl(query: string): string {
-  const params = new URLSearchParams({ k: query });
+function buildAmazonProductUrl(asin: string): string {
+  const params = new URLSearchParams();
   const tag = readAssociateTag();
   if (tag) {
     params.set('tag', tag);
   }
-  return `https://www.amazon.com/s?${params.toString()}`;
+  const query = params.toString();
+  return query ? `https://www.amazon.com/dp/${asin}?${query}` : `https://www.amazon.com/dp/${asin}`;
 }
 
 export function getQuietNightEssentials(): QuietNightEssential[] {
   return [
     {
-      id: 'sleep-mask',
+      id: 'sleep-mask-mzoo',
       label: 'Screen Glare',
-      title: 'Contoured Blackout Sleep Mask',
-      description: 'Soft eye-cup mask for listening to familiar rewatches without screen brightness.',
-      url: buildAmazonSearchUrl('contoured 3d blackout sleep mask'),
+      title: 'MZOO 3D Blackout Sleep Mask',
+      description: 'Deep contoured eye cups block bedroom and TV light while you listen to a familiar rewatch.',
+      ctaLabel: 'Check on Amazon',
+      url: buildAmazonProductUrl('B07KC5DWCC'),
     },
     {
-      id: 'amber-lamp',
-      label: 'Room Lighting',
-      title: 'Warm Amber Bedside Lamp',
-      description: 'Low-lumen warm bulb that keeps the room dim while a movie plays in the background.',
-      url: buildAmazonSearchUrl('warm amber bedside lamp dimmable'),
-    },
-    {
-      id: 'sleep-earbuds',
+      id: 'sleep-earbuds-a20',
       label: 'Quiet Audio',
-      title: 'Side-Sleeper Soft Earbuds',
-      description: 'Low-profile silicone earbuds for steady movie audio without waking anyone else.',
-      url: buildAmazonSearchUrl('soft silicone earbuds for side sleepers'),
+      title: 'Soundcore Sleep A20 Earbuds',
+      description: 'Low-profile side-sleeper Bluetooth earbuds for steady movie audio without waking a partner.',
+      ctaLabel: 'Check on Amazon',
+      url: buildAmazonProductUrl('B0CRGR2TS5'),
+    },
+    {
+      id: 'bedside-light-hatch',
+      label: 'Room Lighting',
+      title: 'Hatch Restore 3 Bedside Light',
+      description: 'Dimmable warm amber night light and sound machine for a calm, low-glare wind-down routine.',
+      ctaLabel: 'Check on Amazon',
+      url: buildAmazonProductUrl('B0DLLTJFJL'),
+    },
+    {
+      id: 'audible-free-trial',
+      label: 'Zero Screen',
+      title: 'Audible 30-Day Free Trial',
+      description: 'Skip screen brightness altogether with calm audiobooks and sleep stories on a sleep timer.',
+      ctaLabel: 'Try Audible Free',
+      url: getAmazonAudibleTrialUrl(),
     },
   ];
 }
